@@ -195,6 +195,28 @@
     window.addEventListener('resize', resize);
   }
 
+  // ---------- Chatbot photo ----------
+  // The chatbot builder still has its built-in stock photo selected.
+  // On this site, show the MH logo in its place. If a custom photo is
+  // uploaded in the chatbot builder later, this finds nothing and does nothing.
+  (function () {
+    var MH_PHOTO = '/assets/mh-avatar-256.jpg';
+    var STOCK = 'img[src$="/avatar-male.png"], img[src$="/avatar-female.png"]';
+    function swapPhoto() {
+      var imgs = document.querySelectorAll(STOCK);
+      for (var i = 0; i < imgs.length; i++) {
+        imgs[i].removeAttribute('srcset');
+        imgs[i].src = MH_PHOTO;
+      }
+    }
+    swapPhoto();
+    if ('MutationObserver' in window) {
+      new MutationObserver(swapPhoto).observe(document.body, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ['src']
+      });
+    }
+  })();
+
   // Footer year
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();

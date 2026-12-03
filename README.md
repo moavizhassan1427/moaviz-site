@@ -17,7 +17,7 @@ Hosted free on Cloudflare (Workers). Every push to GitHub updates the live site 
 | `404.html` | "Page not found" page |
 | `css/style.css` | All colors, fonts and spacing. Colors are at the top: `--accent` is the blue, `--ink` the dark navy, `--bg` the page background |
 | `fonts/` | The Archivo font, hosted on your site. Leave it alone. |
-| `js/main.js` | Dark mode, accessibility menu, mobile menu, form, and the floating dots in the background. You rarely need to touch it. |
+| `js/main.js` | Dark mode, accessibility menu, mobile menu, form, the floating dots in the background, and the swap that shows the MH logo instead of the chatbot's stock photo. You rarely need to touch it. |
 | `assets/` | Images: logo icon (`favicon.svg`) and share image (`share-image.png`) |
 | `_headers`, `wrangler.jsonc`, `.assetsignore` | Cloudflare settings. Leave them alone. |
 
@@ -42,7 +42,7 @@ If you change the phone number fee ($10/month), also change it in `faq.html` ("H
 ## If you change the CSS or JS files
 
 Browsers keep these files for up to an hour. After editing `css/style.css` or `js/main.js`,
-change the number in `style.css?v=6` and `main.js?v=6` (in all 8 `.html` files) to the next number, e.g. `v=7`.
+change the number in `style.css?v=7` and `main.js?v=7` (in all 8 `.html` files) to the next number, e.g. `v=8`.
 Then every visitor gets the new version right away.
 
 ## Things that appear on every page
