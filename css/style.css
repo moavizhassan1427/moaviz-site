@@ -76,12 +76,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
 h1, h2, h3 { color: var(--ink); margin: 0 0 .5em; }
 h1 {
-  font-size: clamp(2.5rem, 4.8vw, 4.1rem); font-weight: 850; font-stretch: 84%;
-  line-height: 1.02; letter-spacing: -0.012em; text-wrap: balance;
+  font-size: clamp(2.5rem, 4.8vw, 4.1rem); font-weight: 800; font-stretch: 92%;
+  line-height: 1.04; letter-spacing: -0.01em; word-spacing: .06em; text-wrap: balance;
 }
 h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 800; font-stretch: 82%;
-  line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 800; font-stretch: 92%;
+  line-height: 1.1; letter-spacing: -0.01em; word-spacing: .06em; text-wrap: balance;
 }
 h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
 p { margin: 0 0 1em; }

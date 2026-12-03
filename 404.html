@@ -23,7 +23,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#eceef1">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="stylesheet" href="/css/style.css?v=4">
 
   <!-- Applies saved dark mode / text size before the page shows (stops flicker) -->
   <script>
@@ -32,6 +32,7 @@
       var t = g('theme'); if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       r.setAttribute('data-theme', t);
       var s = g('text'); if (s && s !== 'normal') r.setAttribute('data-text', s);
+      try { if (localStorage.getItem('prefs') !== '4') { localStorage.removeItem('text'); localStorage.removeItem('contrast'); localStorage.setItem('prefs', '4'); } } catch (e) {}
       var c = g('contrast'); if (c && c !== 'normal') r.setAttribute('data-contrast', c);
     })();
   </script>
@@ -126,7 +127,7 @@
     </footer>
   </div>
 
-  <script src="/js/main.js?v=3" defer></script>
+  <script src="/js/main.js?v=4" defer></script>
 
   <!-- ===== AI WEBSITE CHATBOT =====
        Paste your chatbot embed code on the line below.
