@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: the title and description Google shows. Edit these per page. -->
+  <title>Demos | Moaviz Hassan</title>
+  <meta name="description" content="Example AI call agent and chatbot demos for HVAC, dental, med spa and real estate businesses. Get a free demo for yours.">
+  <link rel="canonical" href="https://moaviz-hassan.vercel.app/demos">
+
+  <!-- Share preview for LinkedIn, Facebook and X -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moaviz Hassan">
+  <meta property="og:title" content="Demos | Moaviz Hassan">
+  <meta property="og:description" content="Example AI call agent and chatbot demos for HVAC, dental, med spa and real estate businesses. Get a free demo for yours.">
+  <meta property="og:url" content="https://moaviz-hassan.vercel.app/demos">
+  <meta property="og:image" content="https://moaviz-hassan.vercel.app/assets/share-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f5f2eb">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Applies saved dark mode / text size before the page shows (stops flicker) -->
+  <script>
+    (function () {
+      var r = document.documentElement, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+      var t = g('theme'); if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      r.setAttribute('data-theme', t);
+      var s = g('text'); if (s && s !== 'normal') r.setAttribute('data-text', s);
+      var c = g('contrast'); if (c && c !== 'normal') r.setAttribute('data-contrast', c);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- Mobile top bar (shows on small screens only) -->
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Moaviz Hassan, home">
+      <span class="logo" aria-hidden="true">MH</span>
+      <span class="brand-name">Moaviz Hassan</span>
+    </a>
+    <button class="tool-btn menu-btn" style="flex:none" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <!-- ===== Sidebar (same on every page) ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Main">
+    <a class="brand" href="/" aria-label="Moaviz Hassan, home">
+      <span class="logo" aria-hidden="true">MH</span>
+      <span>
+        <span class="brand-name">Moaviz Hassan</span><br>
+        <span class="brand-role">AI call agents &amp; chatbots</span>
+      </span>
+    </a>
+    <p class="side-note">I help US service businesses answer every call and every website visitor, day and night.</p>
+    <span class="status">Taking new projects</span>
+
+    <nav class="nav" aria-label="Pages">
+        <a href="/">Home</a>
+        <a href="/services">Services & Pricing</a>
+        <a href="/demos" aria-current="page">Demos</a>
+        <a href="/about">About</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contact">Contact</a>
+    </nav>
+
+    <div class="side-bottom">
+      <a class="btn btn-block" href="/contact#demo">Get a free demo</a>
+      <div class="tool-row">
+        <button class="tool-btn" type="button" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="theme-label">Dark</span></button>
+        <button class="tool-btn" type="button" data-a11y-open aria-controls="a11y-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2M12 10v5m0 0l-3 6m3-6l3 6"/></svg>Access</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== Accessibility options ===== -->
+  <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden>
+    <button class="a11y-close" type="button" aria-label="Close">&times;</button>
+    <h2>Accessibility options</h2>
+    <div class="a11y-group">
+      <span>Text size</span>
+      <div class="seg">
+        <button type="button" data-set="text:normal">A</button>
+        <button type="button" data-set="text:large" style="font-size:1rem">A+</button>
+        <button type="button" data-set="text:xlarge" style="font-size:1.1rem">A++</button>
+      </div>
+    </div>
+    <div class="a11y-group">
+      <span>Contrast</span>
+      <div class="seg">
+        <button type="button" data-set="contrast:normal">Normal</button>
+        <button type="button" data-set="contrast:high">High</button>
+      </div>
+    </div>
+    <div class="a11y-group">
+      <span>Theme</span>
+      <div class="seg">
+        <button type="button" data-set="theme:light">Light</button>
+        <button type="button" data-set="theme:dark">Dark</button>
+      </div>
+    </div>
+    <button class="tool-btn" type="button" data-reset style="width:100%">Reset all</button>
+  </div>
+
+  <div class="main">
+    <main id="content">
+      <section class="page-head">
+        <div class="wrap">
+          <span class="eyebrow">Demos</span>
+          <h1>See it and hear it before you decide</h1>
+          <p class="lead">These are example demos for different kinds of businesses. Yours will be built around your own services, hours and questions.</p>
+          <div class="btn-row">
+            <a class="btn" href="/contact#demo">Get a demo for my business</a>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0;border-top:0">
+        <div class="wrap">
+          <div class="card" style="margin-bottom:28px">
+            <h3>Try the chatbot right now</h3>
+            <p style="margin:0">The chat button in the corner of this page is one of my AI website chatbots. Ask it anything about my services, or pretend you're a customer.</p>
+          </div>
+          <div class="grid-2">
+            <!-- DEMO: HVAC company (Call Agent) -->
+            <article class="card">
+              <!-- To add a screenshot: replace the text inside media-slot with
+                   <img src="/assets/demos/your-file.png" alt="Short description" loading="lazy">
+                   To add a video (YouTube or Loom): paste their "embed" iframe code instead. -->
+              <div class="media-slot">Screenshot or video coming soon</div>
+              <div class="demo-meta"><span class="pill">Call Agent</span></div>
+              <h3>HVAC company</h3>
+              <p>A homeowner calls at 9pm because the AC stopped. The agent asks a few questions, books a visit for the morning, and flags it as urgent.</p>
+              <!-- When ready, add a line like this:
+              <p><a href="tel:+10000000000">Call this demo: (000) 000-0000</a></p> -->
+            </article>
+            <!-- DEMO: Dental clinic (Call Agent) -->
+            <article class="card">
+              <!-- To add a screenshot: replace the text inside media-slot with
+                   <img src="/assets/demos/your-file.png" alt="Short description" loading="lazy">
+                   To add a video (YouTube or Loom): paste their "embed" iframe code instead. -->
+              <div class="media-slot">Screenshot or video coming soon</div>
+              <div class="demo-meta"><span class="pill">Call Agent</span></div>
+              <h3>Dental clinic</h3>
+              <p>A new patient calls to book a cleaning. The agent checks open times, books it, and sends a confirmation text.</p>
+              <!-- When ready, add a line like this:
+              <p><a href="tel:+10000000000">Call this demo: (000) 000-0000</a></p> -->
+            </article>
+            <!-- DEMO: Med spa (Chatbot) -->
+            <article class="card">
+              <!-- To add a screenshot: replace the text inside media-slot with
+                   <img src="/assets/demos/your-file.png" alt="Short description" loading="lazy">
+                   To add a video (YouTube or Loom): paste their "embed" iframe code instead. -->
+              <div class="media-slot">Screenshot or video coming soon</div>
+              <div class="demo-meta"><span class="pill">Chatbot</span></div>
+              <h3>Med spa</h3>
+              <p>A visitor asks about treatments and prices. The chatbot answers, collects their details, and offers a consult time.</p>
+              <!-- When ready, add a line like this:
+              <p><a href="tel:+10000000000">Call this demo: (000) 000-0000</a></p> -->
+            </article>
+            <!-- DEMO: Real estate (Chatbot) -->
+            <article class="card">
+              <!-- To add a screenshot: replace the text inside media-slot with
+                   <img src="/assets/demos/your-file.png" alt="Short description" loading="lazy">
+                   To add a video (YouTube or Loom): paste their "embed" iframe code instead. -->
+              <div class="media-slot">Screenshot or video coming soon</div>
+              <div class="demo-meta"><span class="pill">Chatbot</span></div>
+              <h3>Real estate</h3>
+              <p>A buyer asks about a listing on the website. The chatbot answers, asks about budget and timing, and books a showing call.</p>
+              <!-- When ready, add a line like this:
+              <p><a href="tel:+10000000000">Call this demo: (000) 000-0000</a></p> -->
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>&copy; <span data-year>2026</span> Moaviz Hassan. AI call agents and website chatbots for US service businesses.</span>
+        <span><a href="mailto:you@example.com">you@example.com</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/js/main.js" defer></script>
+
+  <!-- ===== AI WEBSITE CHATBOT =====
+       Paste your chatbot embed code on the line below.
+       It must be pasted on every page (all 6 .html files). -->
+  <!-- (chatbot code goes here) -->
+</body>
+</html>

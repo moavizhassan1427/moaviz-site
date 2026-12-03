@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moaviz-hassan.vercel.app/sitemap.xml

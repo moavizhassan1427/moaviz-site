@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: the title and description Google shows. Edit these per page. -->
+  <title>About | Moaviz Hassan</title>
+  <meta name="description" content="Moaviz Hassan builds AI call agents and website chatbots for US service businesses. Demo first, tested before launch.">
+  <link rel="canonical" href="https://moaviz-hassan.vercel.app/about">
+
+  <!-- Share preview for LinkedIn, Facebook and X -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moaviz Hassan">
+  <meta property="og:title" content="About | Moaviz Hassan">
+  <meta property="og:description" content="Moaviz Hassan builds AI call agents and website chatbots for US service businesses. Demo first, tested before launch.">
+  <meta property="og:url" content="https://moaviz-hassan.vercel.app/about">
+  <meta property="og:image" content="https://moaviz-hassan.vercel.app/assets/share-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f5f2eb">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Applies saved dark mode / text size before the page shows (stops flicker) -->
+  <script>
+    (function () {
+      var r = document.documentElement, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+      var t = g('theme'); if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      r.setAttribute('data-theme', t);
+      var s = g('text'); if (s && s !== 'normal') r.setAttribute('data-text', s);
+      var c = g('contrast'); if (c && c !== 'normal') r.setAttribute('data-contrast', c);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- Mobile top bar (shows on small screens only) -->
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Moaviz Hassan, home">
+      <span class="logo" aria-hidden="true">MH</span>
+      <span class="brand-name">Moaviz Hassan</span>
+    </a>
+    <button class="tool-btn menu-btn" style="flex:none" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <!-- ===== Sidebar (same on every page) ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Main">
+    <a class="brand" href="/" aria-label="Moaviz Hassan, home">
+      <span class="logo" aria-hidden="true">MH</span>
+      <span>
+        <span class="brand-name">Moaviz Hassan</span><br>
+        <span class="brand-role">AI call agents &amp; chatbots</span>
+      </span>
+    </a>
+    <p class="side-note">I help US service businesses answer every call and every website visitor, day and night.</p>
+    <span class="status">Taking new projects</span>
+
+    <nav class="nav" aria-label="Pages">
+        <a href="/">Home</a>
+        <a href="/services">Services & Pricing</a>
+        <a href="/demos">Demos</a>
+        <a href="/about" aria-current="page">About</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contact">Contact</a>
+    </nav>
+
+    <div class="side-bottom">
+      <a class="btn btn-block" href="/contact#demo">Get a free demo</a>
+      <div class="tool-row">
+        <button class="tool-btn" type="button" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="theme-label">Dark</span></button>
+        <button class="tool-btn" type="button" data-a11y-open aria-controls="a11y-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2M12 10v5m0 0l-3 6m3-6l3 6"/></svg>Access</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== Accessibility options ===== -->
+  <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden>
+    <button class="a11y-close" type="button" aria-label="Close">&times;</button>
+    <h2>Accessibility options</h2>
+    <div class="a11y-group">
+      <span>Text size</span>
+      <div class="seg">
+        <button type="button" data-set="text:normal">A</button>
+        <button type="button" data-set="text:large" style="font-size:1rem">A+</button>
+        <button type="button" data-set="text:xlarge" style="font-size:1.1rem">A++</button>
+      </div>
+    </div>
+    <div class="a11y-group">
+      <span>Contrast</span>
+      <div class="seg">
+        <button type="button" data-set="contrast:normal">Normal</button>
+        <button type="button" data-set="contrast:high">High</button>
+      </div>
+    </div>
+    <div class="a11y-group">
+      <span>Theme</span>
+      <div class="seg">
+        <button type="button" data-set="theme:light">Light</button>
+        <button type="button" data-set="theme:dark">Dark</button>
+      </div>
+    </div>
+    <button class="tool-btn" type="button" data-reset style="width:100%">Reset all</button>
+  </div>
+
+  <div class="main">
+    <main id="content">
+      <section class="page-head">
+        <div class="wrap">
+          <span class="eyebrow">About</span>
+          <h1>Hi, I'm Moaviz Hassan</h1>
+          <p class="lead">I build AI call agents and website chatbots for service businesses in the US. I'm based in Pakistan and work with my clients remotely.</p>
+        </div>
+      </section>
+
+      <section style="padding-top:0;border-top:0">
+        <div class="wrap" style="max-width:760px">
+          <!-- ===== YOUR STORY: edit these paragraphs in your own words ===== -->
+          <h2>Why I do this</h2>
+          <p>A lot of good businesses lose work for one simple reason: nobody picked up the phone.</p>
+          <p>The plumber is under a sink. The front desk is busy with a patient. The agent is showing a house. The call goes to voicemail, and the customer calls the next name on Google.</p>
+          <p>I build tools that fix that. An AI call agent that picks up every call. A website chatbot that answers visitors at 2am. Both answer the common questions and book the appointment, so you don't lose the job.</p>
+
+          <h2 style="margin-top:48px">How I work</h2>
+          <ul>
+            <li><strong>Demo first.</strong> You get a free demo built for your business in 48 hours. You try it before you pay.</li>
+            <li><strong>Tested before launch.</strong> Every setup passes my 10-test Go-Live Test. You get the written results.</li>
+            <li><strong>Straight answers.</strong> I'll tell you what it can do and what it can't. If it's not a fit for you, I'll say so.</li>
+            <li><strong>You talk to me.</strong> I build it, I test it, and I'm the one you message when you need a change.</li>
+          </ul>
+
+          <h2 style="margin-top:48px">Working across time zones</h2>
+          <p>Your agent and chatbot run 24/7, so my location doesn't affect your customers. For our calls, I book times that work in your US time zone.</p>
+
+          <div class="btn-row" style="margin-top:32px">
+            <a class="btn" href="/contact#demo">Get a free demo</a>
+            <a class="btn btn-ghost" href="/faq">Read the FAQ</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>&copy; <span data-year>2026</span> Moaviz Hassan. AI call agents and website chatbots for US service businesses.</span>
+        <span><a href="mailto:you@example.com">you@example.com</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/js/main.js" defer></script>
+
+  <!-- ===== AI WEBSITE CHATBOT =====
+       Paste your chatbot embed code on the line below.
+       It must be pasted on every page (all 6 .html files). -->
+  <!-- (chatbot code goes here) -->
+</body>
+</html>
