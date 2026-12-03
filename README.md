@@ -14,9 +14,9 @@ Hosted free on Cloudflare (Workers). Every push to GitHub updates the live site 
 | `faq.html` | FAQ |
 | `contact.html` | Contact (form, Calendly, email, WhatsApp) |
 | `404.html` | "Page not found" page |
-| `css/style.css` | All colors, fonts and spacing (colors are at the top) |
+| `css/style.css` | All colors, fonts and spacing. Colors are at the top: `--accent` is the blue, `--ink` the dark navy, `--bg` the page background |
 | `fonts/` | The Archivo font, hosted on your site. Leave it alone. |
-| `js/main.js` | Dark mode, accessibility menu, mobile menu, form. You rarely need to touch it. |
+| `js/main.js` | Dark mode, accessibility menu, mobile menu, form, and the floating dots in the background. You rarely need to touch it. |
 | `assets/` | Images: logo icon (`favicon.svg`) and share image (`share-image.png`) |
 | `_headers`, `wrangler.jsonc`, `.assetsignore` | Cloudflare settings. Leave them alone. |
 
@@ -37,6 +37,12 @@ If you break something, open the file's **History** on GitHub and copy back the 
 Open `services.html` and search for `$297`, `$497` or `$697`. Each price is inside
 `<span class="amount">$297</span>`. The line under it (`Then pay per conversation...`) is the usage text.
 If you change the phone number fee ($10/month), also change it in `faq.html` ("How does billing work?").
+
+## If you change the CSS or JS files
+
+Browsers keep these files for up to an hour. After editing `css/style.css` or `js/main.js`,
+change the number in `style.css?v=5` and `main.js?v=5` (in all 7 `.html` files) to the next number, e.g. `v=6`.
+Then every visitor gets the new version right away.
 
 ## Things that appear on every page
 

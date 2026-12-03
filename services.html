@@ -21,60 +21,61 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#eceef1">
+  <meta name="theme-color" content="#f5f4ef">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/style.css?v=5">
 
   <!-- Applies saved dark mode / text size before the page shows (stops flicker) -->
   <script>
     (function () {
       var r = document.documentElement, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+      try { if (localStorage.getItem('prefs') !== '4') { localStorage.removeItem('text'); localStorage.removeItem('contrast'); localStorage.setItem('prefs', '4'); } } catch (e) {}
       var t = g('theme'); if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       r.setAttribute('data-theme', t);
       var s = g('text'); if (s && s !== 'normal') r.setAttribute('data-text', s);
-      try { if (localStorage.getItem('prefs') !== '4') { localStorage.removeItem('text'); localStorage.removeItem('contrast'); localStorage.setItem('prefs', '4'); } } catch (e) {}
       var c = g('contrast'); if (c && c !== 'normal') r.setAttribute('data-contrast', c);
+      var m = g('motion'); if (m === 'reduce') r.setAttribute('data-motion', 'reduce');
     })();
   </script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
+  <canvas class="dots" aria-hidden="true"></canvas>
 
   <!-- Mobile top bar (shows on small screens only) -->
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Moaviz Hassan, home">
-      <span class="logo" aria-hidden="true">MH</span>
-      <span class="brand-name">Moaviz Hassan</span>
-    </a>
-    <button class="tool-btn menu-btn" style="flex:none" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand-mini" href="/" aria-label="Moaviz Hassan, home"><span class="logo-sm" aria-hidden="true">MH</span><span>Moaviz Hassan</span></a>
+    <button class="round menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
 
   <!-- ===== Sidebar (same on every page) ===== -->
   <aside class="sidebar" id="sidebar" aria-label="Main">
-    <a class="brand" href="/" aria-label="Moaviz Hassan, home">
-      <span class="logo" aria-hidden="true">MH</span>
-      <span>
-        <span class="brand-name">Moaviz Hassan</span><br>
-        <span class="brand-role">AI call agents &amp; chatbots</span>
-      </span>
+    <a class="profile" href="/" aria-label="Moaviz Hassan, home">
+      <span class="avatar" aria-hidden="true">MH</span>
+      <span class="profile-name">Moaviz Hassan</span>
+      <span class="profile-role">AI call agents &amp; chatbots</span>
     </a>
-    <p class="side-note">I help US service businesses answer every call and every website visitor, day and night.</p>
-    <span class="status">Taking new projects</span>
+    <div class="socials">
+        <a class="round" href="https://www.linkedin.com/in/moaviz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg></a>
+        <a class="round" href="https://wa.me/923056782211" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a>
+        <a class="round" href="mailto:moavizhassan1427@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+        <button class="round" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
 
     <nav class="nav" aria-label="Pages">
-        <a href="/">Home</a>
-        <a href="/services" aria-current="page">Services & Pricing</a>
-        <a href="/demos">Demos</a>
-        <a href="/about">About</a>
-        <a href="/faq">FAQ</a>
-        <a href="/contact">Contact</a>
+        <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Home</span></a>
+        <a href="/services" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Services & Pricing</span></a>
+        <a href="/demos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3V9z"/></svg><span>Demos</span></a>
+        <a href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>About</span></a>
+        <a href="/faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></svg><span>FAQ</span></a>
+        <a href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a>
     </nav>
 
     <div class="side-bottom">
       <a class="btn btn-block" href="/contact#demo">Get a free demo</a>
-      <div class="tool-row">
-        <button class="tool-btn" type="button" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="theme-label">Dark</span></button>
-        <button class="tool-btn" type="button" data-a11y-open aria-controls="a11y-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2M12 10v5m0 0l-3 6m3-6l3 6"/></svg>Access</button>
+      <div class="side-foot">
+        <button class="round round-dark" type="button" data-a11y-open aria-controls="a11y-panel" aria-label="Accessibility options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 2 8-2M12 10.5v5m0 0-3 6m3-6 3 6"/></svg></button>
+        <span><span class="status">Taking new projects</span><br>&copy; <span data-year>2026</span> Moaviz Hassan</span>
       </div>
     </div>
   </aside>
@@ -82,7 +83,7 @@
   <!-- ===== Accessibility options ===== -->
   <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden>
     <button class="a11y-close" type="button" aria-label="Close">&times;</button>
-    <h2>Accessibility options</h2>
+    <h2>Accessibility</h2>
     <div class="a11y-group">
       <span>Text size</span>
       <div class="seg">
@@ -99,131 +100,137 @@
       </div>
     </div>
     <div class="a11y-group">
+      <span>Motion</span>
+      <div class="seg">
+        <button type="button" data-set="motion:normal">On</button>
+        <button type="button" data-set="motion:reduce">Reduced</button>
+      </div>
+    </div>
+    <div class="a11y-group">
       <span>Theme</span>
       <div class="seg">
         <button type="button" data-set="theme:light">Light</button>
         <button type="button" data-set="theme:dark">Dark</button>
       </div>
     </div>
-    <button class="tool-btn" type="button" data-reset style="width:100%">Reset all</button>
+    <button class="btn btn-ghost btn-block btn-sm" type="button" data-reset>Reset to default</button>
   </div>
 
   <div class="main">
     <main id="content">
-      <section class="page-head">
-        <div class="wrap">
-          <h1>Simple pricing. A free demo first.</h1>
-          <p class="lead">One setup fee to build and test it. After that, you only pay for what you use. No monthly plan fee, no contract. And you try a free demo before you pay anything.</p>
+      <header class="page-head">
+        <p class="eyebrow">Services &amp; pricing</p>
+        <h1>Simple pricing. A free demo first.</h1>
+        <p class="intro">One setup fee to build and test it. After that, you only pay for what you use. No monthly plan fee, no contract.</p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Pick what you need</h2>
+          <p>Every option starts with a free custom demo.</p>
+        </div>
+        <!-- ===== PRICES: change the numbers inside class="amount" and the usage line ===== -->
+        <div class="grid-3">
+          <div class="card price-card">
+            <div class="price-top"><p class="label">Option 1</p></div>
+            <h3>Website Chatbot</h3>
+            <p class="price"><span class="from">Starting from</span><span class="amount">$297</span><span class="per">one-time setup</span></p>
+            <p class="usage">Then pay per conversation. No monthly plan fee.</p>
+            <p class="best"><strong>Best for:</strong> businesses that want more leads from their website.</p>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Chatbot trained on your services, prices and FAQs</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Matches your website colors</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Collects name, phone and email</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Guides visitors to book</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>New leads sent to your email right away</span></li>
+              </ul>
+            <p class="why">The setup covers training it on your business, testing it with the Go-Live Test, and adding it to your site.</p>
+            <a class="btn btn-outline btn-block" href="/contact#demo">Start with a free demo</a>
+          </div>
+          <div class="card price-card">
+            <div class="price-top"><p class="label">Option 2</p></div>
+            <h3>AI Call Agent</h3>
+            <p class="price"><span class="from">Starting from</span><span class="amount">$497</span><span class="per">one-time setup</span></p>
+            <p class="usage">Then pay per call minute, plus $10/month per phone number.</p>
+            <p class="best"><strong>Best for:</strong> businesses that miss calls when they're busy or closed.</p>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Answers incoming calls 24/7</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Answers questions about your business</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Books appointments on your calendar</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Text or email confirmations and follow-ups</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Urgent calls passed to you or your team</span></li>
+              </ul>
+            <p class="why">The setup covers the voice, your call rules, the calendar connection and all 10 Go-Live test calls.</p>
+            <a class="btn btn-outline btn-block" href="/contact#demo">Start with a free demo</a>
+          </div>
+          <div class="card price-card featured">
+            <div class="price-top"><p class="label">Option 3</p><span class="tag">Best value</span></div>
+            <h3>Full System</h3>
+            <p class="price"><span class="from">Starting from</span><span class="amount">$697</span><span class="per">one-time setup</span></p>
+            <p class="usage">Then the same usage rates as above. One setup fee for both.</p>
+            <p class="best"><strong>Best for:</strong> businesses that want every call and every website visitor handled.</p>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Everything in the Call Agent</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Everything in the Website Chatbot</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Same answers on phone and website</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>One place for all your new leads</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Go-Live Test for both, with written results</span></li>
+              </ul>
+            <p class="why">One setup for both tools costs less than setting them up one at a time.</p>
+            <a class="btn btn-block" href="/contact#demo">Start with a free demo</a>
+          </div>
+        </div>
+        <p class="fine"><strong>Usage rates confirmed on your demo call.</strong> All prices in US dollars. Usage and bills are always visible in your client portal.</p>
+      </section>
+
+      <section class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <span class="ico ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span>
+            <h3>Every option includes</h3>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>A free custom demo in 48 hours, before you pay</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Setup done for you. Nothing technical on your side</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>The 10-test Go-Live Test, with the results sheet sent to you</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Changes to answers, hours and prices when your business changes</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Your own client portal to see usage and bills anytime</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Direct contact with me. No call centers, no ticket queue</span></li>
+              </ul>
+          </div>
+          <div class="card card-soft">
+            <span class="ico ico-lg ico-muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span>
+            <h3>Not included</h3>
+              <ul class="checks checks-no">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Outbound calling or cold calling of any kind</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Building or redesigning your website</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Running paid ads</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Paid software you choose to add (for example a new CRM or booking tool)</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Legal or compliance advice for your industry</span></li>
+              </ul>
+          </div>
         </div>
       </section>
 
-      <section style="padding-top:0;border-top:0">
-        <div class="wrap">
-          <!-- ===== PRICES: change the numbers inside class="amount" and the setup line ===== -->
-          <div class="grid-3">
-            <div class="card price-card">
-              <h3>Website Chatbot</h3>
-              <p class="small">For businesses that want more leads from their website.</p>
-              <p class="price"><span class="per">Starting from</span><br><span class="amount">$297</span> <span class="per">one-time setup</span></p>
-              <p class="price-setup">Then pay per conversation. No monthly plan fee.</p>
-              <ul>
-                <li>Chatbot trained on your services, prices and FAQs</li>
-                <li>Matches your website colors</li>
-                <li>Collects name, phone and email</li>
-                <li>Guides visitors to book</li>
-                <li>New leads sent to your email right away</li>
-                <li>10-test Go-Live Test with written results</li>
-                <li>Usage and bills visible in your client portal</li>
-              </ul>
-              <a class="btn btn-ghost" href="/contact#demo">Start with a free demo</a>
-            </div>
-            <div class="card price-card">
-              <h3>AI Call Agent</h3>
-              <p class="small">For businesses that miss calls when they're busy or closed.</p>
-              <p class="price"><span class="per">Starting from</span><br><span class="amount">$497</span> <span class="per">one-time setup</span></p>
-              <p class="price-setup">Then pay per call minute, plus $10/month per phone number.</p>
-              <ul>
-                <li>Answers incoming calls 24/7</li>
-                <li>Answers questions about your business</li>
-                <li>Books appointments on your calendar</li>
-                <li>Text or email confirmations and follow-ups</li>
-                <li>Urgent calls passed to you or your team</li>
-                <li>10-test Go-Live Test with written results</li>
-                <li>Usage and bills visible in your client portal</li>
-              </ul>
-              <a class="btn btn-ghost" href="/contact#demo">Start with a free demo</a>
-            </div>
-            <div class="card price-card featured">
-              <span class="tag">Best value</span>
-              <h3>Full System</h3>
-              <p class="small">Call agent and chatbot working together.</p>
-              <p class="price"><span class="per">Starting from</span><br><span class="amount">$697</span> <span class="per">one-time setup</span></p>
-              <p class="price-setup">Then the same usage rates as above. One setup fee for both.</p>
-              <ul>
-                <li>Everything in the Call Agent</li>
-                <li>Everything in the Website Chatbot</li>
-                <li>Same answers on phone and website</li>
-                <li>One place for all your new leads</li>
-                <li>Go-Live Test for both, with written results</li>
-                <li>Usage and bills visible in your client portal</li>
-              </ul>
-              <a class="btn" href="/contact#demo">Start with a free demo</a>
-            </div>
-          </div>
-          <p class="small" style="margin-top:18px"><strong>Usage rates confirmed on your demo call.</strong> All prices in US dollars.</p>
+      <section class="cta">
+        <div>
+          <h2>Not sure which one you need?</h2>
+          <p>Tell me how your calls and leads come in today. I'll tell you honestly which option makes sense, even if it's the cheaper one.</p>
         </div>
-      </section>
-
-      <section>
-        <div class="wrap grid-2">
-          <div>
-            <h2>Every plan includes</h2>
-            <ul>
-              <li>A free custom demo in 48 hours, before you pay</li>
-              <li>Setup done for you. You don't need to touch anything technical</li>
-              <li>The 10-test Go-Live Test, with the results sheet sent to you</li>
-              <li>Changes to answers, hours and prices when your business changes</li>
-              <li>Your own client portal to see usage and bills anytime</li>
-              <li>Direct contact with me. No call centers, no ticket queue</li>
-            </ul>
-          </div>
-          <div>
-            <h2>Not included</h2>
-            <ul class="price-card not-list" style="list-style:none;padding:0">
-              <li>Outbound calling or cold calling of any kind</li>
-              <li>Building or redesigning your website</li>
-              <li>Running paid ads</li>
-              <li>Paid software you choose to add (for example a new CRM or booking tool)</li>
-              <li>Legal or compliance advice for your industry</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="wrap">
-          <div class="cta-box">
-            <h2>Not sure which one you need?</h2>
-            <p>Tell me how your calls and leads come in today. I'll tell you honestly which option makes sense, even if it's the cheaper one.</p>
-            <a class="btn" href="/contact">Ask me</a>
-          </div>
-        </div>
+        <a class="btn btn-light" href="/contact">Ask me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="wrap footer-inner">
-        <span>&copy; <span data-year>2026</span> Moaviz Hassan. AI call agents and website chatbots for US service businesses.</span>
-        <span class="footer-links"><a href="mailto:moavizhassan1427@gmail.com">Email</a><a href="https://wa.me/923056782211" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/moaviz/" target="_blank" rel="noopener">LinkedIn</a></span>
-      </div>
+      <span>&copy; <span data-year>2026</span> Moaviz Hassan. AI call agents and website chatbots for US service businesses.</span>
+      <span class="footer-links"><a href="mailto:moavizhassan1427@gmail.com">Email</a><a href="https://wa.me/923056782211" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/moaviz/" target="_blank" rel="noopener">LinkedIn</a></span>
     </footer>
   </div>
 
-  <script src="/js/main.js?v=4" defer></script>
+  <script src="/js/main.js?v=5" defer></script>
 
   <!-- ===== AI WEBSITE CHATBOT =====
        Paste your chatbot embed code on the line below.
-       It must be pasted on every page (all 6 .html files). -->
+       It must be pasted on every page (all 7 .html files). -->
   <script src="https://aicanhandle.com/api/public/chatbot-widget.js?id=e8c0a582-edd2-4cf7-9a53-c64f85953d5a" defer></script>
 </body>
 </html>

@@ -61,6 +61,7 @@
     var state = {
       text: root.getAttribute('data-text') || 'normal',
       contrast: root.getAttribute('data-contrast') || 'normal',
+      motion: root.getAttribute('data-motion') || 'normal',
       theme: root.getAttribute('data-theme') || 'light'
     };
     panel.querySelectorAll('[data-set]').forEach(function (btn) {
@@ -106,8 +107,10 @@
     if (reset) reset.addEventListener('click', function () {
       root.removeAttribute('data-text');
       root.removeAttribute('data-contrast');
+      root.removeAttribute('data-motion');
       save('text', 'normal');
       save('contrast', 'normal');
+      save('motion', 'normal');
       setTheme('light');
     });
   }
@@ -152,6 +155,44 @@
         btn.disabled = false;
       });
     });
+  }
+
+  // ---------- Floating dots in the background ----------
+  var canvas = document.querySelector('.dots');
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext('2d'), dots = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var still = function () {
+      return root.getAttribute('data-motion') === 'reduce' ||
+        (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    };
+    var resize = function () {
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(70, (w * h) / 22000));
+      dots = [];
+      for (var i = 0; i < n; i++) {
+        dots.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + 0.8,
+          vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18, a: Math.random() * 0.5 + 0.25 });
+      }
+    };
+    var draw = function () {
+      ctx.clearRect(0, 0, w, h);
+      var color = root.getAttribute('data-theme') === 'dark' ? '142,166,255' : '47,85,228';
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        if (!still()) {
+          d.x += d.vx; d.y += d.vy;
+          if (d.x < -5) d.x = w + 5; if (d.x > w + 5) d.x = -5;
+          if (d.y < -5) d.y = h + 5; if (d.y > h + 5) d.y = -5;
+        }
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + color + ',' + d.a + ')'; ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    };
+    resize(); draw();
+    window.addEventListener('resize', resize);
   }
 
   // Footer year
