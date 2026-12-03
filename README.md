@@ -42,7 +42,7 @@ If you change the phone number fee ($10/month), also change it in `faq.html` ("H
 ## If you change the CSS or JS files
 
 Browsers keep these files for up to an hour. After editing `css/style.css` or `js/main.js`,
-change the number in `style.css?v=7` and `main.js?v=7` (in all 8 `.html` files) to the next number, e.g. `v=8`.
+change the number in `style.css?v=8` and `main.js?v=8` (in all 8 `.html` files) to the next number, e.g. `v=9`.
 Then every visitor gets the new version right away.
 
 ## Things that appear on every page
