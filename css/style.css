@@ -501,3 +501,9 @@ textarea { min-height: 130px; resize: vertical; }
   .sheet-head dl { text-align: left; }
   .a11y-panel { left: 12px; right: 12px; width: auto; }
 }
+
+/* ---------- Small additions ---------- */
+.form-note { font-size: .82rem; color: var(--muted); margin: 0; }
+.pill-light { color: var(--ink); border-color: var(--line); background: var(--soft); margin-top: 4px; }
+.pill-light svg { color: var(--accent); }
+.pill-light:hover { color: var(--ink); border-color: var(--ink); }

@@ -13,6 +13,7 @@ Hosted free on Cloudflare (Workers). Every push to GitHub updates the live site 
 | `about.html` | About |
 | `faq.html` | FAQ |
 | `contact.html` | Contact (form, Calendly, email, WhatsApp) |
+| `privacy.html` | Privacy page (what the site collects). Update it if you add new tools |
 | `404.html` | "Page not found" page |
 | `css/style.css` | All colors, fonts and spacing. Colors are at the top: `--accent` is the blue, `--ink` the dark navy, `--bg` the page background |
 | `fonts/` | The Archivo font, hosted on your site. Leave it alone. |
@@ -41,12 +42,12 @@ If you change the phone number fee ($10/month), also change it in `faq.html` ("H
 ## If you change the CSS or JS files
 
 Browsers keep these files for up to an hour. After editing `css/style.css` or `js/main.js`,
-change the number in `style.css?v=5` and `main.js?v=5` (in all 7 `.html` files) to the next number, e.g. `v=6`.
+change the number in `style.css?v=6` and `main.js?v=6` (in all 8 `.html` files) to the next number, e.g. `v=7`.
 Then every visitor gets the new version right away.
 
 ## Things that appear on every page
 
-The sidebar, footer and chatbot code are copied into all 7 `.html` files.
+The sidebar, footer and chatbot code are copied into all 8 `.html` files.
 To change them everywhere at once, use VS Code (free): open the folder, press `Ctrl + Shift + H`
 (Find and Replace in all files), and replace the old text with the new text.
 
@@ -68,7 +69,7 @@ To change them everywhere at once, use VS Code (free): open the folder, press `C
 ## The chatbot widget
 
 Search for `AI WEBSITE CHATBOT` in each `.html` file and paste your embed code on the line below it.
-It must go in all 7 files.
+It must go in all 8 files.
 
 ## The contact form (Formspree)
 
