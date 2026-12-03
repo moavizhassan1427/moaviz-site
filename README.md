@@ -14,7 +14,8 @@ Hosted free on Cloudflare (Workers). Every push to GitHub updates the live site 
 | `faq.html` | FAQ |
 | `contact.html` | Contact (form, Calendly, email, WhatsApp) |
 | `404.html` | "Page not found" page |
-| `css/style.css` | All colors, fonts and spacing |
+| `css/style.css` | All colors, fonts and spacing (colors are at the top) |
+| `fonts/` | The Archivo font, hosted on your site. Leave it alone. |
 | `js/main.js` | Dark mode, accessibility menu, mobile menu, form. You rarely need to touch it. |
 | `assets/` | Images: logo icon (`favicon.svg`) and share image (`share-image.png`) |
 | `_headers`, `wrangler.jsonc`, `.assetsignore` | Cloudflare settings. Leave them alone. |
