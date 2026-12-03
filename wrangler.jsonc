@@ -1,0 +1,10 @@
+// Cloudflare settings for this website. You don't need to edit this file.
+{
+  "name": "moaviz-site",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

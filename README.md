@@ -1,7 +1,7 @@
 # Moaviz Hassan — business website
 
 Plain HTML, CSS and JavaScript. No build step, nothing to install.
-Hosted free on Cloudflare Pages. Every push to GitHub updates the live site in about a minute.
+Hosted free on Cloudflare (Workers). Every push to GitHub updates the live site in about a minute.
 
 ## What each file is
 
@@ -17,7 +17,7 @@ Hosted free on Cloudflare Pages. Every push to GitHub updates the live site in a
 | `css/style.css` | All colors, fonts and spacing |
 | `js/main.js` | Dark mode, accessibility menu, mobile menu, form. You rarely need to touch it. |
 | `assets/` | Images: logo icon (`favicon.svg`) and share image (`share-image.png`) |
-| `_headers` | Cloudflare speed settings. Leave it alone. |
+| `_headers`, `wrangler.jsonc`, `.assetsignore` | Cloudflare settings. Leave them alone. |
 
 ## How to change text (easiest way: on GitHub, in your browser)
 
@@ -77,7 +77,7 @@ The free plan allows 50 messages a month. Formspree emails each message to you.
 ## Connecting a custom domain later (e.g. moavizhassan.com)
 
 1. Buy the domain. Cloudflare Registrar sells at cost price, with no markup.
-2. Cloudflare dashboard → **Workers & Pages** → your project → **Custom domains** → **Set up a custom domain** → type it → follow the steps.
+2. Cloudflare dashboard → **Workers & Pages** → **moaviz-site** → **Settings** → **Domains & Routes** → **Add** → **Custom domain** → type it → follow the steps.
    If the domain is on Cloudflare already, it connects by itself. If you bought it elsewhere, Cloudflare tells you which DNS record to add there.
-3. Then replace `https://moaviz-site.pages.dev` with your new address in all files (VS Code `Ctrl + Shift + H`),
+3. Then replace `https://moaviz-site.moavizhassan1427.workers.dev` with your new address in all files (VS Code `Ctrl + Shift + H`),
    including `sitemap.xml` and `robots.txt`, so Google and LinkedIn use the new address.
