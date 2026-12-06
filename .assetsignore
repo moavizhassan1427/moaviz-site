@@ -3,3 +3,5 @@ wrangler.jsonc
 .assetsignore
 .gitignore
 .git
+worker.js
+CHATBOT.md

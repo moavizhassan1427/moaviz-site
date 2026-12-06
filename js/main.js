@@ -124,11 +124,21 @@
   var form = document.getElementById('contact-form');
   if (form) {
     var status = document.getElementById('form-status');
+    var fallbackEmail = form.getAttribute('data-fallback-email');
+    // Error message with the email address as a backup, so a lead is never stuck.
+    var showError = function (text) {
+      status.className = 'form-status err';
+      status.textContent = text + ' Please email us at ';
+      var link = document.createElement('a');
+      link.href = 'mailto:' + fallbackEmail;
+      link.textContent = fallbackEmail;
+      status.appendChild(link);
+      status.appendChild(document.createTextNode(' instead.'));
+    };
     form.addEventListener('submit', function (e) {
       if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
         e.preventDefault();
-        status.className = 'form-status err';
-        status.textContent = 'The form is not connected yet. Please email me instead.';
+        showError('The form is not connected yet.');
         return;
       }
       e.preventDefault();
@@ -144,13 +154,12 @@
         if (res.ok) {
           form.reset();
           status.className = 'form-status ok';
-          status.textContent = 'Thanks. I got your message and will reply within one business day.';
+          status.textContent = 'Thanks, we\'ll reply within one business day.';
         } else {
           throw new Error('bad response');
         }
       }).catch(function () {
-        status.className = 'form-status err';
-        status.textContent = 'Something went wrong. Please email me directly instead.';
+        showError('Sorry, your request didn\'t send.');
       }).finally(function () {
         btn.disabled = false;
       });
@@ -195,23 +204,38 @@
     window.addEventListener('resize', resize);
   }
 
-  // ---------- Chatbot photo ----------
+  // ---------- Chatbot photo and "Open the chat" buttons ----------
   // The chatbot builder still has its built-in stock photo selected.
-  // On this site, show the MH logo in its place. If a custom photo is
+  // On this site, show the Vellmarch logo in its place. If a custom photo is
   // uploaded in the chatbot builder later, this finds nothing and does nothing.
+  // Buttons marked data-open-chat stay hidden until the chat button has loaded.
   (function () {
-    var MH_PHOTO = '/assets/mh-avatar-256.jpg';
+    var LOGO_PHOTO = '/assets/vellmarch-avatar-256.png';
     var STOCK = 'img[src$="/avatar-male.png"], img[src$="/avatar-female.png"]';
-    function swapPhoto() {
+    var openers = document.querySelectorAll('[data-open-chat]');
+    function sync() {
       var imgs = document.querySelectorAll(STOCK);
       for (var i = 0; i < imgs.length; i++) {
         imgs[i].removeAttribute('srcset');
-        imgs[i].src = MH_PHOTO;
+        imgs[i].src = LOGO_PHOTO;
+      }
+      if (document.getElementById('cwb')) {
+        for (var j = 0; j < openers.length; j++) openers[j].hidden = false;
       }
     }
-    swapPhoto();
+    for (var k = 0; k < openers.length; k++) {
+      openers[k].addEventListener('click', function () {
+        var launcher = document.getElementById('cwb');
+        var chatPanel = document.getElementById('cwp');
+        if (!launcher) return;
+        if (!(chatPanel && chatPanel.classList.contains('open'))) launcher.click();
+        var input = chatPanel && chatPanel.querySelector('textarea, input[type="text"]');
+        if (input) setTimeout(function () { input.focus(); }, 150);
+      });
+    }
+    sync();
     if ('MutationObserver' in window) {
-      new MutationObserver(swapPhoto).observe(document.body, {
+      new MutationObserver(sync).observe(document.body, {
         childList: true, subtree: true, attributes: true, attributeFilter: ['src']
       });
     }
