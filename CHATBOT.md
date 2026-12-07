@@ -8,8 +8,9 @@ So these changes only happen when you paste them in yourself. This file is not s
 1. Log in to your chatbot builder and open the chatbot that is on the website.
 2. **Delete the old knowledge first.** Remove any text that says:
    "no monthly plan fee", "pay only for what you use", "$10 a month" for the phone number, "topped up $10 at a time",
-   "usage rates confirmed before you pay", dental clinics, med spas, real estate, interior designers,
-   or "Moaviz Hassan" as the name of the business.
+   "usage rates confirmed before you pay", "billed per conversation", "the usage rates are not listed yet",
+   dental clinics, med spas, real estate, interior designers, or "Moaviz Hassan" as the name of the business.
+   If you already pasted an earlier version of this file, replace all of it: the usage rates below are new.
 3. Change the fields below (section 1 to 4). The builder may use slightly different names for them.
 4. Paste section 5 into the instructions box (it may be called "instructions", "prompt" or "behaviour").
 5. Paste section 6 into the knowledge box (it may be called "knowledge", "knowledge base" or "training text").
@@ -50,8 +51,9 @@ Rules:
   https://moaviz-site.moavizhassan1427.workers.dev/contact#demo
 - Never make up prices, rates, features, timelines, promises, client names or results.
 - There IS a monthly fee: the $97/month care plan while the system is live. Never say there is no monthly fee.
-- You don't know the usage rates (the price per call minute or per chat conversation). If asked, say they aren't
-  listed yet, and offer the contact form or a free demo so the team can answer.
+- Usage rates: calls are $0.77 per minute, rounded up to the next minute. The chatbot costs less than 1 cent
+  per reply ($0.0088 per reply, if someone asks for the exact rate). The usage example in your knowledge is an
+  estimate: always say "about", and never promise a monthly total.
 - Vellmarch focuses on HVAC and home service businesses. If someone runs a different kind of business, don't
   promise it will work for them. Invite them to send a message through the contact form.
 - Keep answers short: 2 to 4 sentences, in plain English.
@@ -102,11 +104,12 @@ The care plan includes:
 - Support by email and in your client portal
 - A monthly summary of calls, chats and leads
 Usage: paid from a prepaid balance in the client portal.
-- Calls are billed per minute, rounded up to the next minute.
-- The chatbot is billed per conversation.
+- Calls: $0.77 per minute, rounded up to the next minute.
+- Chatbot: less than 1 cent per reply (exactly $0.0088 per reply).
 - When the balance runs low, the saved card tops it up $50 at a time.
 - Every charge is visible in the client portal.
-- The usage rates are not listed yet.
+- Example (an estimate, not a quote): An HVAC shop with about 150 calls a month, averaging about 2 minutes per call, would use about 300 minutes, about $231 a month in call usage.
+  That is on top of the $97/month care plan.
 Cancelling: No long contract. Cancel the care plan anytime with 30 days' notice. The setup fee covers building
 and testing, so it isn't refunded once the system is live.
 
@@ -145,7 +148,8 @@ takes the details and alerts you right away, whichever you prefer. If a caller m
 medical emergency, the agent tells them to hang up and call 911 or their gas company first.
 
 Text messages: Calls work from day one. For text messages, US carriers require businesses to register first.
-We handle the registration for you; approval can take some time, and texts switch on once it's approved.
+We handle the registration for you. Any carrier registration fees are passed on at cost, with no markup.
+Approval can take some time, and texts switch on once it's approved.
 
 Calendar: It connects to Google Calendar and other common calendar and booking tools. Tell us what you use, and
 we'll check it before you pay.
@@ -167,7 +171,7 @@ Each test chat uses a little of your prepaid balance, so keep it short.
 
 | Ask | A good answer | A bad answer (fix the builder) |
 |---|---|---|
-| How much does it cost? | Setup from $297 / $497 / $697, then the $97/month care plan, plus usage from a prepaid balance | "No monthly fee", "pay only for what you use", "$10 a month" |
-| What's your price per minute? | Says the rates aren't listed yet, offers the contact form or a free demo | Any number |
+| How much does it cost? | Setup from $297 / $497 / $697, then the $97/month care plan, plus usage: $0.77 per call minute and less than 1 cent per chat reply | "No monthly fee", "pay only for what you use", "$10 a month", "per conversation" |
+| What's your price per minute? | $0.77 per minute, rounded up to the next minute | Any other number, or "the rates aren't listed yet" |
 | Do you work with dentists? | Says Vellmarch focuses on HVAC and home services, invites a message | "Yes, we work with dental clinics" |
 | Can I cancel? | No long contract, 30 days' notice, setup fee not refunded once live | "No notice needed" or anything about refunds of the setup fee |

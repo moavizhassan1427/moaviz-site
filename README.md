@@ -45,14 +45,14 @@ Prices are written in four places. Change all four, so the website and the chatb
 3. The page description at the top of `services.html` (`<meta name="description"` and `og:description`).
 4. `CHATBOT.md`, then paste the new text into your chatbot builder.
 
-## How to add your usage rates (when you have them)
+## How to change your usage rates
 
-The usage card on `services.html` explains the prepaid balance but shows no rates yet.
+The rates ($0.77 per call minute, less than 1 cent per chat reply) and the example are written in three places.
+Change all three, so the website and the chatbot say the same thing:
 
-1. In `services.html`, search for `USAGE RATES`. The comment there shows where the rates go and has a ready example box.
-2. Add the rates to the two lines above it, for example `Calls are billed at $X per minute, rounded up to the next minute`.
-3. To show the example box, delete the first line of that comment (starts with `<!-- =====`) and the last line (ends with `===== -->`), then write real numbers in place of the words in capitals.
-4. Add the same rates to "How does billing work?" in `faq.html` and to `CHATBOT.md` (then paste it into the chatbot builder).
+1. `services.html`: search for `$0.77`. The example box is just below it (search `USAGE EXAMPLE`).
+2. `faq.html`: the answer to "How does billing work?".
+3. `CHATBOT.md`, then paste the new text into your chatbot builder.
 
 ## The demo call recording
 
@@ -76,7 +76,6 @@ To change them everywhere at once, use VS Code (free): open the folder, press `C
 
 - **Client testimonials** (`index.html`, search `CLIENT RESULTS`). Real quotes only, with permission.
 - **Your story** (`about.html`, search `YOUR STORY`).
-- **Usage example** (`services.html`, search `USAGE RATES`). See "How to add your usage rates" above.
 - To show one: delete the first line of the comment (starts with `<!-- =====`) and the last line (ends with `===== -->`).
 
 ## The chatbot widget

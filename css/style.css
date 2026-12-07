@@ -387,6 +387,7 @@ html[data-motion="reduce"] .call-lines .line, html[data-motion="reduce"] .call-r
 .price-card .checks { margin-bottom: 22px; }
 .price-card.featured { border: 1.5px solid var(--accent); box-shadow: 0 24px 48px -28px rgba(47,85,228,.6); background: var(--surface); }
 .fine { font-size: .88rem; color: var(--muted); margin: 22px 0 0; }
+.usage-example { margin: 20px 0 0; }
 
 /* ---------- Demos ---------- */
 .try .btn { margin-left: auto; flex: none; }
