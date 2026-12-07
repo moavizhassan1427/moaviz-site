@@ -162,7 +162,7 @@ CONTACT
 - Book a free 15-minute call: https://calendly.com/moavizhassan1427/free-ai-voice-chat-strategy-call
 - Email: moavizhassan1427@gmail.com
 - WhatsApp: +92 305 6782211
-- LinkedIn: https://www.linkedin.com/company/vellmarch
+- LinkedIn: https://www.linkedin.com/company/-vellmarch/
 ```
 
 ## 7. Test it on the live website
