@@ -155,11 +155,11 @@ Calendar: It connects to Google Calendar and other common calendar and booking t
 we'll check it before you pay.
 
 Location: Do not bring up where the team is based. If asked, say Vellmarch works remotely with US businesses,
-the system runs 24/7 on its own. For anything else, they can email ceo@vellmarch.com.
+the system runs 24/7 on its own. For anything else, they can email moaviz@vellmarch.com.
 
 CONTACT
 - Free demo request form: https://vellmarch.com/contact#demo
-- Email: ceo@vellmarch.com
+- Email: moaviz@vellmarch.com
 - WhatsApp: +92 305 6782211
 - LinkedIn: https://www.linkedin.com/company/-vellmarch/
 ```
