@@ -69,6 +69,16 @@
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
             if (!res.ok || !data.ok) { var err = new Error('bad'); err.msg = data.error; throw err; }
+            if (data.notify) {
+              // Email copy of the lead (the lead is already saved in the dashboard).
+              var mail = new FormData(form);
+              ['_t', 'src', 'landing', 'utm', '_gotcha'].forEach(function (k) { mail.delete(k); });
+              mail.append('_subject', 'New lead: ' + (mail.get('business') || '') + ' (' + (mail.get('name') || '') + ')');
+              mail.append('came_from', store.get('vm_src') || store.get('vm_utm') || 'Direct');
+              mail.append('dashboard', 'https://vellmarch.com/admin');
+              return fetch('https://formspree.io/f/xljnrnld', { method: 'POST', body: mail, headers: { 'Accept': 'application/json' } })
+                .catch(function () {});
+            }
           });
         })
         .then(function () {
