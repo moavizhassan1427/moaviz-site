@@ -3,207 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- SEO: the title and description Google shows. Edit these per page. -->
   <title>FAQ | Vellmarch</title>
-  <meta name="description" content="Vellmarch FAQ: wrong answers, urgent calls, your phone number, text messages, pricing and cancelling, in plain English.">
-  <link rel="canonical" href="https://moaviz-site.moavizhassan1427.workers.dev/faq">
-
-  <!-- Share preview for LinkedIn, Facebook and X -->
+  <meta name="description" content="Straight answers about AI call agents and chatbots: cost, setup, phone numbers, urgent calls and more.">
+  <link rel="canonical" href="https://vellmarch.com/faq">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Vellmarch">
   <meta property="og:title" content="FAQ | Vellmarch">
-  <meta property="og:description" content="Vellmarch FAQ: wrong answers, urgent calls, your phone number, text messages, pricing and cancelling, in plain English.">
-  <meta property="og:url" content="https://moaviz-site.moavizhassan1427.workers.dev/faq">
-  <meta property="og:image" content="https://moaviz-site.moavizhassan1427.workers.dev/assets/og-image.png">
-  <meta property="og:image:alt" content="Vellmarch logo with the line: Every call answered. Every lead followed up.">
+  <meta property="og:description" content="Straight answers about AI call agents and chatbots: cost, setup, phone numbers, urgent calls and more.">
+  <meta property="og:url" content="https://vellmarch.com/faq">
+  <meta property="og:image" content="https://vellmarch.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-
   <link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#fafaf7">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=9">
-
-  <!-- Applies saved dark mode / text size before the page shows (stops flicker) -->
-  <script>
-    (function () {
-      var r = document.documentElement, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-      try { if (localStorage.getItem('prefs') !== '4') { localStorage.removeItem('text'); localStorage.removeItem('contrast'); localStorage.setItem('prefs', '4'); } } catch (e) {}
-      var t = g('theme'); if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      r.setAttribute('data-theme', t);
-      var s = g('text'); if (s && s !== 'normal') r.setAttribute('data-text', s);
-      var c = g('contrast'); if (c && c !== 'normal') r.setAttribute('data-contrast', c);
-      var m = g('motion'); if (m === 'reduce') r.setAttribute('data-motion', 'reduce');
-    })();
-  </script>
+  <link rel="stylesheet" href="/css/style.css?v=10">
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
-  <canvas class="dots" aria-hidden="true"></canvas>
+  <a class="skip" href="#content">Skip to content</a>
 
-  <!-- Mobile top bar (shows on small screens only) -->
-  <header class="topbar">
-    <a class="brand-mini" href="/" aria-label="Vellmarch, home"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#1B2A6B"/><path d="M33 37 L60 86 L87 37" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94" cy="24" r="9" fill="#F26B3A"/></svg><span class="wordmark">Vellmarch</span></a>
-    <button class="round menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Vellmarch, home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#1B2A6B"/><path d="M33 37 L60 86 L87 37" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94" cy="24" r="9" fill="#F26B3A"/></svg><span>Vellmarch</span></a>
+      <nav class="links" id="links" aria-label="Main">
+        <a href="/services">Pricing</a><a href="/demos">Demos</a><a href="/about">About</a><a href="/faq" aria-current="page">FAQ</a><a href="/contact">Contact</a>
+        <a class="btn btn-primary btn-sm" href="/contact">Free demo</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </header>
 
-  <!-- ===== Sidebar (same on every page) ===== -->
-  <aside class="sidebar" id="sidebar" aria-label="Main">
-    <div class="brand-block">
-      <a class="profile" href="/" aria-label="Vellmarch, home">
-        <span class="profile-row"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#1B2A6B"/><path d="M33 37 L60 86 L87 37" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94" cy="24" r="9" fill="#F26B3A"/></svg><span class="profile-name">Vellmarch</span></span>
-        <span class="profile-role">AI call agents &amp; chatbots</span>
-      </a>
-      <p class="status">Taking new clients</p>
-    </div>
-    <div class="socials">
-        <a class="round" href="mailto:moavizhassan1427@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
-        <a class="round" href="https://www.linkedin.com/company/-vellmarch/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg></a>
-        <a class="round" href="https://wa.me/923056782211" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a>
-        <a class="round" href="https://www.facebook.com/moavizfb" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.2C16.6 2.1 15.4 2 14 2c-2.9 0-4.5 1.7-4.5 4.7v1.8H6.5V12h3v10h4V12h3.1l.5-3.5H14z"/></svg></a>
-        <button class="round" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    </div>
-
-    <nav class="nav" aria-label="Pages">
-        <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Home</span></a>
-        <a href="/services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Services & Pricing</span></a>
-        <a href="/demos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3V9z"/></svg><span>Demos</span></a>
-        <a href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>About</span></a>
-        <a href="/faq" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></svg><span>FAQ</span></a>
-        <a href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a>
-    </nav>
-
-    <div class="side-bottom">
-      <a class="btn btn-accent btn-block" href="/contact#demo">Get a free demo</a>
-      <div class="side-foot">
-        <button class="round round-dark" type="button" data-a11y-open aria-controls="a11y-panel" aria-label="Accessibility options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 2 8-2M12 10.5v5m0 0-3 6m3-6 3 6"/></svg></button>
-        <span>&copy; <span data-year>2026</span> Vellmarch</span>
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap center">
+        <span class="eyebrow">FAQ</span>
+        <h1 class="center">Straight answers.</h1>
       </div>
-    </div>
-  </aside>
+    </section>
 
-  <!-- ===== Accessibility options ===== -->
-  <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden>
-    <button class="a11y-close" type="button" aria-label="Close">&times;</button>
-    <h2>Accessibility</h2>
-    <div class="a11y-group">
-      <span>Text size</span>
-      <div class="seg">
-        <button type="button" data-set="text:normal">A</button>
-        <button type="button" data-set="text:large" style="font-size:1rem">A+</button>
-        <button type="button" data-set="text:xlarge" style="font-size:1.1rem">A++</button>
-      </div>
-    </div>
-    <div class="a11y-group">
-      <span>Contrast</span>
-      <div class="seg">
-        <button type="button" data-set="contrast:normal">Normal</button>
-        <button type="button" data-set="contrast:high">High</button>
-      </div>
-    </div>
-    <div class="a11y-group">
-      <span>Motion</span>
-      <div class="seg">
-        <button type="button" data-set="motion:normal">On</button>
-        <button type="button" data-set="motion:reduce">Reduced</button>
-      </div>
-    </div>
-    <div class="a11y-group">
-      <span>Theme</span>
-      <div class="seg">
-        <button type="button" data-set="theme:light">Light</button>
-        <button type="button" data-set="theme:dark">Dark</button>
-      </div>
-    </div>
-    <button class="btn btn-ghost btn-block btn-sm" type="button" data-reset>Reset to default</button>
-  </div>
-
-  <div class="main">
-    <main id="content">
-      <header class="page-head">
-        <p class="eyebrow">FAQ</p>
-        <h1>Questions we get asked a lot</h1>
-        <p class="intro">Straight answers. If your question isn't here, ask us directly.</p>
-      </header>
-
-      <section class="panel">
-        <div class="dark-card faq">
-          <p class="label">FAQ</p>
-          <h2>Quick answers.<br><span>Still have one? Book a call.</span></h2>
-          <!-- To add a question: copy one <details> ... </details> block and edit it. -->
-          <details open>
-            <summary><span class="q-no" aria-hidden="true">01</span><span>My customers hate talking to AI. Won't this annoy them?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>Most people don't hate AI. They hate phone menus, hold music and voicemail. The agent answers right away and talks in normal sentences. If a caller asks for a person, it transfers the call during your business hours, or takes a message for a callback.</p><p>Don't take our word for it. Make the 3-minute test call in your free demo, or have a friend make it, and judge for yourself.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">02</span><span>What if it says something wrong?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>It only answers from the information you approve. If it doesn't know something, it says so and takes a message instead of guessing.</p><p>You can read the transcript of every call in your client portal, and if you spot an answer you don't like, tell us and we'll fix it. It only goes live after you say OK.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">03</span><span>Do I need a new phone number?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>No. You keep your current number. Your agent gets its own line (included in your care plan), and you forward your calls to it. You choose when: all calls, only after hours, or only when you don't pick up. Your customers keep calling the number they already know.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">04</span><span>Can I cancel?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>Yes. No long contract. Cancel the care plan anytime with 30 days' notice. The setup fee covers building and testing, so it isn't refunded once the system is live.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">05</span><span>How does billing work?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>You pay a one-time setup fee: from $297 for the website chatbot, from $497 for the AI call agent, or from $697 for the full system. While your system is live, there is a care plan of $97 a month. It includes your AI phone number, changes to answers, hours, prices and services when your business changes, support by email and in your client portal, and a monthly summary of calls, chats and leads. One care plan covers both tools.</p><p>Usage is paid from a prepaid balance in your client portal. Calls are $0.77 per minute, rounded up to the next minute, and the chatbot costs less than 1 cent per reply. When your balance runs low, your saved card tops it up $50 at a time. Every charge is visible in the portal.</p><p>Example: An HVAC shop with about 150 calls a month, averaging about 2 minutes per call, would use about 300 minutes, about $231 a month in call usage. That's on top of the $97/month care plan.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">06</span><span>Does it make sales calls for me?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>No. It's set up to answer incoming calls only, not to make calls on its own. After a booking, it sends the confirmations and follow-ups your customers expect, by text or email.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">07</span><span>Will it work with my calendar?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>It connects to Google Calendar and other common calendar and booking tools. Tell us what you use, and we'll check it before you pay.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">08</span><span>What happens with urgent calls?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>You decide what counts as urgent, like no heat in winter or a burst pipe. During business hours, those calls go straight to you or your team. After hours, they can go to your on-call technician, or the agent takes the details and alerts you right away, whichever you prefer.</p><p>If a caller mentions a gas smell, fire or a medical emergency, the agent tells them to hang up and call 911 or their gas company first.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">09</span><span>How long does setup take?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>After you say yes, setup usually takes 5 to 7 business days. The free demo comes first, so you can try it before you pay.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">10</span><span>Will the text confirmations work right away?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>Calls work from day one. For text messages, US carriers require businesses to register first. We handle the registration for you. Any carrier registration fees are passed on at cost, with no markup. Approval can take some time, and texts switch on once it's approved.</p></div>
-          </details>
-          <details>
-            <summary><span class="q-no" aria-hidden="true">11</span><span>Vellmarch is based in Pakistan. Is that a problem?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="answer"><p>Not for your customers. The agent and chatbot run 24/7 on their own. You can reach us by email or WhatsApp, and we reply within one business day.</p></div>
-          </details>
-          <div class="dark-foot">
-            <a class="pill-link" href="mailto:moavizhassan1427@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>moavizhassan1427@gmail.com</a>
-            <span class="dark-socials">
-              <a class="round round-glass" href="https://www.linkedin.com/company/-vellmarch/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg></a>
-              <a class="round round-glass" href="https://wa.me/923056782211" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a>
-              <a class="round round-glass" href="https://www.facebook.com/moavizfb" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.2C16.6 2.1 15.4 2 14 2c-2.9 0-4.5 1.7-4.5 4.7v1.8H6.5V12h3v10h4V12h3.1l.5-3.5H14z"/></svg></a>
-            </span>
-          </div>
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="faq reveal">
+          <details><summary>Won't AI annoy my customers?</summary><div class="answer"><p>People hate hold music and voicemail, not quick answers. The agent picks up right away and talks normally. If a caller asks for a person, it transfers during business hours or takes a message.</p><p>Make the test call in your free demo and judge for yourself.</p></div></details>
+          <details><summary>What if it says something wrong?</summary><div class="answer"><p>It only answers from information you approve. If it doesn't know, it says so and takes a message. You can read every call transcript in your portal, and we fix anything you don't like.</p></div></details>
+          <details><summary>Do I need a new phone number?</summary><div class="answer"><p>No. You keep your number and forward calls to your agent's line: all calls, after hours only, or when you don't pick up.</p></div></details>
+          <details><summary>How much does it cost?</summary><div class="answer"><p>Setup is from $297 (chatbot), $497 (call agent) or $697 (both). Then $97 a month for the care plan.</p><p>Usage comes from a prepaid balance: $0.77 per call minute, under 1 cent per chat reply. It tops up $50 at a time. <a href="/services">Full pricing</a>.</p></div></details>
+          <details><summary>Can I cancel?</summary><div class="answer"><p>Yes. No long contract. Cancel with 30 days' notice. The setup fee isn't refunded once you're live.</p></div></details>
+          <details><summary>Does it make sales calls?</summary><div class="answer"><p>No. It answers incoming calls only. After a booking it sends confirmations and follow-ups by text or email.</p></div></details>
+          <details><summary>Will it work with my calendar?</summary><div class="answer"><p>It works with Google Calendar and most booking tools. Tell us what you use and we'll check before you pay.</p></div></details>
+          <details><summary>What about urgent calls?</summary><div class="answer"><p>You decide what's urgent, like no heat or a burst pipe. Those go straight to you or your on-call tech.</p><p>For gas smells, fire or medical emergencies, it tells callers to hang up and call 911 or the gas company first.</p></div></details>
+          <details><summary>How long does setup take?</summary><div class="answer"><p>5 to 7 business days after you say yes.</p></div></details>
+          <details><summary>Do text messages work right away?</summary><div class="answer"><p>Calls work from day one. US carriers require text registration first. We handle it and pass on any carrier fee at cost. Texts switch on once approved.</p></div></details>
+          <details><summary>You're based in Pakistan. Is that a problem?</summary><div class="answer"><p>Not for your customers. Everything runs 24/7 on its own. We reply within one business day by email or WhatsApp.</p></div></details>
         </div>
-      </section>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "My customers hate talking to AI. Won't this annoy them?", "acceptedAnswer": {"@type": "Answer", "text": "Most people don't hate AI. They hate phone menus, hold music and voicemail. The agent answers right away and talks in normal sentences. If a caller asks for a person, it transfers the call during your business hours, or takes a message for a callback. Don't take our word for it. Make the 3-minute test call in your free demo, or have a friend make it, and judge for yourself."}}, {"@type": "Question", "name": "What if it says something wrong?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers from the information you approve. If it doesn't know something, it says so and takes a message instead of guessing. You can read the transcript of every call in your client portal, and if you spot an answer you don't like, tell us and we'll fix it. It only goes live after you say OK."}}, {"@type": "Question", "name": "Do I need a new phone number?", "acceptedAnswer": {"@type": "Answer", "text": "No. You keep your current number. Your agent gets its own line (included in your care plan), and you forward your calls to it. You choose when: all calls, only after hours, or only when you don't pick up. Your customers keep calling the number they already know."}}, {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No long contract. Cancel the care plan anytime with 30 days' notice. The setup fee covers building and testing, so it isn't refunded once the system is live."}}, {"@type": "Question", "name": "How does billing work?", "acceptedAnswer": {"@type": "Answer", "text": "You pay a one-time setup fee: from $297 for the website chatbot, from $497 for the AI call agent, or from $697 for the full system. While your system is live, there is a care plan of $97 a month. It includes your AI phone number, changes to answers, hours, prices and services when your business changes, support by email and in your client portal, and a monthly summary of calls, chats and leads. One care plan covers both tools. Usage is paid from a prepaid balance in your client portal. Calls are $0.77 per minute, rounded up to the next minute, and the chatbot costs less than 1 cent per reply. When your balance runs low, your saved card tops it up $50 at a time. Every charge is visible in the portal. Example: An HVAC shop with about 150 calls a month, averaging about 2 minutes per call, would use about 300 minutes, about $231 a month in call usage. That's on top of the $97/month care plan."}}, {"@type": "Question", "name": "Does it make sales calls for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's set up to answer incoming calls only, not to make calls on its own. After a booking, it sends the confirmations and follow-ups your customers expect, by text or email."}}, {"@type": "Question", "name": "Will it work with my calendar?", "acceptedAnswer": {"@type": "Answer", "text": "It connects to Google Calendar and other common calendar and booking tools. Tell us what you use, and we'll check it before you pay."}}, {"@type": "Question", "name": "What happens with urgent calls?", "acceptedAnswer": {"@type": "Answer", "text": "You decide what counts as urgent, like no heat in winter or a burst pipe. During business hours, those calls go straight to you or your team. After hours, they can go to your on-call technician, or the agent takes the details and alerts you right away, whichever you prefer. If a caller mentions a gas smell, fire or a medical emergency, the agent tells them to hang up and call 911 or their gas company first."}}, {"@type": "Question", "name": "How long does setup take?", "acceptedAnswer": {"@type": "Answer", "text": "After you say yes, setup usually takes 5 to 7 business days. The free demo comes first, so you can try it before you pay."}}, {"@type": "Question", "name": "Will the text confirmations work right away?", "acceptedAnswer": {"@type": "Answer", "text": "Calls work from day one. For text messages, US carriers require businesses to register first. We handle the registration for you. Any carrier registration fees are passed on at cost, with no markup. Approval can take some time, and texts switch on once it's approved."}}, {"@type": "Question", "name": "Vellmarch is based in Pakistan. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "Not for your customers. The agent and chatbot run 24/7 on their own. You can reach us by email or WhatsApp, and we reply within one business day."}}]}</script>
-    </main>
+      </div>
+    </section>
 
-    <footer class="footer">
-      <span>&copy; <span data-year>2026</span> Vellmarch. AI call agents and website chatbots for US service businesses.</span>
-      <span class="footer-links"><a href="mailto:moavizhassan1427@gmail.com">Email</a><a href="https://www.linkedin.com/company/-vellmarch/" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/923056782211" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/moavizfb" target="_blank" rel="noopener">Facebook</a><a href="/privacy">Privacy</a></span>
-    </footer>
-  </div>
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div><h2>Still have a question?</h2><p>Book a free 15-minute call with the founder.</p></div>
+          <a class="btn btn-light" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <script src="/js/main.js?v=9" defer></script>
+  <footer class="footer">
+    <div class="wrap">
+      <span>&copy; <span data-year>2026</span> Vellmarch</span>
+      <nav aria-label="Footer">
+        <a href="mailto:ceo@vellmarch.com">Email</a>
+        <a href="https://www.linkedin.com/company/-vellmarch/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/923056782211" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.facebook.com/moavizfb" target="_blank" rel="noopener">Facebook</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
 
-  <!-- ===== AI WEBSITE CHATBOT =====
-       Paste your chatbot embed code on the line below.
-       It must be pasted on every page (all 8 .html files). -->
+  <script src="/js/main.js?v=10" defer></script>
+
+  <!-- ===== AI WEBSITE CHATBOT (must be on every page) ===== -->
   <script src="https://aicanhandle.com/api/public/chatbot-widget.js?id=e8c0a582-edd2-4cf7-9a53-c64f85953d5a" defer></script>
 </body>
 </html>

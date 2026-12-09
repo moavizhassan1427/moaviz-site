@@ -63,7 +63,7 @@ Change all three, so the website and the chatbot say the same thing:
 ## If you change the CSS or JS files
 
 Browsers keep these files for up to an hour. After editing `css/style.css` or `js/main.js`,
-change the number in `style.css?v=9` and `main.js?v=9` (in all 8 `.html` files) to the next number, e.g. `v=10`.
+change the number in `style.css?v=11` and `main.js?v=10` (in all 8 `.html` files) to the next number, e.g. `v=10`.
 Then every visitor gets the new version right away.
 
 ## Things that appear on every page
