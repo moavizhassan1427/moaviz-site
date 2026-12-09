@@ -12,7 +12,7 @@ Hosted free on Cloudflare (Workers). Every push to GitHub updates the live site 
 | `demos.html` | Demos (try the chatbot, the example call, the call recording) |
 | `about.html` | About (the founder) |
 | `faq.html` | FAQ |
-| `contact.html` | Contact (form, Calendly, email, LinkedIn, WhatsApp, Facebook) |
+| `contact.html` | Contact (form, email, LinkedIn, WhatsApp, Facebook) |
 | `privacy.html` | Privacy page (what the site collects). Update it if you add new tools |
 | `404.html` | "Page not found" page |
 | `css/style.css` | All colors, fonts and spacing. Colors are at the top: `--accent` is the blue, `--ink` the dark navy, `--orange` the main buttons, `--bg` the page background |
