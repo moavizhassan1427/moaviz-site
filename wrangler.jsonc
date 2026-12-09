@@ -2,13 +2,13 @@
 {
   "name": "moaviz-site",
   "compatibility_date": "2026-11-29",
-  // worker.js only runs for the Demos page, to show the call recording once it exists.
+  // worker.js sends workers.dev visitors to vellmarch.com and handles the Demos recording.
   "main": "worker.js",
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/demos", "/demos/", "/demos.html"]
+    "run_worker_first": true
   }
 }

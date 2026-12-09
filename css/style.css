@@ -223,3 +223,11 @@ ol { margin: 0; padding: 0; list-style: none; }
 .list { align-content: start; }
 .links a.btn-primary { color: #fff; padding: 10px 18px; }
 .links a.btn-primary:hover { background: var(--orange-dark); }
+
+/* Chatbot widget: brand color, and keep it small on phones */
+#cwb { background: var(--navy) !important; box-shadow: 0 8px 24px rgba(27, 42, 107, .35) !important; }
+@media (max-width: 640px) {
+  #cwblw { display: none !important; }          /* hide the big greeting bubble */
+  #cw { bottom: 16px !important; right: 16px !important; }
+  #cwb { width: 52px !important; height: 52px !important; }
+}
