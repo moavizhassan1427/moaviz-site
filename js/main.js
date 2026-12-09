@@ -28,9 +28,23 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Contact form (Formspree)
+  // Remember where this visit started (other site, ad campaign, first page),
+  // only for this browser tab, so a lead shows where it came from.
+  var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+  if (!store.get('vm_landing')) {
+    var ref = document.referrer && document.referrer.indexOf(location.host) === -1 ? document.referrer : '';
+    var utm = new URLSearchParams(location.search).get('utm_source') || '';
+    store.set('vm_landing', location.pathname);
+    store.set('vm_src', ref);
+    store.set('vm_utm', utm);
+  }
+
+  // Contact form: sent to our own server (spam checks + dashboard + email)
   var form = document.getElementById('contact-form');
   if (form) {
+    var loadedAt = Date.now();
+    var setHidden = function (n, v) { var i = form.querySelector('input[name="' + n + '"]'); if (i) i.value = v || ''; };
     var status = document.getElementById('form-status');
     var fallback = form.getAttribute('data-fallback-email');
     var showError = function (text) {
@@ -43,18 +57,26 @@
     };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      setHidden('_t', String(loadedAt));
+      setHidden('src', store.get('vm_src'));
+      setHidden('landing', store.get('vm_landing'));
+      setHidden('utm', store.get('vm_utm'));
       var submit = form.querySelector('button[type="submit"]');
       submit.disabled = true;
       status.className = 'status';
       status.textContent = 'Sending...';
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (res) {
-          if (!res.ok) throw new Error('bad response');
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok || !data.ok) { var err = new Error('bad'); err.msg = data.error; throw err; }
+          });
+        })
+        .then(function () {
           form.reset();
           status.className = 'status ok';
           status.textContent = "Got it. We'll reply within one business day.";
         })
-        .catch(function () { showError("Sorry, that didn't send."); })
+        .catch(function (err) { showError((err && err.msg) || "Sorry, that didn't send."); })
         .finally(function () { submit.disabled = false; });
     });
   }

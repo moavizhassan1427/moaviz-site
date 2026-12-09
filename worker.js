@@ -1,28 +1,69 @@
-// Vellmarch website: everything is served as static files.
-// 1. Visitors who land on the old workers.dev address are sent to vellmarch.com.
-// 2. On the Demos page, the call recording player only shows once
-//    /demo-hvac-call.mp3 has been added to the site.
+// Vellmarch website server (Cloudflare Worker).
+// - Sends visitors on the old workers.dev address to vellmarch.com
+// - /api/lead: the contact form (spam checks, saved to the dashboard, emailed to you)
+// - /admin: your private dashboard (leads + visitors)
+// - Counts page visits (no cookies) for the dashboard
+// - Demos page: hides the call recording player until /demo-hvac-call.mp3 exists
+import { ensureDb } from './server/db.js';
+import { logVisit, isPage } from './server/track.js';
+import { handleLead } from './server/leads.js';
+import { handleAdmin } from './server/admin.js';
+
 const DOMAIN = 'https://vellmarch.com';
 const AUDIO_PATH = '/demo-hvac-call.mp3';
+const BLOCKED = /^\/(server|\.git|wrangler|worker\.js|README|CHATBOT|\.assetsignore|\.gitignore)/i;
+
+const SECURITY = {
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'SAMEORIGIN',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'strict-transport-security': 'max-age=31536000',
+  'permissions-policy': 'camera=(), geolocation=()',
+};
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
     if (url.hostname.endsWith('.workers.dev')) {
       return Response.redirect(DOMAIN + url.pathname + url.search, 301);
     }
+    if (BLOCKED.test(url.pathname)) return new Response('Not found', { status: 404 });
 
-    const page = await env.ASSETS.fetch(request);
-    const isDemos = /^\/demos(\.html|\/)?$/.test(url.pathname);
+    const hasDb = !!env.DB;
+    if (hasDb && (url.pathname.startsWith('/admin') || url.pathname === '/api/lead' || isPage(url, request))) {
+      try { await ensureDb(env); } catch (e) { console.error('db init', e); }
+    }
+
+    if (url.pathname === '/api/lead') {
+      if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
+      if (!hasDb) return new Response(JSON.stringify({ ok: false, error: 'Not ready' }), { status: 503 });
+      return handleLead(request, env, ctx);
+    }
+
+    if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
+      if (!hasDb) return new Response('Dashboard database is not connected yet.', { status: 503 });
+      return handleAdmin(request, env, url);
+    }
+
+    let page = await env.ASSETS.fetch(request);
     const type = page.headers.get('content-type') || '';
-    if (!isDemos || !page.ok || !type.includes('text/html')) return page;
+    const isHtml = page.ok && type.includes('text/html');
 
-    const audio = await env.ASSETS.fetch(new Request(new URL(AUDIO_PATH, request.url), { method: 'HEAD' }));
-    if (audio.ok) return page;
+    if (isHtml && hasDb && isPage(url, request)) {
+      ctx.waitUntil(logVisit(request, env, url).catch((e) => console.error('visit', e)));
+    }
 
-    // No recording yet: remove the player so visitors never see an empty one.
-    return new HTMLRewriter()
-      .on('[data-demo-audio]', { element(el) { el.remove(); } })
-      .transform(page);
+    if (isHtml && /^\/demos(\.html|\/)?$/.test(url.pathname)) {
+      const audio = await env.ASSETS.fetch(new Request(new URL(AUDIO_PATH, request.url), { method: 'HEAD' }));
+      if (!audio.ok) {
+        page = new HTMLRewriter().on('[data-demo-audio]', { element(el) { el.remove(); } }).transform(page);
+      }
+    }
+
+    if (!isHtml) return page;
+    const res = new Response(page.body, page);
+    for (const [k, v] of Object.entries(SECURITY)) res.headers.set(k, v);
+    return res;
   },
 };

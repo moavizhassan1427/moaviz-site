@@ -103,3 +103,12 @@ If a message never reaches your inbox, check the **Spam** tab of your form on fo
    If the domain is on Cloudflare already, it connects by itself. If you bought it elsewhere, Cloudflare tells you which DNS record to add there.
 3. Then replace `https://moaviz-site.moavizhassan1427.workers.dev` with your new address in all files (VS Code `Ctrl + Shift + H`),
    including `sitemap.xml` and `robots.txt`, so Google and LinkedIn use the new address.
+
+## Your private dashboard (vellmarch.com/admin)
+
+- Leads from the contact form are saved there (and still emailed to you through Formspree).
+- Visitor stats: where people came from, which pages they read, city/country, device. No cookies.
+- Spam protection: hidden trap field, speed check, link/spam-word checks, 3 sends per hour per visitor.
+- The code is in `worker.js` and the `server/` folder. The data is in the Cloudflare D1 database `vellmarch-dashboard`.
+- Forgot your password? In Cloudflare → D1 → vellmarch-dashboard → Console, run:
+  `DELETE FROM settings WHERE key IN ('pw_hash','pw_salt');` then open vellmarch.com/admin and create a new one.

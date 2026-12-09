@@ -2,7 +2,7 @@
 {
   "name": "moaviz-site",
   "compatibility_date": "2026-11-29",
-  // worker.js sends workers.dev visitors to vellmarch.com and handles the Demos recording.
+  // worker.js runs first for every request: redirects, contact form, dashboard, visit counts.
   "main": "worker.js",
   "assets": {
     "directory": ".",
@@ -10,5 +10,10 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": true
-  }
+  },
+  // Database for leads and visitor stats (the /admin dashboard).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "vellmarch-dashboard", "database_id": "a842dcef-156b-4e74-a7b4-42f6bd6ee41f" }
+  ],
+  "observability": { "enabled": true }
 }

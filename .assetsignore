@@ -5,3 +5,6 @@ wrangler.jsonc
 .git
 worker.js
 CHATBOT.md
+server
+node_modules
+.wrangler
