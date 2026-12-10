@@ -69,6 +69,9 @@
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
             if (!res.ok || !data.ok) { var err = new Error('bad'); err.msg = data.error; throw err; }
+            if (data.notify && window.whop) {
+              try { whop.track('lead', { event_id: 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8), email: String(new FormData(form).get('email') || '') }); } catch (e) {}
+            }
             if (data.notify) {
               // Email copy of the lead (the lead is already saved in the dashboard).
               var mail = new FormData(form);
