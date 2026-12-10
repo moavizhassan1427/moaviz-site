@@ -157,7 +157,7 @@ the system runs 24/7 on its own. For anything else, they can email moaviz@vellma
 CONTACT
 - Free demo request form: https://vellmarch.com/contact#demo
 - Email: moaviz@vellmarch.com
-- WhatsApp: +92 305 6782211
+- WhatsApp: personal WhatsApp (link on the contact page; never share the number)
 - LinkedIn: https://www.linkedin.com/company/-vellmarch/
 ```
 
