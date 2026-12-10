@@ -231,3 +231,6 @@ ol { margin: 0; padding: 0; list-style: none; }
   #cw { bottom: 16px !important; right: 16px !important; }
   #cwb { width: 52px !important; height: 52px !important; }
 }
+
+.care-line{margin:-4px 0 10px;color:var(--navy);font-size:15px}
+.care-line strong{color:var(--orange)}
