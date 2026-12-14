@@ -8,7 +8,7 @@ Hosted free on Cloudflare (Workers). Every push to GitHub updates the live site 
 | File | What it is |
 |---|---|
 | `index.html` | Home page |
-| `services.html` | Services & Pricing (setup fees, care plan, usage) |
+| `services.html` | Services & Pricing (monthly plans, setup, usage) |
 | `demos.html` | Demos (try the chatbot, the example call, the call recording) |
 | `about.html` | About (the founder) |
 | `faq.html` | FAQ |
@@ -39,18 +39,17 @@ If you break something, open the file's **History** on GitHub and copy back the 
 
 Prices are written in four places. Change all four, so the website and the chatbot say the same thing:
 
-1. `services.html`: search for `$297`, `$497`, `$697` and `$97`. Each price is inside `<span class="amount">...</span>`.
-   The line under each setup price starts with `+ $49/$97/$127 per month care plan` (set in `build.py`, `plan(...)`).
+1. `services.html`: search for `$49`, `$99` and `$129` (monthly) and `$99` / `$149` (setup). They are set in `build.py`, `plan(...)`.
 2. `faq.html`: the answer to "How does billing work?".
 3. The page description at the top of `services.html` (`<meta name="description"` and `og:description`).
 4. `CHATBOT.md`, then paste the new text into your chatbot builder.
 
 ## How to change your usage rates
 
-The rates ($0.25 per call minute, less than 1 cent per chat reply) and the example are written in three places.
+The rates ($0.35 per extra call minute, 2 cents per extra chat reply) and the example are written in three places.
 Change all three, so the website and the chatbot say the same thing:
 
-1. `services.html`: search for `$0.25`. The example box is just below it (search `USAGE EXAMPLE`).
+1. `services.html`: search for `$0.35`. The example box is just below it (search `USAGE EXAMPLE`).
 2. `faq.html`: the answer to "How does billing work?".
 3. `CHATBOT.md`, then paste the new text into your chatbot builder.
 

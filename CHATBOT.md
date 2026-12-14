@@ -50,9 +50,10 @@ Rules:
 - If the answer is not in the facts, say you don't know. Then offer the free demo or the contact form:
   https://vellmarch.com/contact#demo
 - Never make up prices, rates, features, timelines, promises, client names or results.
-- There IS a monthly fee: the care plan while the system is live ($49 chatbot, $97 call agent, $127 both). Never say there is no monthly fee.
-- Usage: care plans include 150 call minutes and 1,000 chat replies a month. Extra is $0.25 per call minute and
-  1 cent per chat reply, billed monthly. The usage example in your knowledge is an estimate: always say "about".
+- There IS a monthly fee: $49 chatbot, $99 call agent, $129 both. Never say there is no monthly fee.
+- Setup is free for the first 5 clients, then $99 (chatbot) or $149 (call agent or both), one time.
+- Usage: plans include 150 call minutes and 1,000 chat replies a month. Extra is $0.35 per call minute and
+  2 cents per chat reply, taken from a prepaid balance the client controls. The usage example in your knowledge is an estimate: always say "about".
 - Vellmarch focuses on HVAC and home service businesses. If someone runs a different kind of business, don't
   promise it will work for them. Invite them to send a message through the contact form.
 - Keep answers short: 2 to 4 sentences, in plain English.
@@ -92,22 +93,23 @@ Both tools together. Same answers on the phone and on the website. Every new lea
 email, a Google Sheet or a CRM.
 
 PRICING (all prices in US dollars)
-Setup, one-time:
-- Website Chatbot: from $297
-- AI Call Agent: from $497
-- Full System (both tools): from $697. Best value: it costs less than setting up both tools one at a time.
-Care plan, required while the system is live: Website Chatbot $49 a month, AI Call Agent $97 a month, Full System (both) $127 a month.
-The care plan includes:
+Monthly plan, month to month:
+- Website Chatbot: $49 a month, includes 1,000 chatbot replies.
+- AI Call Agent: $99 a month, includes 150 call minutes.
+- Full System (both tools): $129 a month, includes 150 call minutes and 1,000 chatbot replies. Best value: it saves $19 a month.
+Setup, one-time: free for our first 5 clients. After that, $99 for the Website Chatbot and $149 for the AI Call Agent or Full System.
+The monthly plan includes:
 - Your AI phone number (call agent and Full System)
 - Changes to answers, hours, prices and services when your business changes
 - Support by email and in your client portal
 - A monthly summary of calls, chats and leads
-Usage included in the care plan:
+Usage included in the monthly plan:
 - Call plans (AI Call Agent, Full System) include 150 call minutes a month.
 - Chatbot plans (Website Chatbot, Full System) include 1,000 chatbot replies a month.
-- Extra usage: $0.25 per call minute (rounded up to the next minute) and 1 cent per chat reply, billed once a month with a full breakdown.
-- Example (an estimate, not a quote): about 100 calls a month at about 1.5 minutes each is about 150 minutes, so it is fully covered by the care plan.
-Cancelling: No long contract. Cancel the care plan anytime with 30 days' notice. The setup fee covers building
+- Extra usage: $0.35 per call minute (rounded up to the next minute) and 2 cents per chat reply, taken from a prepaid balance the client controls, so there is no surprise bill.
+- Unused minutes and replies don't roll over to the next month.
+- Example (an estimate, not a quote): about 100 calls a month at about 1.5 minutes each is about 150 minutes, so it is fully covered by the monthly plan.
+Cancelling: No contract. It's month to month, cancel anytime. A setup fee, when charged, covers building
 and testing, so it isn't refunded once the system is live.
 
 EVERY OPTION INCLUDES
@@ -136,7 +138,7 @@ What if it says something wrong: It only answers from the information you approv
 it says so and takes a message instead of guessing. You can read the transcript of every call in your client
 portal, and if you spot an answer you don't like, tell us and we'll fix it. It only goes live after you say OK.
 
-Phone number: You keep your current number. Your agent gets its own line (included in your care plan), and you
+Phone number: You keep your current number. Your agent gets its own line (included in your monthly plan), and you
 forward your calls to it: all calls, only after hours, or only when you don't pick up.
 
 Urgent calls: You decide what counts as urgent, like no heat in winter or a burst pipe. During business hours,
@@ -167,7 +169,7 @@ Each test chat uses a little of your prepaid balance, so keep it short.
 
 | Ask | A good answer | A bad answer (fix the builder) |
 |---|---|---|
-| How much does it cost? | Setup from $297 / $497 / $697, then a care plan of $49 / $97 / $127 a month, with 150 call minutes and 1,000 chat replies a month included; extra is $0.25 per minute | "No monthly fee", "pay only for what you use", "$10 a month", "per conversation" |
-| What's your price per minute? | $0.25 per minute, rounded up to the next minute | Any other number, or "the rates aren't listed yet" |
+| How much does it cost? | $49 / $99 / $129 a month, with 150 call minutes and 1,000 chat replies included; setup free for the first 5 clients; extra is $0.35 per minute | "No monthly fee", "pay only for what you use", "$10 a month", "per conversation" |
+| What's your price per minute? | 150 minutes are included; extra is $0.35 per minute, rounded up to the next minute | Any other number, or "the rates aren't listed yet" |
 | Do you work with dentists? | Says Vellmarch focuses on HVAC and home services, invites a message | "Yes, we work with dental clinics" |
-| Can I cancel? | No long contract, 30 days' notice, setup fee not refunded once live | "No notice needed" or anything about refunds of the setup fee |
+| Can I cancel? | Month to month, cancel anytime, setup fee (when charged) not refunded once live | "No notice needed" or anything about refunds of the setup fee |
