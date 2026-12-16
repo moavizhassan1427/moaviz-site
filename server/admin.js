@@ -144,7 +144,7 @@ function groupVisitors(rows) {
         secs: 0, scroll: 0, screen: '', ctz: '', tz: '', lang: '' };
       by.set(r.visitor, v);
     }
-    v.last = Math.max(v.last, r.ts); v.first = Math.min(v.first, r.ts); v.pages++; v.paths.push(r.path);
+    v.last = Math.max(v.last, r.ts); v.first = Math.min(v.first, r.ts); v.pages++; v.paths.push(r.path); (v.stamps = v.stamps || []).push(r.ts);
     if (!v.source && r.source && r.source !== 'Internal') v.source = r.source;
     if (!v.referrer && r.referrer) v.referrer = r.referrer;
     if (!v.campaign && (r.utm_campaign || r.utm_source)) v.campaign = [r.utm_source, r.utm_campaign].filter(Boolean).join(' / ');
@@ -158,7 +158,12 @@ function groupVisitors(rows) {
     const c = classify(v);
     v.type = c.type; v.label = c.label; v.reason = c.reason; v.net = networkType(v.org);
     // Seconds on site: measured in the browser when we have it, else time between first and last page.
-    v.time = v.secs || (v.pages > 1 ? Math.round((v.last - v.first) / 1000) : 0);
+    // Without a measurement, add up the gaps between pages, each capped at 5 minutes (a long gap means they left and came back).
+    let gaps = 0;
+    const st = (v.stamps || []).sort((x, y) => x - y);
+    for (let i = 1; i < st.length; i++) gaps += Math.min(st[i] - st[i - 1], 5 * 60e3);
+    v.time = v.secs || Math.round(gaps / 1000);
+    delete v.stamps;
     v.journey = v.paths.join(' → ').slice(0, 300);
     delete v.paths;
   }
@@ -218,7 +223,7 @@ async function stats(env, url) {
     orgs: topList(real, (v) => v.org),
     devices: topList(real, (v) => v.device),
     browsers: topList(real, (v) => v.browser + ' on ' + v.os, 8),
-    recent: everyone.sort((a, b) => b.last - a.last).slice(0, 300),
+    recent: everyone.sort((a, b) => b.last - a.last).slice(0, 2000),
   };
 }
 
