@@ -48,7 +48,18 @@ export function geo(request) {
   return {
     country: cf.country || '', region: cf.region || '', city: cf.city || '',
     org: (cf.asOrganization || '').slice(0, 80),
+    asn: cf.asn || null, tz: (cf.timezone || '').slice(0, 60),
   };
+}
+
+function cleanPath(pathname) {
+  return (pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/').slice(0, 200);
+}
+
+async function visitorId(request, env, ua) {
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const day = new Date().toISOString().slice(0, 10);
+  return (await sha256(ip + ua + day + (await salt(env)))).slice(0, 16);
 }
 
 export async function logVisit(request, env, url) {
@@ -65,22 +76,44 @@ export async function logVisit(request, env, url) {
 
   const q = url.searchParams;
   const utm = { s: q.get('utm_source') || '', m: q.get('utm_medium') || '', c: q.get('utm_campaign') || '' };
-  const ip = request.headers.get('cf-connecting-ip') || '';
-  const day = new Date().toISOString().slice(0, 10);
-  const visitor = (await sha256(ip + ua + day + (await salt(env)))).slice(0, 16);
+  const visitor = await visitorId(request, env, ua);
   const g = geo(request);
   const u = parseUA(ua);
-  const path = url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+  const path = cleanPath(url.pathname);
+  const lang = (request.headers.get('accept-language') || '').split(',')[0].trim().slice(0, 20);
 
   await env.DB.prepare(`INSERT INTO visits (ts, path, referrer, source, utm_source, utm_medium, utm_campaign,
-      country, region, city, org, device, browser, os, visitor) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-    .bind(Date.now(), path.slice(0, 200), refHost.slice(0, 120), internal ? 'Internal' : sourceOf(refHost, utm.s),
+      country, region, city, org, device, browser, os, visitor, asn, tz, lang) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+    .bind(Date.now(), path, refHost.slice(0, 120), internal ? 'Internal' : sourceOf(refHost, utm.s),
       utm.s.slice(0, 60), utm.m.slice(0, 60), utm.c.slice(0, 80), g.country, g.region, g.city, g.org,
-      u.device, u.browser, u.os, visitor)
+      u.device, u.browser, u.os, visitor, g.asn, g.tz, lang)
     .run();
 
   // Keep the database small: drop visits older than 400 days, now and then.
   if (Math.random() < 0.01) {
     await env.DB.prepare('DELETE FROM visits WHERE ts < ?').bind(Date.now() - 400 * 864e5).run();
   }
+}
+
+// The page reports back from inside the browser (js/main.js): it really loaded,
+// how long it stayed open, how far it was scrolled, screen size, time zone.
+// No cookies. It updates the visit that was just counted for this page.
+export async function handleBeacon(request, env) {
+  const ua = request.headers.get('user-agent') || '';
+  if (isBot(ua)) return;
+  const cookie = request.headers.get('cookie') || '';
+  if (/(^|;\s*)vm_ignore=1/.test(cookie)) return;
+  const text = (await request.text()).slice(0, 1000);
+  let d;
+  try { d = JSON.parse(text); } catch (e) { return; }
+  const num = (x, max) => Math.max(0, Math.min(max, parseInt(x, 10) || 0));
+  const str = (x, max) => String(x || '').replace(/[^\w\/+\-. x]/g, '').slice(0, max);
+  const path = cleanPath(String(d.p || '/'));
+  const visitor = await visitorId(request, env, ua);
+  await env.DB.prepare(`UPDATE visits SET js = 1, secs = MAX(secs, ?), scroll = MAX(scroll, ?), screen = ?, ctz = ?, wd = ?,
+      lang = COALESCE(NULLIF(?, ''), lang)
+      WHERE id = (SELECT id FROM visits WHERE visitor = ? AND path = ? AND ts > ? ORDER BY ts DESC LIMIT 1)`)
+    .bind(num(d.s, 7200), num(d.d, 100), str(d.w, 20), str(d.z, 60), d.wd ? 1 : 0, str(d.l, 20),
+      visitor, path, Date.now() - 3 * 3600e3)
+    .run();
 }

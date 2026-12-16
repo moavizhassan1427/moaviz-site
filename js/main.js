@@ -122,3 +122,30 @@
 
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+// Visit stats: tells our own dashboard the page really loaded, how long it stayed
+// open and how far it was scrolled. No cookies, nothing sent anywhere else.
+(function () {
+  if (!navigator.sendBeacon || location.pathname.indexOf('/admin') === 0) return;
+  var start = Date.now(), hidden = 0, hiddenAt = 0, maxScroll = 0;
+  function scrolled() {
+    var h = document.documentElement;
+    var p = Math.round((window.scrollY + window.innerHeight) / Math.max(h.scrollHeight, 1) * 100);
+    if (p > maxScroll) maxScroll = Math.min(p, 100);
+  }
+  function send() {
+    var open = Date.now() - start - hidden - (hiddenAt ? Date.now() - hiddenAt : 0);
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var data = { p: location.pathname, s: Math.round(open / 1000), d: maxScroll, w: screen.width + 'x' + screen.height,
+      z: tz, l: navigator.language || '', wd: navigator.webdriver ? 1 : 0 };
+    navigator.sendBeacon('/api/v', new Blob([JSON.stringify(data)], { type: 'text/plain' }));
+  }
+  window.addEventListener('scroll', scrolled, { passive: true });
+  scrolled();
+  setTimeout(send, 2500);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); send(); }
+    else if (hiddenAt) { hidden += Date.now() - hiddenAt; hiddenAt = 0; }
+  });
+})();

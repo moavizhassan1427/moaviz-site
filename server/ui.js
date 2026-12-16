@@ -64,6 +64,15 @@ table{width:100%;border-collapse:collapse;font-size:.88rem}th{text-align:left;co
 td{padding:10px 8px;border-bottom:1px solid #f0efe9;vertical-align:top}tr.click{cursor:pointer}tr.click:hover td{background:#fafaf7}
 .tag{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(27,42,107,.07);color:#1b2a6b;font-size:.78rem;font-weight:650;white-space:nowrap}
 .journey{font-size:.82rem;color:#6b7290;max-width:320px}
+.who{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
+.who.person{background:#e3f6ec;color:#17784b}.who.unverified{background:#fff3e0;color:#a35a00}.who.bot{background:#f1f1ee;color:#8a8f9f}.who.you{background:#e8ecfb;color:#1b2a6b}
+tr.dim td{opacity:.55}.sub{font-size:.76rem;color:#6b7290;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chips button{border:1px solid #dcdbd2;background:#fff;border-radius:999px;padding:6px 14px;font-weight:650;cursor:pointer;color:#2c3554;font-size:.86rem}
+.chips button.on{background:#0f1a3d;color:#fff;border-color:#0f1a3d}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.mini .card{padding:14px 16px}.mini .v{font-size:1.4rem;font-weight:750;color:#0f1a3d}.mini .l{font-size:.8rem;color:#6b7290;font-weight:600}
+.detail{background:#fafaf7}.detail .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 18px;font-size:.84rem;margin-bottom:10px}.detail .facts span{color:#6b7290}
+.detail .pg{font-size:.85rem;padding:4px 0;border-top:1px dashed #e7e6df}
+@media(max-width:1000px){.mini{grid-template-columns:repeat(2,1fr)}.detail .facts{grid-template-columns:1fr}}
 .leads{display:grid;gap:12px}.lead{display:grid;grid-template-columns:1.3fr 1fr 240px;gap:18px}
 .lead h4{margin:0;color:#0f1a3d;font-size:1.05rem}.lead .meta{font-size:.85rem;color:#6b7290;margin-top:2px}
 .lead .msg{margin-top:10px;white-space:pre-wrap;font-size:.92rem;background:#fafaf7;border-radius:10px;padding:10px 12px}
@@ -83,13 +92,14 @@ textarea{min-height:70px;resize:vertical;font-size:.88rem;margin-top:8px}
 
 <section id="v-overview">
   <div class="kpis">
-    <div class="card kpi"><div class="l">Visitors</div><div class="v" id="k-vis">–</div><div class="delta" id="d-vis"></div></div>
+    <div class="card kpi"><div class="l">Real visitors</div><div class="v" id="k-vis">–</div><div class="delta" id="d-vis"></div></div>
     <div class="card kpi"><div class="l">Page views</div><div class="v" id="k-views">–</div><div class="delta" id="d-views"></div></div>
     <div class="card kpi"><div class="l">Leads</div><div class="v" id="k-leads">–</div><div class="delta" id="d-leads"></div></div>
     <div class="card kpi"><div class="l">Visitor → lead</div><div class="v" id="k-conv">–</div><div class="delta muted" id="k-spam"></div></div>
     <div class="card kpi"><div class="l"><span class="live"></span>On the site now</div><div class="v" id="k-live">–</div><div class="delta muted">last 5 minutes</div></div>
   </div>
-  <div class="card"><h3>Visitors per day</h3><div class="chart" id="chart"></div></div>
+  <p class="muted" id="filtered" style="font-size:.86rem;margin:-4px 0 14px"></p>
+  <div class="card"><h3>Real visitors per day</h3><div class="chart" id="chart"></div></div>
   <div class="grid">
     <div class="card"><h3>Where they came from</h3><div class="rows" id="sources"></div></div>
     <div class="card"><h3>Top pages</h3><div class="rows" id="pages"></div></div>
@@ -110,8 +120,15 @@ textarea{min-height:70px;resize:vertical;font-size:.88rem;margin-top:8px}
 </section>
 
 <section id="v-visitors" class="hide">
-  <div class="card"><h3>Recent visitors</h3><p class="muted" style="margin:-6px 0 14px;font-size:.88rem">Each row is one visitor (counted once per day). Click a row to see every page they opened.</p>
-  <div style="overflow-x:auto"><table><thead><tr><th>Last seen</th><th>Came from</th><th>Location</th><th class="hide-m">Company / network</th><th class="hide-m">Device</th><th>Pages</th><th class="hide-m">Path</th></tr></thead><tbody id="visits"></tbody></table></div></div>
+  <div class="mini">
+    <div class="card"><div class="l">Real visitors</div><div class="v" id="m-real">–</div><div class="sub" id="m-real2"></div></div>
+    <div class="card"><div class="l">Engaged (2+ pages, 30s+ or half the page read)</div><div class="v" id="m-eng">–</div></div>
+    <div class="card"><div class="l">Average time on site</div><div class="v" id="m-time">–</div><div class="sub">real visitors with a measured time</div></div>
+    <div class="card"><div class="l">Bots and servers filtered out</div><div class="v" id="m-bots">–</div><div class="sub" id="m-you"></div></div>
+  </div>
+  <div class="card"><h3>Recent visitors</h3><p class="muted" style="margin:-6px 0 12px;font-size:.88rem">Each row is one visitor (counted once per day). Click a row for every page they opened, how long they stayed and why they were sorted this way.</p>
+  <div class="chips" id="chips"><button data-f="real" class="on">Likely people</button><button data-f="person">Confirmed people</button><button data-f="bot">Bots &amp; servers</button><button data-f="you">You</button><button data-f="all">Everyone</button></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Last seen</th><th>Who</th><th>Came from</th><th>Location</th><th class="hide-m">Network</th><th class="hide-m">Device</th><th>Pages</th><th>Time</th><th class="hide-m">Path</th></tr></thead><tbody id="visits"></tbody></table></div></div>
 </section>
 
 <section id="v-settings" class="hide">
@@ -121,6 +138,7 @@ textarea{min-height:70px;resize:vertical;font-size:.88rem;margin-top:8px}
     <button class="btn" style="margin-top:14px" type="submit">Save new password</button><p id="pwMsg"></p></form></div>
   <div class="card span2"><h3>How this works</h3><div class="kv">
     <div><b>Visitors</b> <span>are counted without cookies. Each person is counted once per day.</span></div>
+    <div><b>Real visitors vs bots</b> <span>most visits to a new website are scanners and SEO tools on cloud servers. A visit counts as a bot when it comes from a cloud, VPN or hosting network, or an automated browser. "Confirmed people" are real browsers on home, office or phone internet where the page fully loaded. "Unverified" ones look human but the page didn't report back. Visits from Pakistan are shown as "You". All overview numbers count real visitors only.</span></div>
     <div><b>Your own visits</b> <span>are not counted on any browser where you've logged in here.</span></div>
     <div><b>Spam protection</b> <span>blocks bots with a hidden trap field, a speed check, link and spam-word checks, and a limit of 3 sends per hour per visitor. Spam is kept under "Show spam" and never emailed to you.</span></div>
     <div><b>Security</b> <span>your password is stored only as a one-way hash. After 5 wrong tries, logins are blocked for 15 minutes. You stay logged in for 14 days.</span></div>
@@ -144,6 +162,34 @@ function delta(id,now,before){var e=$(id);if(!before){e.textContent=now?'new':''
 function api(path,opts){return fetch(path,Object.assign({credentials:'same-origin'},opts||{})).then(function(r){if(r.status===401){location.reload();throw new Error('auth')}return r.json()})}
 function bars(id,items,label){var box=$(id);box.textContent='';if(!items.length){box.appendChild(el('div',{cls:'muted',text:'No data yet'}));return}var max=items[0].n||1;items.forEach(function(it){var r=el('div',{cls:'row'});var f=el('div',{cls:'fill'});f.style.width=(it.n/max*100)+'%';r.appendChild(f);r.appendChild(el('span',{text:label?label(it.k):it.k,title:it.k}));r.appendChild(el('b',{text:fmt(it.n)}));box.appendChild(r)})}
 
+var recent=[], vfilter='real';
+function dur(sec){if(!sec)return '–';if(sec<60)return sec+'s';var m=Math.floor(sec/60);if(m<60)return m+'m '+(sec%60)+'s';return Math.floor(m/60)+'h '+(m%60)+'m'}
+function localTime(ts,tz){if(!tz)return '';try{return new Date(ts).toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'})+' their time'}catch(e){return ''}}
+function showRow(v){if(vfilter==='all')return true;if(vfilter==='real')return v.type==='person'||v.type==='unverified';return v.type===vfilter}
+function renderVisits(){var tb=$('visits');tb.textContent='';var list=recent.filter(showRow);
+  document.querySelectorAll('#chips button').forEach(function(b){var f=b.dataset.f;var n=recent.filter(function(v){return f==='all'||(f==='real'?(v.type==='person'||v.type==='unverified'):v.type===f)}).length;b.textContent=b.textContent.replace(/ [(].*$/,'')+' ('+n+')';b.classList.toggle('on',f===vfilter)});
+  if(!list.length){tb.appendChild(el('tr',{},[el('td',{colspan:'9',cls:'empty',text:'No visitors of this kind in this period.'})]));return}
+  list.forEach(function(v){var loc=[v.city,v.region,country(v.country)].filter(Boolean).join(', ');
+    var t1=el('td',{},[el('div',{text:ago(v.last)}),el('div',{cls:'sub',text:when(v.last)+' PKT'})]);
+    var who=el('td',{},[el('span',{cls:'who '+v.type,text:v.label,title:v.reason})]);
+    var src=el('td',{},[el('span',{cls:'tag',text:v.source||'Direct'})]);if(v.referrer)src.appendChild(el('div',{cls:'sub',text:v.referrer}));if(v.campaign)src.appendChild(el('div',{cls:'sub',text:'campaign: '+v.campaign}));
+    var lt=localTime(v.last,v.tz);var locTd=el('td',{},[el('div',{text:loc||'–'})]);if(lt)locTd.appendChild(el('div',{cls:'sub',text:lt}));
+    var net=el('td',{cls:'hide-m'},[el('div',{text:v.org||'–'}),el('div',{cls:'sub',text:v.net})]);
+    var dev=el('td',{cls:'hide-m'},[el('div',{text:v.device+' · '+v.browser+' · '+v.os}),v.screen?el('div',{cls:'sub',text:'screen '+v.screen+(v.lang?' · '+v.lang:'')}):(v.lang?el('div',{cls:'sub',text:v.lang}):null)]);
+    var tm=el('td',{},[el('div',{text:dur(v.time)}),v.scroll?el('div',{cls:'sub',text:'read '+v.scroll+'%'}):null]);
+    var tr=el('tr',{cls:'click'+(v.type==='bot'||v.type==='you'?' dim':'')},[t1,who,src,locTd,net,dev,el('td',{text:String(v.pages)}),tm,el('td',{cls:'hide-m journey',text:v.journey||''})]);
+    tr.addEventListener('click',function(){var nx=tr.nextSibling;if(nx&&nx.dataset&&nx.dataset.detail){nx.remove();return}
+      api('/admin/api/visitor?v='+v.visitor).then(function(r){var td=el('td',{colspan:'9',cls:'detail'});
+        var facts=el('div',{cls:'facts'});
+        [['Sorted as',v.label+': '+v.reason],['First seen',when(v.first)+' PKT'],['Last seen',when(v.last)+' PKT'],['Their local time',localTime(v.last,v.tz)||'unknown'],
+         ['Network',(v.org||'unknown')+(v.asn?' (AS'+v.asn+')':'')+' · '+v.net],['Device',v.device+' · '+v.browser+' · '+v.os+(v.screen?' · '+v.screen:'')],
+         ['Language',v.lang||'unknown'],['Browser time zone',v.ctz?(v.ctz+(v.tz&&v.ctz!==v.tz?' (network says '+v.tz+': maybe a VPN)':'')):'not reported'],['Page fully loaded',v.js?'yes':'no report']
+        ].forEach(function(f){facts.appendChild(el('div',{},[el('span',{text:f[0]+': '}),document.createTextNode(f[1])]))});
+        td.appendChild(facts);
+        r.visits.forEach(function(p){td.appendChild(el('div',{cls:'pg',text:when(p.ts)+'  —  '+p.path+(p.secs?'   · '+dur(p.secs)+' open':'')+(p.scroll?' · read '+p.scroll+'%':'')+(p.source&&p.source!=='Internal'?'   · from '+p.source+(p.referrer?': '+p.referrer:''):'')+(p.utm_campaign?'   · campaign: '+p.utm_campaign:'')}))});
+        var row=el('tr',{},[td]);row.dataset.detail='1';tr.parentNode.insertBefore(row,tr.nextSibling)})});
+    tb.appendChild(tr)});
+}
 function loadStats(){api('/admin/api/stats?days='+range).then(function(s){
   $('k-vis').textContent=fmt(s.visitors);$('k-views').textContent=fmt(s.views);$('k-leads').textContent=fmt(s.leads);$('k-live').textContent=fmt(s.liveNow);
   $('k-conv').textContent=s.visitors?(Math.round(s.leads/s.visitors*1000)/10)+'%':'–';$('k-spam').textContent=s.spam?s.spam+' spam blocked':'no spam';
@@ -152,12 +198,10 @@ function loadStats(){api('/admin/api/stats?days='+range).then(function(s){
   if(!days.length)c.appendChild(el('div',{cls:'empty',text:'No visits yet in this period.'}));
   days.forEach(function(d){var col=el('div',{cls:'col'});var b=el('div',{cls:'b',title:d.day+': '+d.visitors+' visitors, '+d.views+' page views'});b.style.height=Math.max(2,d.visitors/max*150)+'px';col.appendChild(b);col.appendChild(el('div',{cls:'d',text:d.day.slice(5)}));c.appendChild(col)});
   bars('sources',s.sources);bars('pages',s.pages);bars('countries',s.countries,country);bars('cities',s.cities.map(function(x){var p=x.k.split(', ');p[2]=country(p[2]);return {k:p.filter(Boolean).join(', '),n:x.n}}));bars('orgs',s.orgs);bars('devices',s.devices);bars('browsers',s.browsers);
-  var tb=$('visits');tb.textContent='';if(!s.recent.length){tb.appendChild(el('tr',{},[el('td',{colspan:'7',cls:'empty',text:'No visitors yet in this period.'})]))}
-  s.recent.forEach(function(v){var loc=[v.city,v.region,country(v.country)].filter(Boolean).join(', ');
-    var src=el('td',{},[el('span',{cls:'tag',text:v.source||'Direct'})]);if(v.referrer)src.appendChild(el('div',{cls:'muted',text:v.referrer,style:'font-size:.78rem;margin-top:3px'}));
-    var tr=el('tr',{cls:'click'},[el('td',{text:ago(v.last)}),src,el('td',{text:loc||'–'}),el('td',{cls:'hide-m',text:v.org||'–'}),el('td',{cls:'hide-m',text:v.device+' · '+v.browser+' · '+v.os}),el('td',{text:String(v.pages)}),el('td',{cls:'hide-m journey',text:(v.journey||'').slice(0,160)})]);
-    tr.addEventListener('click',function(){var nx=tr.nextSibling;if(nx&&nx.dataset&&nx.dataset.detail){nx.remove();return}api('/admin/api/visitor?v='+v.visitor).then(function(r){var td=el('td',{colspan:'7'});r.visits.forEach(function(p){td.appendChild(el('div',{text:when(p.ts)+'  —  '+p.path+(p.source&&p.source!=='Internal'?'   (from '+p.source+(p.referrer?': '+p.referrer:'')+')':'')+(p.utm_campaign?'   campaign: '+p.utm_campaign:''),style:'font-size:.85rem;padding:3px 0'}))});var row=el('tr',{},[td]);row.dataset.detail='1';tr.parentNode.insertBefore(row,tr.nextSibling)})});
-    tb.appendChild(tr)});
+  var c2=s.counts||{};$('filtered').textContent='Counting real visitors only. Filtered out in this period: '+fmt(c2.bot)+' bots and servers, '+fmt(c2.you)+' of your own visits.';
+  $('m-real').textContent=fmt(s.visitors);$('m-real2').textContent=fmt(c2.person)+' confirmed, '+fmt(c2.unverified)+' unverified';
+  $('m-eng').textContent=fmt(s.engaged);$('m-time').textContent=s.avgTime?dur(s.avgTime):'–';$('m-bots').textContent=fmt(c2.bot);$('m-you').textContent=fmt(c2.you)+' of your own visits hidden too';
+  recent=s.recent||[];renderVisits();
 }).catch(function(){})}
 
 function renderLeads(){var box=$('leads');box.textContent='';var q=$('q').value.toLowerCase(),sf=$('statusFilter').value;
@@ -180,7 +224,9 @@ function loadLeads(){api('/admin/api/leads'+(showSpam?'?spam=1':'')).then(functi
 function save(id,body,cb){api('/admin/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({id:id},body))}).then(function(r){if(r.ok)cb&&cb();else toast('Could not save')})}
 
 document.querySelectorAll('#range button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#range button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');range=b.dataset.d;loadStats()})});
-document.querySelectorAll('.nav2 button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.nav2 button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');['overview','leads','visitors','settings'].forEach(function(v){$('v-'+v).classList.toggle('hide',v!==b.dataset.v)});$('range').style.visibility=(b.dataset.v==='leads'||b.dataset.v==='settings')?'hidden':'visible'})});
+document.querySelectorAll('#chips button').forEach(function(b){b.addEventListener('click',function(){vfilter=b.dataset.f;renderVisits()})});
+document.querySelectorAll('.nav2 button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#chips button').forEach(function(b){b.addEventListener('click',function(){vfilter=b.dataset.f;renderVisits()})});
+document.querySelectorAll('.nav2 button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');['overview','leads','visitors','settings'].forEach(function(v){$('v-'+v).classList.toggle('hide',v!==b.dataset.v)});$('range').style.visibility=(b.dataset.v==='leads'||b.dataset.v==='settings')?'hidden':'visible'})});
 $('q').addEventListener('input',renderLeads);$('statusFilter').addEventListener('change',renderLeads);
 $('spamBtn').addEventListener('click',function(){showSpam=!showSpam;this.textContent=showSpam?'Show real leads':'Show spam';loadLeads()});
 $('pwForm').addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(this);fetch('/admin/password',{method:'POST',body:fd,credentials:'same-origin'}).then(function(r){return r.json()}).then(function(r){$('pwMsg').textContent=r.ok?'Saved. Log in again with the new password.':(r.error||'Error');$('pwMsg').className=r.ok?'':'err';if(r.ok)setTimeout(function(){location.reload()},1500)})});

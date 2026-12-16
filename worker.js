@@ -5,7 +5,7 @@
 // - Counts page visits (no cookies) for the dashboard
 // - Demos page: hides the call recording player until /demo-hvac-call.mp3 exists
 import { ensureDb } from './server/db.js';
-import { logVisit, isPage } from './server/track.js';
+import { logVisit, isPage, handleBeacon } from './server/track.js';
 import { handleLead } from './server/leads.js';
 import { handleAdmin } from './server/admin.js';
 
@@ -33,6 +33,12 @@ export default {
     const hasDb = !!env.DB;
     if (hasDb && (url.pathname.startsWith('/admin') || url.pathname === '/api/lead' || isPage(url, request))) {
       try { await ensureDb(env); } catch (e) { console.error('db init', e); }
+    }
+
+    if (url.pathname === '/api/v') {
+      if (request.method !== 'POST' || !hasDb) return new Response(null, { status: 204 });
+      try { await ensureDb(env); await handleBeacon(request, env); } catch (e) { console.error('beacon', e); }
+      return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     }
 
     if (url.pathname === '/api/lead') {

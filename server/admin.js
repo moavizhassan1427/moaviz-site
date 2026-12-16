@@ -5,6 +5,7 @@ import {
   createSession, validSession, endSession,
 } from './auth.js';
 import { dashboardHtml, loginHtml } from './ui.js';
+import { classify, networkType, isReal } from './classify.js';
 
 const DAY = 864e5;
 const PK_OFFSET = 5 * 3600; // show days in Pakistan time
@@ -129,43 +130,95 @@ async function all(env, sql, ...args) {
   return r.results || [];
 }
 
+const ROW_COLS = `ts, visitor, path, source, referrer, utm_source, utm_campaign, country, region, city, org,
+  device, browser, os, js, secs, scroll, screen, ctz, tz, lang, asn, wd`;
+
+// Turn page-view rows into one entry per visitor, sorted into person / unverified / bot / you.
+function groupVisitors(rows) {
+  const by = new Map();
+  for (const r of rows) {
+    let v = by.get(r.visitor);
+    if (!v) {
+      v = { visitor: r.visitor, first: r.ts, last: r.ts, pages: 0, paths: [], source: '', referrer: '', campaign: '',
+        city: '', region: '', country: '', org: '', asn: null, device: '', browser: '', os: '', js: 0, wd: 0,
+        secs: 0, scroll: 0, screen: '', ctz: '', tz: '', lang: '' };
+      by.set(r.visitor, v);
+    }
+    v.last = Math.max(v.last, r.ts); v.first = Math.min(v.first, r.ts); v.pages++; v.paths.push(r.path);
+    if (!v.source && r.source && r.source !== 'Internal') v.source = r.source;
+    if (!v.referrer && r.referrer) v.referrer = r.referrer;
+    if (!v.campaign && (r.utm_campaign || r.utm_source)) v.campaign = [r.utm_source, r.utm_campaign].filter(Boolean).join(' / ');
+    for (const k of ['city', 'region', 'country', 'org', 'asn', 'device', 'browser', 'os', 'screen', 'ctz', 'tz', 'lang']) if (!v[k] && r[k]) v[k] = r[k];
+    v.js = v.js || r.js || 0; v.wd = v.wd || r.wd || 0;
+    v.secs += r.secs || 0; v.scroll = Math.max(v.scroll, r.scroll || 0);
+  }
+  const list = [...by.values()];
+  for (const v of list) {
+    if (!v.source) v.source = 'Direct';
+    const c = classify(v);
+    v.type = c.type; v.label = c.label; v.reason = c.reason; v.net = networkType(v.org);
+    // Seconds on site: measured in the browser when we have it, else time between first and last page.
+    v.time = v.secs || (v.pages > 1 ? Math.round((v.last - v.first) / 1000) : 0);
+    v.journey = v.paths.join(' → ').slice(0, 300);
+    delete v.paths;
+  }
+  return list;
+}
+
+function topList(list, keyFn, limit = 12) {
+  const m = new Map();
+  for (const v of list) { const k = keyFn(v); if (k) m.set(k, (m.get(k) || 0) + 1); }
+  return [...m.entries()].map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n).slice(0, limit);
+}
+
 async function stats(env, url) {
   const { since, days } = rangeOf(url);
   const prev = since - (Date.now() - since);
   const one = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).first()) || {};
 
-  const [totals, prevTotals, leadCount, prevLeads, spamCount, daily, sources, pages, countries, cities, orgs, devices, browsers, recent, live] = await Promise.all([
-    one('SELECT COUNT(*) AS views, COUNT(DISTINCT visitor) AS visitors FROM visits WHERE ts > ?', since),
-    one('SELECT COUNT(*) AS views, COUNT(DISTINCT visitor) AS visitors FROM visits WHERE ts > ? AND ts <= ?', prev, since),
+  const [rows, prevRows, leadCount, prevLeads, spamCount] = await Promise.all([
+    all(env, `SELECT ${ROW_COLS} FROM visits WHERE ts > ? ORDER BY ts LIMIT 60000`, since),
+    all(env, `SELECT ${ROW_COLS} FROM visits WHERE ts > ? AND ts <= ? ORDER BY ts LIMIT 60000`, prev, since),
     one("SELECT COUNT(*) AS n FROM leads WHERE ts > ? AND status != 'spam'", since),
     one("SELECT COUNT(*) AS n FROM leads WHERE ts > ? AND ts <= ? AND status != 'spam'", prev, since),
     one("SELECT COUNT(*) AS n FROM leads WHERE ts > ? AND status = 'spam'", since),
-    all(env, `SELECT date(ts/1000 + ${PK_OFFSET}, 'unixepoch') AS day, COUNT(*) AS views, COUNT(DISTINCT visitor) AS visitors
-              FROM visits WHERE ts > ? GROUP BY day ORDER BY day`, since),
-    all(env, "SELECT source AS k, COUNT(DISTINCT visitor) AS n FROM visits WHERE ts > ? AND source != 'Internal' GROUP BY k ORDER BY n DESC LIMIT 12", since),
-    all(env, 'SELECT path AS k, COUNT(*) AS n FROM visits WHERE ts > ? GROUP BY k ORDER BY n DESC LIMIT 12', since),
-    all(env, "SELECT country AS k, COUNT(DISTINCT visitor) AS n FROM visits WHERE ts > ? AND country != '' GROUP BY k ORDER BY n DESC LIMIT 12", since),
-    all(env, "SELECT city || ', ' || region || ', ' || country AS k, COUNT(DISTINCT visitor) AS n FROM visits WHERE ts > ? AND city != '' GROUP BY k ORDER BY n DESC LIMIT 12", since),
-    all(env, "SELECT org AS k, COUNT(DISTINCT visitor) AS n FROM visits WHERE ts > ? AND org != '' GROUP BY k ORDER BY n DESC LIMIT 12", since),
-    all(env, 'SELECT device AS k, COUNT(DISTINCT visitor) AS n FROM visits WHERE ts > ? GROUP BY k ORDER BY n DESC', since),
-    all(env, 'SELECT browser || \' on \' || os AS k, COUNT(DISTINCT visitor) AS n FROM visits WHERE ts > ? GROUP BY k ORDER BY n DESC LIMIT 8', since),
-    all(env, `SELECT visitor, MIN(ts) AS first, MAX(ts) AS last, COUNT(*) AS pages,
-                (SELECT source FROM visits v2 WHERE v2.visitor = v.visitor AND v2.source != 'Internal' ORDER BY ts LIMIT 1) AS source,
-                (SELECT referrer FROM visits v2 WHERE v2.visitor = v.visitor AND v2.referrer != '' ORDER BY ts LIMIT 1) AS referrer,
-                MAX(city) AS city, MAX(region) AS region, MAX(country) AS country, MAX(org) AS org,
-                MAX(device) AS device, MAX(browser) AS browser, MAX(os) AS os,
-                GROUP_CONCAT(path, ' → ') AS journey
-              FROM (SELECT * FROM visits WHERE ts > ? ORDER BY ts) v GROUP BY visitor ORDER BY last DESC LIMIT 60`, since),
-    one('SELECT COUNT(DISTINCT visitor) AS n FROM visits WHERE ts > ?', Date.now() - 5 * 60e3),
   ]);
+
+  const everyone = groupVisitors(rows);
+  const real = everyone.filter((v) => isReal(v.type));
+  const prevReal = groupVisitors(prevRows).filter((v) => isReal(v.type));
+  const counts = { person: 0, unverified: 0, bot: 0, you: 0 };
+  for (const v of everyone) counts[v.type]++;
+
+  // Pages opened by real visitors only.
+  const realIds = new Set(real.map((v) => v.visitor));
+  const realRows = rows.filter((r) => realIds.has(r.visitor));
+
+  const pkDay = (ts) => new Date(ts + PK_OFFSET * 1000).toISOString().slice(0, 10);
+  const dayMap = new Map();
+  for (const v of real) { const d = pkDay(v.first); const e = dayMap.get(d) || { day: d, visitors: 0, views: 0 }; e.visitors++; e.views += v.pages; dayMap.set(d, e); }
+  const daily = [...dayMap.values()].sort((a, b) => a.day.localeCompare(b.day));
+
+  const timed = real.filter((v) => v.time > 0);
+  const engaged = real.filter((v) => v.pages >= 2 || v.secs >= 30 || v.scroll >= 50).length;
 
   return {
     days, since,
-    visitors: totals.visitors || 0, views: totals.views || 0,
-    prevVisitors: prevTotals.visitors || 0, prevViews: prevTotals.views || 0,
+    visitors: real.length, views: realRows.length,
+    prevVisitors: prevReal.length, prevViews: prevReal.reduce((a, v) => a + v.pages, 0),
     leads: leadCount.n || 0, prevLeads: prevLeads.n || 0, spam: spamCount.n || 0,
-    liveNow: live.n || 0,
-    daily, sources, pages, countries, cities, orgs, devices, browsers, recent,
+    liveNow: real.filter((v) => v.last > Date.now() - 5 * 60e3).length,
+    counts, engaged,
+    avgTime: timed.length ? Math.round(timed.reduce((a, v) => a + v.time, 0) / timed.length) : 0,
+    daily,
+    sources: topList(real, (v) => v.source),
+    pages: topList(realRows.map((r) => ({ p: r.path })), (x) => x.p),
+    countries: topList(real, (v) => v.country),
+    cities: topList(real, (v) => v.city && [v.city, v.region, v.country].join(', ')),
+    orgs: topList(real, (v) => v.org),
+    devices: topList(real, (v) => v.device),
+    browsers: topList(real, (v) => v.browser + ' on ' + v.os, 8),
+    recent: everyone.sort((a, b) => b.last - a.last).slice(0, 300),
   };
 }
 
@@ -179,7 +232,7 @@ async function leads(env, url) {
 
 async function visitor(env, url) {
   const v = String(url.searchParams.get('v') || '').replace(/[^a-f0-9]/g, '').slice(0, 16);
-  return { visits: await all(env, 'SELECT ts, path, source, referrer, utm_source, utm_campaign FROM visits WHERE visitor = ? ORDER BY ts', v) };
+  return { visits: await all(env, 'SELECT ts, path, source, referrer, utm_source, utm_campaign, js, secs, scroll FROM visits WHERE visitor = ? ORDER BY ts', v) };
 }
 
 const STATUSES = ['new', 'contacted', 'demo sent', 'won', 'lost', 'spam'];

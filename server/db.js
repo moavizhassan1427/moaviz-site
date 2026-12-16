@@ -19,10 +19,21 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS login_fails (ip TEXT, ts INTEGER)`,
 ];
 
+// Columns added later. Each runs once; "duplicate column" errors mean it's already there.
+const ADD_COLUMNS = [
+  'asn INTEGER', 'tz TEXT', 'lang TEXT',            // from the network: provider number, time zone, language
+  'js INTEGER DEFAULT 0', 'secs INTEGER DEFAULT 0', // from the page itself: it really loaded, seconds open
+  'scroll INTEGER DEFAULT 0', 'screen TEXT', 'ctz TEXT', 'wd INTEGER DEFAULT 0', // scroll %, screen, browser time zone, automated
+];
+
 let ready = false;
 export async function ensureDb(env) {
   if (ready) return;
   await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s)));
+  for (const col of ADD_COLUMNS) {
+    try { await env.DB.prepare('ALTER TABLE visits ADD COLUMN ' + col).run(); } catch (e) { /* already added */ }
+  }
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS visits_visitor ON visits(visitor, ts)').run();
   ready = true;
 }
 
