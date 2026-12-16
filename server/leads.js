@@ -25,11 +25,16 @@ export async function handleLead(request, env, ctx) {
   const f = (k) => String(form.get(k) || '').trim().slice(0, MAX[k] || 200);
 
   const ip = request.headers.get('cf-connecting-ip') || '';
-  const ipHash = (await sha256(ip + (await salt(env)))).slice(0, 24);
+  let sl = ''; try { sl = await salt(env); } catch (e) { console.error('salt read', e); }
+  const ipHash = (await sha256(ip + sl)).slice(0, 24);
 
   // Rate limit: at most 3 requests per visitor per hour, 20 a day overall per visitor.
-  const hour = await env.DB.prepare('SELECT COUNT(*) AS n FROM leads WHERE ip_hash = ? AND ts > ?')
-    .bind(ipHash, Date.now() - 3600e3).first();
+  // If database reads are blocked (daily limit), still accept the lead.
+  let hour = null;
+  try {
+    hour = await env.DB.prepare('SELECT COUNT(*) AS n FROM leads WHERE ip_hash = ? AND ts > ?')
+      .bind(ipHash, Date.now() - 3600e3).first();
+  } catch (e) { console.error('rate check', e); }
   if (hour && hour.n >= 3) return json({ ok: false, error: 'Too many requests.' }, 429);
 
   const lead = {
