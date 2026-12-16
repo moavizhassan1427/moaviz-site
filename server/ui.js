@@ -230,7 +230,7 @@ document.querySelectorAll('.nav2 button').forEach(function(x){x.classList.remove
 $('q').addEventListener('input',renderLeads);$('statusFilter').addEventListener('change',renderLeads);
 $('spamBtn').addEventListener('click',function(){showSpam=!showSpam;this.textContent=showSpam?'Show real leads':'Show spam';loadLeads()});
 $('pwForm').addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(this);fetch('/admin/password',{method:'POST',body:fd,credentials:'same-origin'}).then(function(r){return r.json()}).then(function(r){$('pwMsg').textContent=r.ok?'Saved. Log in again with the new password.':(r.error||'Error');$('pwMsg').className=r.ok?'':'err';if(r.ok)setTimeout(function(){location.reload()},1500)})});
-loadStats();loadLeads();setInterval(loadStats,60000);setInterval(function(){if(!showSpam)loadLeads()},120000);
+var lastLoad=Date.now();loadStats();loadLeads();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-lastLoad>300000){lastLoad=Date.now();loadStats();if(!showSpam)loadLeads()}});
 })();
 </script></body></html>`;
 }
