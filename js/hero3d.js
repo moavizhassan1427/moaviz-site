@@ -3,6 +3,9 @@
 const canvas = document.getElementById('hero3d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (canvas && window.WebGLRenderingContext) {
+  // Inline sizing so an old cached stylesheet can never leave it small in a corner.
+  Object.assign(canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', zIndex: '-1', pointerEvents: 'none' });
+  if (canvas.parentElement) { canvas.parentElement.style.position = 'relative'; canvas.parentElement.style.isolation = 'isolate'; canvas.parentElement.style.overflow = 'hidden'; }
   import('/js/three.module.min.js').then((THREE) => {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(devicePixelRatio, window.innerWidth < 760 ? 1.25 : 1.75));
