@@ -42,6 +42,11 @@ export default {
     }
 
     if (url.pathname === '/api/lead') {
+      if (request.method === 'OPTIONS') {
+        const o = request.headers.get('origin') || '';
+        const ok = /^https:\/\/((www\.)?vellmarch\.com|vellmarch\.whop\.site)$/.test(o);
+        return new Response(null, { status: 204, headers: ok ? { 'access-control-allow-origin': o, 'access-control-allow-methods': 'POST', 'access-control-max-age': '86400', 'vary': 'Origin' } : {} });
+      }
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
       if (!hasDb) return new Response(JSON.stringify({ ok: false, error: 'Not ready' }), { status: 503 });
       return handleLead(request, env, ctx);

@@ -6,16 +6,19 @@ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
 const SPAM_WORDS = /\b(seo|backlink|crypto|bitcoin|casino|viagra|cialis|loan offer|forex|guest post|rank your (site|website)|web ?design services|marketing services|lead generation services|outsourc|investment opportunity|telegram)\b/i;
 const MAX = { name: 100, business: 150, email: 200, phone: 40, industry: 60, interest: 60, message: 3000, src: 200 };
 
+const ALLOWED = /^https:\/\/((www\.)?vellmarch\.com|vellmarch\.whop\.site)$/;
+let CUR_ORIGIN = '';
 function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
-  });
+  const h = { 'content-type': 'application/json', 'cache-control': 'no-store' };
+  if (CUR_ORIGIN) { h['access-control-allow-origin'] = CUR_ORIGIN; h['vary'] = 'Origin'; }
+  return new Response(JSON.stringify(data), { status, headers: h });
 }
 
 export async function handleLead(request, env, ctx) {
   // Only accept posts from our own pages.
   const origin = request.headers.get('origin') || '';
-  if (!/^https:\/\/(www\.)?vellmarch\.com$/.test(origin) && !(env.DEV === '1' && /^http:\/\/localhost:\d+$/.test(origin))) return json({ ok: false, error: 'Bad origin' }, 403);
+  CUR_ORIGIN = ALLOWED.test(origin) ? origin : '';
+  if (!ALLOWED.test(origin) && !(env.DEV === '1' && /^http:\/\/localhost:\d+$/.test(origin))) return json({ ok: false, error: 'Bad origin' }, 403);
 
   const len = Number(request.headers.get('content-length') || 0);
   if (len > 20000) return json({ ok: false, error: 'Too large' }, 413);
