@@ -44,8 +44,9 @@ export async function handleLead(request, env, ctx) {
     name: f('name'), business: f('business'), email: f('email'), phone: f('phone'),
     industry: f('industry'), interest: f('interest'), message: f('message'),
   };
-  if (!lead.name || !lead.business || !EMAIL_RE.test(lead.email)) {
-    return json({ ok: false, error: 'Please fill in your name, business and a valid email.' }, 400);
+  const digits = lead.phone.replace(/\D/g, '');
+  if (!lead.name || !lead.business || digits.length < 7 || digits.length > 15 || (lead.email && !EMAIL_RE.test(lead.email))) {
+    return json({ ok: false, error: 'Please fill in your name, business and WhatsApp number (with country code).' }, 400);
   }
 
   // Spam checks. Spam is saved (marked as spam) but never emailed to you.

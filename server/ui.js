@@ -212,7 +212,7 @@ function renderLeads(){var box=$('leads');box.textContent='';var q=$('q').value.
     if(l.message)left.appendChild(el('div',{cls:'msg',text:l.message}));
     if(l.spam_reason)left.appendChild(el('div',{cls:'err',text:'Spam: '+l.spam_reason,style:'font-size:.85rem;margin-top:8px'}));
     var mid=el('div',{cls:'kv'});var em=el('a',{href:'mailto:'+encodeURIComponent(l.email).replace('%40','@'),text:l.email});mid.appendChild(el('div',{},[el('span',{text:'Email: '}),em]));
-    if(l.phone){var ph=el('a',{href:'tel:'+l.phone.replace(/[^0-9+]/g,''),text:l.phone});mid.appendChild(el('div',{},[el('span',{text:'Phone: '}),ph]))}
+    if(l.phone){var ph=el('a',{href:'https://wa.me/'+l.phone.replace(/[^0-9]/g,''),target:'_blank',rel:'noopener',text:l.phone});mid.appendChild(el('div',{},[el('span',{text:'WhatsApp: '}),ph]))}
     [['Business type',l.industry],['Wants',l.interest],['Came from',l.source],['First page',l.landing],['Location',[l.city,l.region,country(l.country)].filter(Boolean).join(', ')],['Network',l.org]].forEach(function(p){if(p[1])mid.appendChild(el('div',{},[el('span',{text:p[0]+': '}),document.createTextNode(p[1])]))});
     var right=el('div');var sel=el('select');['new','contacted','demo sent','won','lost','spam'].forEach(function(o){var op=el('option',{text:o,value:o});if(o===l.status)op.selected=true;sel.appendChild(op)});
     sel.addEventListener('change',function(){save(l.id,{status:sel.value},function(){l.status=sel.value;toast('Status saved');if(sel.value==='spam'||l.status!=='spam'&&showSpam)loadLeads();else renderLeads()})});
