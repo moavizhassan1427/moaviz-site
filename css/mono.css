@@ -1,0 +1,60 @@
+/* Inner pages: monochrome editorial look to match the home page */
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{--bg:#fff;--surface:#fff;--ink:#191917;--text:#191917;--muted:rgba(25,25,23,.6);--line:rgba(25,25,23,.2);
+  --navy:#191917;--orange:#191917;--orange-dark:#191917;--green:#191917;--radius:0px}
+body{font-family:"Satoshi","Archivo",system-ui,sans-serif}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(2.75rem,6.5vw,5.5rem)}
+h2{font-size:clamp(2rem,4vw,3.25rem)}
+h3{font-weight:500;letter-spacing:0}
+::selection{background:#191917;color:#fff}
+:focus-visible{outline:2px solid #191917;border-radius:0}
+
+/* header */
+.nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px dashed var(--line)}
+.brand svg{display:none}
+.brand{display:inline-flex;align-items:center;gap:.75rem}
+.brand::before{content:"";width:.6rem;height:.6rem;border:1px solid currentColor;transform:rotate(45deg)}
+.brand span{font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:1.3rem;text-transform:lowercase;letter-spacing:.04em}
+.links a{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;border-radius:0;background:none!important}
+.links a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+
+/* eyebrow */
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;color:var(--muted);font-weight:400;letter-spacing:.2em}
+.eyebrow::before{content:"";width:2rem;height:1px;background:currentColor}
+
+/* buttons */
+.btn{border-radius:0!important;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:500;box-shadow:none!important}
+.btn-primary{background:#191917!important;color:#fff!important;border:1px solid #191917}
+.btn-primary:hover{opacity:.9}
+.btn-ghost{background:transparent!important;border:1px dashed var(--line)!important;color:#191917!important}
+.btn-ghost:hover{background:#191917!important;color:#fff!important}
+.btn-light{background:#fff!important;color:#191917!important}
+
+/* cards & surfaces */
+.card,.price-card,.dark-card,.cta,.call,.example{border-radius:0!important;box-shadow:none!important}
+.card{border:0;border-top:1px dashed var(--line);background:transparent;padding-left:0;padding-right:0}
+.contact-grid>.card,.price-card,.form-card{border:1px dashed var(--line);padding:2rem}
+.price-card.featured{border:1px solid #191917}
+.badge{background:#191917!important;color:#fff!important;border-radius:0!important}
+.icon{background:transparent!important;color:#191917!important;border:1px dashed var(--line);border-radius:0!important}
+.chips li{border-radius:0!important;border:1px dashed var(--line);background:transparent!important}
+.cta{background:#191917!important;color:#fff}
+.cta h2,.cta p{color:#fff}
+.stat{font-family:"Playfair Display",serif;font-weight:400}
+.price strong{font-family:"Playfair Display",serif;font-weight:400}
+.care-line strong{color:#191917}
+.list li svg,.ticks svg{color:#191917}
+
+/* form */
+.form input,.form select,.form textarea{border-radius:0!important;border:1px solid var(--line);background:#fff}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:#191917;box-shadow:none;outline:none}
+.form label{font-weight:500}
+.contacts a{border-color:var(--line)!important}
+
+/* footer */
+.footer{background:#191917;color:rgba(255,255,255,.6);border:0}
+.footer a{color:rgba(255,255,255,.6)}.footer a:hover{color:#fff}
+.footer .giant{display:block;margin-top:3rem;overflow:hidden;text-align:center;font-weight:900;font-size:12.5vw;line-height:.8;letter-spacing:-.04em;text-transform:uppercase;color:rgba(255,255,255,.1)}
+.links a.btn,.links a.btn-primary{background:#191917!important;color:#fff!important;padding:.7rem 1.2rem;text-decoration:none}
