@@ -289,3 +289,8 @@ figcaption span{font-family:var(--serif);font-size:1rem;white-space:nowrap}
 .soon .wrap{z-index:1}
 .sec,.hero,.ft{padding-left:0!important;padding-right:0!important}
 .wrap{padding-left:24px;padding-right:24px}
+/* keep footer links clear of the chat button */
+.ft{padding-bottom:7.5rem}
+@media (min-width:640px){.legal{padding-right:110px}}
+.giant{font-size:min(12.5vw,190px)}
+@media (min-width:1024px){.scenes{row-gap:3rem}}
