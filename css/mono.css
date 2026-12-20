@@ -62,3 +62,24 @@ h3{font-weight:500;letter-spacing:0}
 :root{--max:1280px}
 .footer{padding-bottom:110px}
 @media (min-width:700px){.footer .wrap{padding-right:120px}}
+/* footer: same as home */
+.ftx{padding:96px 0 110px}
+.ftx .fgrid{display:grid;gap:48px}
+@media (min-width:900px){.ftx .fgrid{grid-template-columns:5fr 2fr 2fr 3fr}}
+.fl{display:inline-flex;align-items:center;gap:12px;color:#fff}
+.fl i{width:10px;height:10px;border:1px solid currentColor;transform:rotate(45deg)}
+.fl span{font-family:"Playfair Display",serif;font-style:italic;font-size:22px}
+.ftx .tag{margin-top:20px;max-width:28ch;font-family:"Playfair Display",serif;font-style:italic;font-size:24px;color:rgba(255,255,255,.6)}
+.ftx .mail{display:inline-block;margin-top:28px;font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:#fff}
+.ftx .col p{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,.3)}
+.ftx .col ul{margin-top:20px;display:grid;gap:12px}
+.ftx .giant{margin-top:80px;font-size:min(12.5vw,190px)}
+.ftx .legal{margin-top:40px;border-top:1px dashed rgba(255,255,255,.2);padding-top:28px;display:flex;justify-content:space-between;gap:16px;font-size:14px;color:rgba(255,255,255,.3)}
+@media (min-width:700px){.ftx .legal{padding-right:110px}.footer.ftx .wrap{padding-right:24px}}
+/* ticks: no colored circles */
+.list li svg,.ticks svg,.list svg{color:#191917!important;background:none!important;border-radius:0!important}
+.list li::before{border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191917' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/15px no-repeat!important}
+/* phone menu button: same as home */
+.menu-btn{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+.list.x li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E") center/13px no-repeat!important}
+.ftx .wrap{display:block!important}.ftx .legal{width:100%}
