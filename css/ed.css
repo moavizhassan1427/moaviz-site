@@ -294,3 +294,7 @@ figcaption span{font-family:var(--serif);font-size:1rem;white-space:nowrap}
 @media (min-width:640px){.legal{padding-right:110px}}
 .giant{font-size:min(12.5vw,190px)}
 @media (min-width:1024px){.scenes{row-gap:3rem}}
+.checks{margin-top:3rem}
+@media (min-width:1024px){.checks{grid-template-columns:repeat(2,1fr)}}
+.checks li{font-family:var(--sans);font-size:1.125rem}
+.legal nav a+a{margin-left:1.5rem}

@@ -42,7 +42,7 @@ export async function handleLead(request, env, ctx) {
 
   const lead = {
     name: f('name'), business: f('business'), email: f('email'), phone: f('phone'),
-    industry: f('industry'), interest: f('interest'), message: f('message'),
+    industry: f('industry'), interest: f('interest'), message: (f('website') ? 'Website: ' + f('website').slice(0, 300) + '\n' : '') + f('message'),
   };
   const digits = lead.phone.replace(/\D/g, '');
   if (!lead.name || !lead.business || digits.length < 7 || digits.length > 15 || (lead.email && !EMAIL_RE.test(lead.email))) {
@@ -55,7 +55,7 @@ export async function handleLead(request, env, ctx) {
   if (form.get('_gotcha')) spam = 'Hidden bot field was filled';
   else if (!started || Date.now() - started < 3000) spam = 'Sent too fast (bot)';
   else if (Date.now() - started > 864e5) spam = 'Form open over a day (replayed)';
-  else if ((lead.message.match(/https?:\/\/|www\./gi) || []).length > 2) spam = 'Too many links';
+  else if ((lead.message.match(/https?:\/\/|www\./gi) || []).length > 3) spam = 'Too many links';
   else if (SPAM_WORDS.test(lead.message + ' ' + lead.business)) spam = 'Spam words';
   else if (/[Ѐ-ӿ一-鿿]{6,}/.test(lead.message)) spam = 'Foreign-script spam';
 
