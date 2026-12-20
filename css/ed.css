@@ -298,3 +298,4 @@ figcaption span{font-family:var(--serif);font-size:1rem;white-space:nowrap}
 @media (min-width:1024px){.checks{grid-template-columns:repeat(2,1fr)}}
 .checks li{font-family:var(--sans);font-size:1.125rem}
 .legal nav a+a{margin-left:1.5rem}
+@media (min-width:1024px){.cards.four{grid-template-columns:repeat(4,1fr)}}
