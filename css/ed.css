@@ -245,3 +245,12 @@ figcaption span{font-family:var(--serif);font-size:1rem;white-space:nowrap}
 .scenes .plate:not(.wide){aspect-ratio:4/5}
 @media (max-width:1023px){.plate,.hero .plate,.scenes .plate.wide,.scenes .plate:not(.wide){aspect-ratio:auto;min-height:24rem}}
 .giant{font-size:12.5vw}
+/* size fix: plates never taller than the screen */
+.plate,.hero .plate,.scenes .plate.wide,.scenes .plate:not(.wide){aspect-ratio:auto;min-height:0}
+.hero .plate{height:min(36rem,68svh)}
+.scenes .plate{height:min(28rem,62svh)}
+.pin .im .plate{height:min(32rem,66svh)}
+.hero{padding-top:9rem}
+@media (max-width:1023px){.hero .plate,.scenes .plate,.pin .im .plate{height:auto;min-height:22rem}}
+.hd{transition:transform .5s var(--ease)}
+.hd.hide{transform:translateY(-110%)}

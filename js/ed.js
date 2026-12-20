@@ -87,3 +87,8 @@ document.querySelectorAll(".qa").forEach(q => {
 });
 addEventListener("resize", () => document.querySelectorAll(".qa.on .pn").forEach(p => p.style.height = p.scrollHeight + "px"));
 document.querySelectorAll("[data-year]").forEach(e => e.textContent = new Date().getFullYear());
+
+/* hide header while scrolling down, show when scrolling up */
+const hd = document.querySelector(".hd"); let lastY = scrollY;
+const onY = () => { const y = scrollY; hd.classList.toggle("hide", y > 200 && y > lastY + 2); if (y < lastY - 2 || y < 200) hd.classList.remove("hide"); lastY = y; };
+if (lenis) lenis.on("scroll", onY); else addEventListener("scroll", onY, { passive: true });
