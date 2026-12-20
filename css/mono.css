@@ -58,3 +58,4 @@ h3{font-weight:500;letter-spacing:0}
 .footer a{color:rgba(255,255,255,.6)}.footer a:hover{color:#fff}
 .footer .giant{display:block;margin-top:3rem;overflow:hidden;text-align:center;font-weight:900;font-size:12.5vw;line-height:.8;letter-spacing:-.04em;text-transform:uppercase;color:rgba(255,255,255,.1)}
 .links a.btn,.links a.btn-primary{background:#191917!important;color:#fff!important;padding:.7rem 1.2rem;text-decoration:none}
+.brand span{font-size:22px}.brand::before{width:10px;height:10px}.links a{font-size:13px}

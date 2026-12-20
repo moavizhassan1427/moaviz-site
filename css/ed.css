@@ -254,3 +254,19 @@ figcaption span{font-family:var(--serif);font-size:1rem;white-space:nowrap}
 @media (max-width:1023px){.hero .plate,.scenes .plate,.pin .im .plate{height:auto;min-height:22rem}}
 .hd{transition:transform .5s var(--ease)}
 .hd.hide{transform:translateY(-110%)}
+/* header: same as inner pages */
+.hd{mix-blend-mode:normal;color:var(--ink);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px dashed var(--line)}
+.hd .in{grid-template-columns:auto 1fr;max-width:calc(1120px + 48px);margin:0 auto;padding:.75rem 24px}
+@media (min-width:1024px){.hd .in{grid-template-columns:auto 1fr;padding:.75rem 24px}}
+.logo{justify-self:start!important}
+.hd nav{gap:1.9rem;align-items:center}
+.hd nav a{font-size:.78rem;font-weight:500}
+.hd nav a::before{display:none}
+.hd nav a.cta-b{background:var(--ink);color:#fff;padding:.8rem 1.4rem}
+.mb .bars i{background:var(--ink)}
+@media (min-width:1024px){.mb{display:none}}
+.hd .meta{display:none!important}
+.hd .in{max-width:1120px}
+.hd .logo span{font-size:22px}.hd .logo i{width:10px;height:10px}
+.hd nav a{font-size:13px;letter-spacing:.14em}
+.hd nav a.cta-b{padding:14px 22px}
