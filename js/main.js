@@ -149,3 +149,10 @@
     else if (hiddenAt) { hidden += Date.now() - hiddenAt; hiddenAt = 0; }
   });
 })();
+
+// Preselect "AI Call Agent (waitlist)" when coming from the waitlist button
+(function () {
+  if (location.hash !== '#call-agent') return;
+  var s = document.getElementById('interest');
+  if (s) { s.value = 'AI Call Agent (waitlist)'; }
+})();

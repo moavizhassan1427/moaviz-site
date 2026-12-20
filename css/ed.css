@@ -270,3 +270,22 @@ figcaption span{font-family:var(--serif);font-size:1rem;white-space:nowrap}
 .hd .logo span{font-size:22px}.hd .logo i{width:10px;height:10px}
 .hd nav a{font-size:13px;letter-spacing:.14em}
 .hd nav a.cta-b{padding:14px 22px}
+/* coming soon: 3D voice wave */
+.soon{position:relative;overflow:hidden;min-height:90svh;display:flex;align-items:center}
+.soon #wave3d{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.soon .wrap{position:relative}
+.soon .cp{max-width:40rem}
+.soon h2{font-size:2.25rem;margin-top:1.5rem}
+@media (min-width:640px){.soon h2{font-size:3rem}}
+@media (min-width:1024px){.soon h2{font-size:4.5rem}}
+.soon .body{margin-top:2rem;font-size:1.125rem;line-height:1.625;color:var(--on-muted)}
+.soon .row{align-items:center}
+.soon-tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--on-faint);border:1px dashed var(--line-dark);padding:.6rem 1rem}
+/* one content width everywhere (matches inner pages) */
+.wrap{max-width:1280px}
+.sec,.hero,.ft{padding-left:24px!important;padding-right:24px!important}
+.hd .in{max-width:1280px}
+.soon::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,25,23,.92) 0%,rgba(25,25,23,.55) 45%,rgba(25,25,23,0) 75%);pointer-events:none}
+.soon .wrap{z-index:1}
+.sec,.hero,.ft{padding-left:0!important;padding-right:0!important}
+.wrap{padding-left:24px;padding-right:24px}
