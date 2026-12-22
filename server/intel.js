@@ -4,7 +4,7 @@
 // scores and types are behaviour-based guesses and are labelled as guesses.
 
 const TARGET = new Set(['US', 'CA']);
-const PAGE_W = { '/pricing': 22, '/contact': 26, '/demos': 16, '/faq': 8, '/about': 6 };
+const PAGE_W = { '/pricing': 22, '/services': 22, '/contact': 26, '/demos': 16, '/faq': 8, '/about': 6 };
 
 function pageWeight(p) {
   if (PAGE_W[p] != null) return PAGE_W[p];
@@ -16,12 +16,14 @@ function pageWeight(p) {
 // Score 0-100: how likely this visitor is to buy, from what they did.
 export function scoreVisitor(v) {
   const sig = [];
+  const up = new Set(v.pathList || []);
+  v.sweep = up.size >= 6 && (up.has('/privacy') || up.has('/terms')) && v.time < 240;
   let s = 0;
   const paths = v.pathList || [];
   const uniq = [...new Set(paths)];
   let pw = 0; for (const p of uniq) pw += pageWeight(p);
   s += Math.min(pw, 50);
-  if (uniq.includes('/pricing')) sig.push('checked prices');
+  if (uniq.includes('/pricing') || uniq.includes('/services')) sig.push('checked prices');
   if (uniq.some((p) => p.startsWith('/demos'))) sig.push('tried a demo');
   if (uniq.includes('/contact')) sig.push('opened the contact page');
   if (v.pages >= 3) { s += 8; sig.push(v.pages + ' pages'); }
@@ -35,6 +37,7 @@ export function scoreVisitor(v) {
   if (/linkedin|facebook|google|bing|duckduckgo/i.test(v.source)) s += 4;
   if (v.type === 'person') s += 6;
   if (v.ghost) s -= 25;
+  if (v.sweep) { s = Math.min(s, 15); sig.unshift('opened every page like a crawler'); }
   // Their local hour: business hours in their time zone = owner at work.
   const h = localHour(v.last, v.tz);
   if (h != null && h >= 8 && h <= 18) s += 3;
@@ -46,10 +49,11 @@ export function scoreVisitor(v) {
 // Behaviour type: a guess at what the visitor was doing, from the pattern of pages.
 export function persona(v) {
   const u = new Set(v.pathList || []);
+  if (v.sweep) return { key: 'crawler', name: 'Site crawler', why: 'Opened almost every page, including Privacy and Terms, very fast. Usually a tool scanning the site, not a buyer.' };
   const demo = [...u].some((p) => p.startsWith('/demos'));
   if (v.ghost) return { key: 'ghost', name: 'Ghost', why: 'One page, no sign the page loaded in a real browser. Most likely a script.' };
-  if (u.has('/contact') && (u.has('/pricing') || demo)) return { key: 'ready', name: 'Ready buyer', why: 'Looked at prices or a demo, then went to the contact page.' };
-  if (u.has('/pricing') && !demo && !u.has('/contact')) return { key: 'price', name: 'Price checker', why: 'Checked prices but did not try a demo or get in touch. Price may be the doubt.' };
+  if (u.has('/contact') && (u.has('/pricing') || u.has('/services') || demo)) return { key: 'ready', name: 'Ready buyer', why: 'Looked at prices or a demo, then went to the contact page.' };
+  if ((u.has('/pricing') || u.has('/services')) && !demo && !u.has('/contact')) return { key: 'price', name: 'Price checker', why: 'Checked prices but did not try a demo or get in touch. Price may be the doubt.' };
   if (demo && !u.has('/contact')) return { key: 'tester', name: 'Demo tester', why: 'Played with a live demo but did not reach out. Curious, needs a nudge.' };
   if ([...u].some((p) => p.startsWith('/guides/'))) return { key: 'learner', name: 'Researcher', why: 'Came to read a guide. Early stage, still learning.' };
   if (u.has('/about') || u.has('/faq')) return { key: 'checker', name: 'Trust checker', why: 'Read About or FAQ: checking if you are real and safe.' };
@@ -69,12 +73,13 @@ function localDay(ts, tz) {
 export function buildIntel(real, everyone, leadCount, allTimeLeads) {
   for (const v of everyone) { Object.assign(v, scoreVisitor(v)); const p = persona(v); v.persona = p.name; v.personaKey = p.key; v.personaWhy = p.why; }
   const humans = real.filter((v) => !v.ghost);
+  const buyers = humans.filter((v) => !v.sweep);
 
   // Funnel: of real humans, how many reached each step.
   const reached = (fn) => humans.filter((v) => (v.pathList || []).some(fn)).length;
   const funnel = [
     { step: 'Arrived', n: humans.length },
-    { step: 'Saw prices', n: reached((p) => p === '/pricing') },
+    { step: 'Saw prices', n: reached((p) => p === '/pricing' || p === '/services') },
     { step: 'Tried a demo', n: reached((p) => p.startsWith('/demos')) },
     { step: 'Opened contact', n: reached((p) => p === '/contact') },
     { step: 'Sent the form', n: leadCount },
@@ -84,7 +89,7 @@ export function buildIntel(real, everyone, leadCount, allTimeLeads) {
   const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const heat = DAYS.map((d) => ({ d, h: [0, 0, 0, 0, 0, 0, 0, 0] }));
   for (const v of humans) {
-    const h = localHour(v.last, v.tz); const d = localDay(v.last, v.tz);
+    const z = v.ctz || v.tz; if (!z) continue; const h = localHour(v.last, z); const d = localDay(v.last, z);
     const row = heat.find((x) => x.d === d);
     if (row && h != null) row.h[Math.floor(h / 3)]++;
   }
@@ -119,7 +124,7 @@ export function buildIntel(real, everyone, leadCount, allTimeLeads) {
   const personas = [...mix.entries()].map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
 
   // Hot list: humans worth acting on, best first.
-  const hot = humans.filter((v) => v.score >= 30).sort((a, b) => b.score - a.score).slice(0, 25)
+  const hot = buyers.filter((v) => v.score >= 30).sort((a, b) => b.score - a.score).slice(0, 25)
     .map((v) => ({ visitor: v.visitor, score: v.score, temp: v.temp, persona: v.persona, why: v.personaWhy, signals: v.signals,
       when: v.last, city: v.city, region: v.region, country: v.country, org: v.org, source: v.source, journey: v.journey, time: v.time, tz: v.tz }));
 
@@ -170,8 +175,16 @@ Write exactly 5 short bullet points in simple English:
 5) one specific outreach action for today.
 No intro, no outro, no made-up numbers. If the data is too thin, say so.`;
   try {
-    const r = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', { messages: [{ role: 'user', content: prompt }], max_tokens: 420 });
-    const text = String((r && (r.response || r.result && r.result.response)) || '').trim().slice(0, 3000);
+    const MODELS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/google/gemma-3-12b-it', '@cf/meta/llama-3.2-3b-instruct'];
+    let text = '', lastErr = '';
+    for (const m of MODELS) {
+      try {
+        const r = await env.AI.run(m, { messages: [{ role: 'user', content: prompt }], max_tokens: 420 });
+        text = String((r && (r.response || (r.result && r.result.response))) || '').trim().slice(0, 3000);
+        if (text) break;
+      } catch (e) { lastErr = String(e.message || e).slice(0, 100); }
+    }
+    if (!text && lastErr) throw new Error(lastErr);
     if (!text) return { ok: false, text: 'The AI returned nothing. Try again later.' };
     await env.DB.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').bind(key, text).run();
     return { ok: true, text };
