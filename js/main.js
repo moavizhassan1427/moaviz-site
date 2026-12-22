@@ -101,8 +101,7 @@
     var STOCK = 'img[src$="/avatar-male.png"], img[src$="/avatar-female.png"]';
     var openers = document.querySelectorAll('[data-open-chat]');
     function sync() {
-      document.querySelectorAll(STOCK).forEach(function (img) { img.removeAttribute('srcset'); img.src = LOGO; });
-      if (document.getElementById('cwb')) openers.forEach(function (o) { o.hidden = false; });
+            if (document.getElementById('cwb')) openers.forEach(function (o) { o.hidden = false; });
     }
     openers.forEach(function (o) {
       o.addEventListener('click', function () {

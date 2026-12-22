@@ -28,6 +28,9 @@ export default {
     if (url.hostname.endsWith('.workers.dev')) {
       return Response.redirect(DOMAIN + url.pathname + url.search, 301);
     }
+    if (url.pathname === '/services' || url.pathname === '/services.html') {
+      return Response.redirect(DOMAIN + '/pricing' + url.search, 301);
+    }
     if (BLOCKED.test(url.pathname)) return new Response('Not found', { status: 404 });
 
     const hasDb = !!env.DB;
