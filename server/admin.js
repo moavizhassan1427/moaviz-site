@@ -1,4 +1,5 @@
 // Private dashboard at /admin: login, stats API, leads API, CSV export.
+import { buildIntel, aiBrief } from './intel.js';
 import { randomHex } from './db.js';
 import {
   hasPassword, setPassword, checkPassword, lockedOut, recordFail,
@@ -112,6 +113,10 @@ export async function handleAdmin(request, env, url) {
     return json({ ok: true });
   }
   if (path === '/admin/leads.csv') return csv(env);
+  if (path === '/admin/api/brief' && isPost) {
+    const body = await request.json().catch(() => ({}));
+    return json(await aiBrief(env, { range: String(body.range || '7 days').slice(0, 20), data: body.data || {}, force: !!body.force }));
+  }
   return json({ error: 'Not found' }, 404);
 }
 
@@ -165,7 +170,10 @@ function groupVisitors(rows) {
     v.time = v.secs || Math.round(gaps / 1000);
     delete v.stamps;
     v.journey = v.paths.join(' → ').slice(0, 300);
+    v.pathList = v.paths;
     delete v.paths;
+    // A 'ghost': counted as real, but one page, page never reported back, no time measured. Almost always a script.
+    v.ghost = v.type === 'unverified' && v.pages <= 1 && !v.js && !v.secs;
   }
   return list;
 }
@@ -181,19 +189,22 @@ async function stats(env, url) {
   const prev = since - (Date.now() - since);
   const one = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).first()) || {};
 
-  const [rows, prevRows, leadCount, prevLeads, spamCount] = await Promise.all([
+  const [rows, prevRows, leadCount, prevLeads, spamCount, allLeads] = await Promise.all([
     all(env, `SELECT ${ROW_COLS} FROM visits WHERE ts > ? ORDER BY ts LIMIT 60000`, since),
     all(env, `SELECT ${ROW_COLS} FROM visits WHERE ts > ? AND ts <= ? ORDER BY ts LIMIT 60000`, prev, since),
     one("SELECT COUNT(*) AS n FROM leads WHERE ts > ? AND status != 'spam'", since),
     one("SELECT COUNT(*) AS n FROM leads WHERE ts > ? AND ts <= ? AND status != 'spam'", prev, since),
     one("SELECT COUNT(*) AS n FROM leads WHERE ts > ? AND status = 'spam'", since),
+    one("SELECT COUNT(*) AS n FROM leads WHERE status != 'spam' AND name NOT LIKE '%Test%' AND business NOT LIKE '%Test%'"),
   ]);
 
   const everyone = groupVisitors(rows);
-  const real = everyone.filter((v) => isReal(v.type));
-  const prevReal = groupVisitors(prevRows).filter((v) => isReal(v.type));
+  const counted = everyone.filter((v) => isReal(v.type));
+  const real = counted.filter((v) => !v.ghost);
+  const prevReal = groupVisitors(prevRows).filter((v) => isReal(v.type) && !v.ghost);
   const counts = { person: 0, unverified: 0, bot: 0, you: 0 };
   for (const v of everyone) counts[v.type]++;
+  counts.ghost = everyone.filter((v) => v.ghost).length;
 
   // Pages opened by real visitors only.
   const realIds = new Set(real.map((v) => v.visitor));
@@ -207,7 +218,10 @@ async function stats(env, url) {
   const timed = real.filter((v) => v.time > 0);
   const engaged = real.filter((v) => v.pages >= 2 || v.secs >= 30 || v.scroll >= 50).length;
 
+  const intel = buildIntel(counted, everyone, leadCount.n || 0, allLeads.n || 0);
+  for (const v of everyone) delete v.pathList;
   return {
+    intel,
     days, since,
     visitors: real.length, views: realRows.length,
     prevVisitors: prevReal.length, prevViews: prevReal.reduce((a, v) => a + v.pages, 0),

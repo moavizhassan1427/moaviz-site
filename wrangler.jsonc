@@ -15,5 +15,7 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "vellmarch-dashboard", "database_id": "a842dcef-156b-4e74-a7b4-42f6bd6ee41f" }
   ],
+  // Free AI (Cloudflare Workers AI) for the dashboard daily briefing.
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }

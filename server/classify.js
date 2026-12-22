@@ -4,7 +4,7 @@
 
 // Networks that belong to cloud servers, hosting companies, VPNs or security scanners.
 // A real business owner almost never browses from one of these.
-const HOSTING = /digitalocean|digital ocean|google llc|google cloud|alibaba|tencent|amazon|aws|microsoft|azure|ovh|hetzner|contabo|linode|akamai|vultr|choopa|m247|code200|fine group|subnet digital|netcup|ucloud|palo alto|oracle|leaseweb|datacamp|cdn77|scaleway|colocrossing|hostinger|ionos|zenlayer|aceville|collyer quay|censys|shodan|hurricane electric|g-core|gcore|psychz|quadranet|servers|hosting|datacenter|data center|vps|dedicated|cloudflare|fastly|baidu|yandex|huawei cloud|kamatera|hostwinds|interserver|tzulo|cogent|level 3/i;
+const HOSTING = /digitalocean|digital ocean|google llc|google cloud|alibaba|tencent|amazon|aws|microsoft|azure|ovh|hetzner|contabo|linode|akamai|vultr|choopa|m247|code200|fine group|subnet digital|netcup|ucloud|palo alto|oracle|leaseweb|datacamp|cdn77|scaleway|colocrossing|hostinger|ionos|zenlayer|aceville|collyer quay|censys|shodan|hurricane electric|g-core|gcore|psychz|quadranet|servers|hosting|datacenter|data center|vps|dedicated|cloudflare|fastly|baidu|yandex|huawei cloud|kamatera|hostwinds|interserver|tzulo|cogent|level 3|hostroyale|web2objects|oculus networks|singularity telecom|aviation re llc|netlen|syn ltd|proxy|residential ip|iproyal|brightdata|bright data|oxylabs|smartproxy|packethub|datapacket|tier\.net|clouvider|ipxo|cyber assets|stark industries|aeza|pfcloud|private layer/i;
 
 const MOBILE = /mobile|wireless|cellular|lte|t-mobile|verizon|at&t mobility|vodafone|jio|airtel|telkomsel|smart communications|globe telecom|zong|jazz|telenor|ufone|rogers|bell mobility|telus|optus|telstra|ee limited|three/i;
 
