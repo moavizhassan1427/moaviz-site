@@ -1,8 +1,9 @@
 // Monochrome 3D "voice" wave: a field of points rippling like sound, for the call agent section.
-import * as THREE from "/js/three.module.min.js";
 
 const canvas = document.getElementById("wave3d");
-if (canvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const slow = (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""))) || innerWidth < 769;
+if (canvas && !slow && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const THREE = await import("/js/three.module.min.js");
   const host = canvas.parentElement;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
