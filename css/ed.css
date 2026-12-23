@@ -329,3 +329,8 @@ main *,.hd *,.ft *,.mm *{border-radius:0!important}
 .js .plate.seq .m,.js .plate.seq .ok{opacity:0;transform:translateY(.5rem);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .js .plate.seq .on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .plate.seq .m,.js .plate.seq .ok{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Phone/tablet header: "Free demo" button beside Menu (shown while the full nav is hidden) */
+.hcta{display:inline-flex;align-items:center;height:40px;padding:0 14px;background:var(--ink);color:#fff;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;text-decoration:none}
+@media (min-width:1024px){.hcta{display:none}}
+@media (max-width:1023px){.hd .r{gap:1rem}}
