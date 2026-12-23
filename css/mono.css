@@ -105,3 +105,6 @@ main *,header *,footer *,.mm *{border-radius:0!important}
 @media(max-width:767px){.contact-grid>.card{border:0!important;padding:0!important}}
 @media(max-width:767px){.page-hero{padding-top:88px!important;padding-bottom:24px!important}.page-hero+.section-tight,.page-hero+section{padding-top:16px!important}}
 @media(min-width:768px){.page-hero{padding-bottom:40px!important}.page-hero+.section-tight{padding-top:24px!important}}
+.price-card.featured{border:2px solid var(--ink,#191917)!important}
+.price-card{display:flex;flex-direction:column}
+.price-card .btn-block{margin-top:auto}
