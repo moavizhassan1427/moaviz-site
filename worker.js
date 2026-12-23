@@ -11,7 +11,7 @@ import { handleAdmin } from './server/admin.js';
 
 const DOMAIN = 'https://vellmarch.com';
 const AUDIO_PATH = '/demo-hvac-call.mp3';
-const BLOCKED = /^\/(server|\.git|wrangler|worker\.js|README|CHATBOT|\.assetsignore|\.gitignore)/i;
+const BLOCKED = /^\/(server|\.git|wrangler|worker\.js|README|CHATBOT\.md|\.assetsignore|\.gitignore)/i;
 
 const SECURITY = {
   'x-content-type-options': 'nosniff',
