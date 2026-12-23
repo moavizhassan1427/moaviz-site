@@ -42,24 +42,36 @@
 
   <main id="content">
 <style>
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.calc .card{border:1px solid rgba(0,0,0,.12);border-radius:16px;padding:24px;background:#fff}
-.calc label{display:block;font-weight:600;margin:14px 0 6px}
-.calc label small{display:block;font-weight:400;opacity:.7}
-.calc input{width:100%;padding:12px;border:1px solid rgba(0,0,0,.2);border-radius:10px;font:inherit}
-.calc .big{font-size:2.6rem;font-weight:900;line-height:1.1;margin:6px 0}
-.calc .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08)}
-.calc .note{font-size:.9rem;opacity:.75}
-.preset{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.preset button{border:1px solid rgba(0,0,0,.2);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
-.qa h3{margin-top:22px}
-@media(max-width:800px){.calc{grid-template-columns:1fr}}
+.th{max-width:760px;margin:0 auto 28px;text-align:center}
+.th h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.1;margin:10px 0 14px}
+.th p{opacity:.8;margin:0}
+.preset{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 24px}
+.preset button{border:1px solid rgba(0,0,0,.18);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-size:.92rem}
+.preset button:hover,.preset button.on{background:#111;color:#fff;border-color:#111}
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start;max-width:1040px;margin:0 auto}
+.calc .card{border:1px solid rgba(0,0,0,.1);border-radius:18px;padding:26px;background:#fff}
+.calc .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.calc .fields .f:first-child{grid-column:1/-1}
+.calc label{display:block;font-weight:600;font-size:.93rem;margin:0 0 6px}
+.calc label small{display:block;font-weight:400;font-size:.8rem;opacity:.65}
+.calc .in{position:relative}
+.calc input{width:100%;box-sizing:border-box;padding:11px 36px 11px 12px;border:1px solid rgba(0,0,0,.18);border-radius:10px;font:inherit}
+.calc .u{position:absolute;right:12px;top:50%;transform:translateY(-50%);opacity:.55;font-size:.9rem}
+.calc .res{background:#111;color:#fff;border:0;position:sticky;top:90px}
+.calc .res .lab{opacity:.7;margin:0}
+.calc .big{font-size:clamp(2.4rem,5vw,3.3rem);font-weight:900;line-height:1.05;margin:6px 0 18px}
+.calc .row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}
+.calc .note{font-size:.84rem;opacity:.7;margin:14px 0 0}
+.calc .res .btn{display:block;text-align:center;margin-top:18px;background:#fff;color:#111}
+.qa{max-width:760px;margin:0 auto}
+.qa h3{margin-top:20px}
+@media(max-width:820px){.calc{grid-template-columns:1fr}.calc .res{position:static}.calc .fields{grid-template-columns:1fr}}
 </style>
     <section class="section">
       <div class="wrap">
-        <p class="muted">Free tool &middot; No signup</p>
+        <div class="th"><p class="muted">Free tool &middot; No signup</p>
         <h1>What your website loses after you close</h1>
-        <p>Type your own numbers. See how many enquiries may go unanswered while nobody is at the desk, and what they could be worth. Nothing you type is saved or sent.</p>
+        <p>Type your own numbers to see how many enquiries may go unanswered while nobody is at the desk. Nothing you type is saved or sent.</p></div>
         <div class="preset" aria-label="Example businesses">
           <button type="button" data-p="1200,40,8,30,250">Dentist</button>
           <button type="button" data-p="600,45,12,35,180">Cleaning</button>
@@ -68,9 +80,9 @@
           <button type="button" data-p="700,35,8,15,3000">Law firm</button>
         </div>
         <div class="calc">
-          <div class="card"><label for="visits">Website visits per month<small></small></label><input id="visits" type="number" min="0" inputmode="decimal" value="1000"><label for="after">Visits that happen after hours<small>% (evenings, weekends, busy times)</small></label><input id="after" type="number" min="0" inputmode="decimal" value="35"><label for="ask">Visitors who have a question<small>% of those after-hours visitors</small></label><input id="ask" type="number" min="0" inputmode="decimal" value="10"><label for="close">Enquiries you usually win<small>% close rate</small></label><input id="close" type="number" min="0" inputmode="decimal" value="25"><label for="value">Average job or customer value<small>$ per customer</small></label><input id="value" type="number" min="0" inputmode="decimal" value="300"></div>
-          <div class="card" aria-live="polite">
-            <p>Estimated value at risk each month</p>
+          <div class="card"><div class="fields"><div class="f"><label for="visits">Website visits per month<small></small></label><div class="in"><input id="visits" type="number" min="0" inputmode="decimal" value="1000"><span class="u"></span></div></div><div class="f"><label for="after">Visits that happen after hours<small>Evenings, weekends, busy times</small></label><div class="in"><input id="after" type="number" min="0" inputmode="decimal" value="35"><span class="u">%</span></div></div><div class="f"><label for="ask">Visitors who have a question<small>Of those after-hours visitors</small></label><div class="in"><input id="ask" type="number" min="0" inputmode="decimal" value="10"><span class="u">%</span></div></div><div class="f"><label for="close">Enquiries you usually win<small>Your close rate</small></label><div class="in"><input id="close" type="number" min="0" inputmode="decimal" value="25"><span class="u">%</span></div></div><div class="f"><label for="value">Average job or customer value<small>Per customer</small></label><div class="in"><input id="value" type="number" min="0" inputmode="decimal" value="300"><span class="u">$</span></div></div></div></div>
+          <div class="card res" aria-live="polite">
+            <p class="lab">Estimated value at risk each month</p>
             <div class="big" id="r-month">$0</div>
             <div class="row"><span>After-hours visitors</span><b id="r-vis">0</b></div>
             <div class="row"><span>Unanswered questions</span><b id="r-q">0</b></div>
@@ -78,7 +90,7 @@
             <div class="row"><span>Per year</span><b id="r-year">$0</b></div>
             <p class="note" id="r-cost"></p>
             <p class="note">Estimate only, based on your numbers. Not a promise. A website chatbot answers website visitors, not phone calls.</p>
-            <p><a class="btn btn-primary" href="/demos">See a bot answer after hours <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            <a class="btn" href="/demos">See a bot answer after hours <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -119,7 +131,7 @@
       }
       var p=new URLSearchParams(location.search);ids.forEach(function(i){if(p.has(i))document.getElementById(i).value=p.get(i);document.getElementById(i).addEventListener("input",run);});
       document.querySelectorAll(".preset button").forEach(function(b){b.addEventListener("click",function(){
-        b.dataset.p.split(",").forEach(function(v,k){document.getElementById(ids[k]).value=v;});run();
+        document.querySelectorAll(".preset button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");b.dataset.p.split(",").forEach(function(v,k){document.getElementById(ids[k]).value=v;});run();
         if(window.whop)whop.track("tool_preset",b.textContent);});});
       run();
     })();
