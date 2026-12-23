@@ -108,3 +108,9 @@ main *,header *,footer *,.mm *{border-radius:0!important}
 .price-card.featured{border:2px solid var(--ink,#191917)!important}
 .price-card{display:flex;flex-direction:column}
 .price-card .btn-block{margin-top:auto}
+
+/* About: 48px from H1 to content on desktop, 32px on phone; columns start level */
+@media(min-width:768px){.about-hero{padding-bottom:24px!important}.about-hero+.section-tight{padding-top:24px!important}}
+@media(max-width:767px){.about-hero{padding-bottom:16px!important}.about-hero+.section-tight{padding-top:16px!important}}
+.about2>div>.lead:first-child{margin-top:0;line-height:1.5}
+.person2 h3{margin-top:0}
