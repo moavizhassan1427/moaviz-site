@@ -45,8 +45,11 @@ export async function handleLead(request, env, ctx) {
     industry: f('industry'), interest: f('interest'), message: (f('website') ? 'Website: ' + f('website').slice(0, 300) + '\n' : '') + f('message'),
   };
   const digits = lead.phone.replace(/\D/g, '');
-  if (!lead.name || !lead.business || digits.length < 7 || digits.length > 15 || (lead.email && !EMAIL_RE.test(lead.email))) {
-    return json({ ok: false, error: 'Please fill in your name, business and WhatsApp number (with country code).' }, 400);
+  if (!lead.business) lead.business = (f('website') || lead.name).slice(0, 120);
+  const phoneOk = digits.length >= 7 && digits.length <= 15;
+  const emailOk = lead.email && EMAIL_RE.test(lead.email);
+  if (!lead.name || (!phoneOk && !emailOk) || (lead.phone && !phoneOk) || (lead.email && !emailOk)) {
+    return json({ ok: false, error: 'Please add your name and a WhatsApp number (with country code) or an email.' }, 400);
   }
 
   // Spam checks. Spam is saved (marked as spam) but never emailed to you.

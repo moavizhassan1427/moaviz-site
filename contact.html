@@ -57,21 +57,15 @@
             <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="row2">
               <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-              <div><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required></div>
+              <div><label for="website">Your website <span class="opt">(so we can build your free demo)</span></label><input id="website" name="website" type="text" inputmode="url" placeholder="yourbusiness.com" autocomplete="url"></div>
             </div>
             <div class="row2">
-              <div><label for="email">Email <span class="opt">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
-              <div><label for="phone">WhatsApp number <span class="opt">(with country code)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+1 555 123 4567" pattern="[+0-9 ()\-](7, 25)"></div>
+              <div><label for="phone">WhatsApp number <span class="opt">(or leave email)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"></div>
+              <div><label for="email">Email <span class="opt">(or leave WhatsApp)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
             </div>
-            <div class="row2">
-              <div><label for="industry">Business type</label>
-                <select id="industry" name="industry" required><option value="">Choose one</option><option>Clinic or dental</option><option>Legal or financial</option><option>Restaurant or cafe</option><option>Online store</option><option>Real estate</option><option>Salon, spa or fitness</option><option>Home or local services</option><option>Agency or consulting</option><option>Other</option></select></div>
-              <div><label for="interest">Interested in</label>
-                <select id="interest" name="interest" required><option value="">Choose one</option><option>AI Website Chatbot</option><option>AI Call Agent (waitlist)</option><option>Not sure yet</option></select></div>
-            </div>
-            <div><label for="website">Your website</label><input id="website" name="website" type="text" inputmode="url" required placeholder="yourbusiness.com" autocomplete="url"></div>
-            <div><label for="message">Anything else? <span class="opt">(hours, what it should handle)</span></label><textarea id="message" name="message"></textarea></div>
-            <button class="btn btn-primary" type="submit">Send request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <input type="hidden" name="interest" value="AI Website Chatbot">
+            <div><label for="message">Anything else? <span class="opt">(optional)</span></label><textarea id="message" name="message"></textarea></div>
+            <button class="btn btn-primary" type="submit">Get my free demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <p class="status" id="form-status" role="status" aria-live="polite"></p>
             <p class="muted small">We only use your details to reply and build your demo. <a href="/privacy">Privacy</a></p>
           </form>
