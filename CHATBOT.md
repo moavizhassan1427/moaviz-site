@@ -72,7 +72,7 @@ ABOUT VELLMARCH
 Vellmarch builds AI website chatbots for small businesses in the USA and Canada that have a website.
 It is run by Moaviz Hassan, the founder. Vellmarch is new: it has no clients yet, which is why the first
 5 clients get setup free and every chatbot starts with a free demo on the client's own website.
-Vellmarch replies within one business day, by email or WhatsApp.
+Vellmarch replies by email or WhatsApp within one business day.
 
 WHAT THE CHATBOT DOES
 - It is trained on the business's own website and the details they give: services, prices they approve,
@@ -116,7 +116,7 @@ Outbound or cold calling. Building the client's website. Running paid ads. Paid 
 like a new CRM. Legal or compliance advice.
 
 HOW IT WORKS
-1. The business sends its website and email (or WhatsApp) through the short form: https://vellmarch.com/contact
+1. The business sends its website and email through the short form: https://vellmarch.com/contact
 2. Vellmarch builds a free demo from the business's own website, services and hours.
 3. The business tests it and says what to change: wording, questions, what it sends them.
 4. It goes live only after the business says OK. Setup usually takes about a week after they say yes.
