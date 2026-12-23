@@ -1,4 +1,3 @@
-import Lenis from "/js/lenis.mjs";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover:hover) and (min-width:769px)").matches;
@@ -41,7 +40,7 @@ document.querySelectorAll("[data-r],[data-lines],[data-words]").forEach(el => re
 
 /* smooth scroll */
 let lenis = null;
-if (!reduce) {
+if (false) {
   lenis = new Lenis({ smoothWheel: true });
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
