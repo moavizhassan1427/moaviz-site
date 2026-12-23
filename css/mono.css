@@ -103,3 +103,5 @@ main *,header *,footer *,.mm *{border-radius:0!important}
 .form select{width:100%;padding:12px;border:1px solid rgba(25,25,23,.35);font:inherit;font-size:16px;background:#fff}
 .form input,.form textarea{font-size:16px}
 @media(max-width:767px){.contact-grid>.card{border:0!important;padding:0!important}}
+@media(max-width:767px){.page-hero{padding-top:88px!important;padding-bottom:24px!important}.page-hero+.section-tight,.page-hero+section{padding-top:16px!important}}
+@media(min-width:768px){.page-hero{padding-bottom:40px!important}.page-hero+.section-tight{padding-top:24px!important}}
