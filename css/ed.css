@@ -312,7 +312,7 @@ figcaption span{font-family:var(--serif);font-size:1rem;white-space:nowrap}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:767px){
   html{font-size:16px}
-  .hero{min-height:0;padding:5.5rem 1.25rem 3rem}
+  .hero{min-height:0;padding:4.5rem 1.25rem 3rem}
   .hero h1{font-size:2.5rem;line-height:1.05;margin-top:1rem;max-width:none}
   .lead{margin-top:1rem;font-size:1.0625rem}
   .hero .row{margin-top:1.5rem}
