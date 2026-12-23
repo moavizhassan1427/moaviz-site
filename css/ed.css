@@ -324,3 +324,8 @@ figcaption span{font-family:var(--serif);font-size:1rem;white-space:nowrap}
   .giant{font-size:clamp(64px,22vw,200px)!important}
 }
 main *,.hd *,.ft *,.mm *{border-radius:0!important}
+
+/* Hero chat: bubbles appear one at a time (ed.js adds .on). No JS or reduced motion: all shown. */
+.js .plate.seq .m,.js .plate.seq .ok{opacity:0;transform:translateY(.5rem);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.js .plate.seq .on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .plate.seq .m,.js .plate.seq .ok{opacity:1!important;transform:none!important;transition:none!important}}

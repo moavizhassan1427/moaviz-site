@@ -38,6 +38,13 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: 0, rootMargin: "0px 0px -10% 0px" });
 document.querySelectorAll("[data-r],[data-lines],[data-words]").forEach(el => reduce ? el.classList.add("in") : io.observe(el));
 
+/* hero chat: show bubbles one at a time, about 1s apart, once, "Lead saved" last */
+document.querySelectorAll(".plate.seq").forEach(pl => {
+  const items = [...pl.querySelectorAll(".m, .ok")];
+  if (reduce) { items.forEach(i => i.classList.add("on")); return; }
+  items.forEach((it, i) => setTimeout(() => it.classList.add("on"), 900 + i * 1000));
+});
+
 /* smooth scroll */
 let lenis = null;
 if (false) {
