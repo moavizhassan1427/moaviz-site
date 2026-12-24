@@ -350,3 +350,13 @@ a:hover .roll > span { transform: translateY(-1.3em); }
 .fprog { display: flex; align-items: center; gap: .75rem; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .fprog .bar { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
 .fprog .bar i { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .35s var(--ease); }
+
+/* Footer: giant VELLMARCH sits behind the footer content as a background */
+.ft, .footer { position: relative; overflow: hidden; isolation: isolate; }
+.ft .giant, .footer .giant {
+  position: absolute !important; inset: auto 0 0 0; margin: 0 !important; z-index: -1; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; height: 100%;
+  font-size: min(15.5vw, 300px) !important; line-height: .8; letter-spacing: -.05em; white-space: nowrap;
+  color: rgb(255 255 255 / .05) !important; opacity: 1 !important; transform: none !important;
+}
+@media (max-width: 767px) { .ft .giant, .footer .giant { font-size: 30vw !important; writing-mode: vertical-rl; transform: rotate(180deg) !important; } }
