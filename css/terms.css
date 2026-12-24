@@ -360,3 +360,22 @@ a:hover .roll > span { transform: translateY(-1.3em); }
   color: rgb(255 255 255 / .05) !important; opacity: 1 !important; transform: none !important;
 }
 @media (max-width: 767px) { .ft .giant, .footer .giant { font-size: 30vw !important; writing-mode: vertical-rl; transform: rotate(180deg) !important; } }
+
+/* Compact footer: less padding and tighter lists, so it no longer fills the screen */
+.ft, .footer { padding-top: 3.5rem !important; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important; }
+.ft .tag { font-size: 1.125rem !important; margin-top: 1rem !important; max-width: 32ch; line-height: 1.45; }
+.ft .mail { margin-top: 1.25rem !important; }
+.ft .col ul, .footer ul { margin-top: 1rem !important; gap: .25rem !important; }
+.ft .col a, .footer ul a { min-height: 30px; white-space: nowrap; }
+@media (pointer: coarse) { .ft .col a, .footer ul a { min-height: 40px; } }
+.ft .g12 { gap: 2.5rem !important; }
+.legal { margin-top: 2rem !important; padding-top: 1.25rem !important; }
+.legal a { min-height: 30px; }
+/* phones: link groups side by side instead of one long column */
+@media (max-width: 767px) {
+  .ft .g12 { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; row-gap: 2rem !important; }
+  .ft .b { grid-column: 1 / -1; }
+  .ft .col.w { grid-column: 1 / -1; }
+  .ft .col.w ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  .ft .col a { white-space: normal; }
+}
