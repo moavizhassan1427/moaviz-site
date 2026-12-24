@@ -183,3 +183,24 @@
   }
   f.addEventListener('input', upd); f.addEventListener('change', upd); upd();
 })();
+
+// Magnetic buttons + button-to-progress
+(function () {
+  if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.btn.solid, .btn-primary, .cta-b').forEach(function (b) {
+      b.classList.add('mag');
+      b.addEventListener('mousemove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .15).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + 'px)';
+      });
+      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+    });
+  }
+  var f = document.getElementById('contact-form'), st = document.getElementById('form-status');
+  if (f && st) {
+    var btn = f.querySelector('button[type="submit"]');
+    f.addEventListener('submit', function () { btn.classList.add('sending'); });
+    new MutationObserver(function () { if (/ok|err/.test(st.className)) setTimeout(function () { btn.classList.remove('sending'); }, 1400); })
+      .observe(st, { attributes: true, attributeFilter: ['class'] });
+  }
+})();

@@ -379,3 +379,12 @@ a:hover .roll > span { transform: translateY(-1.3em); }
   .ft .col.w ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
   .ft .col a { white-space: normal; }
 }
+
+/* Magnetic button: main buttons lean a little toward the mouse (desktop only) */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mag { transition: transform .35s var(--ease), background .3s, color .3s, background-size .3s !important; }
+}
+/* Button to progress: while the form sends, a thin bar runs along the bottom of the button */
+button.sending { position: relative; overflow: hidden; }
+button.sending::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: currentColor; transform-origin: left; animation: sendbar 1.4s var(--ease) forwards; }
+@keyframes sendbar { from { transform: scaleX(0); } to { transform: scaleX(.92); } }
