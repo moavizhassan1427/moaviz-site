@@ -318,3 +318,27 @@ a:hover .roll > span { transform: translateY(-1.3em); }
   .pen path { animation: none; stroke-dashoffset: 0; }
   .roll > span { transition: none; }
 }
+
+/* ============================================================
+   UX & animation principles (only the missing ones)
+   ============================================================ */
+
+/* 1. Squash & stretch: a pressed button squashes slightly, like something soft being pushed */
+.btn:active, .hcta:active, .cta-b:active { transform: scale(1.02, .94) !important; transition-duration: .08s !important; }
+
+/* 2. Anticipation wind-up: the arrow pulls back a hair before it runs off */
+@keyframes windup { 0% { transform: none; } 30% { transform: translateX(-3px); } 100% { transform: translateX(140%); } }
+.btn:hover .ar::before { animation: windup .32s var(--ease) forwards; transition: none; }
+
+/* 5 + 8. Follow through and secondary action: chat bubbles settle with a tiny overshoot as they land */
+.js .plate.seq .on { transition: opacity .35s ease-out, transform .45s cubic-bezier(.34, 1.4, .64, 1) !important; }
+
+/* 9. Snappy timing: small interactions finish in about 0.3 s, so the site feels quick */
+.ghost, .btn-ghost { transition: background-size .3s var(--ease), color .2s !important; }
+.btn .ar::after, .btn .ar::before, .roll > span, .hop, .more a .ar { transition-duration: .3s !important; }
+
+/* 3. Staging the focus: when a FAQ answer opens, the others fade back a little */
+.faq:has(details[open]) details:not([open]) > summary, .acc-list:has(.qa.on) .qa:not(.on) button { opacity: .55; transition: opacity .3s; }
+.faq details > summary:hover, .acc-list .qa button:hover { opacity: 1 !important; }
+
+@media (prefers-reduced-motion: reduce) { .btn:hover .ar::before { animation: none; } }
