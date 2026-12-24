@@ -1,0 +1,129 @@
+/* ============================================================
+   20 design terms, applied site-wide (loaded last on every page)
+   ============================================================ */
+
+/* 11. OKLCH: colours defined in a perceptual colour space (hex fallback stays in the page CSS) */
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --ink: oklch(22% 0.006 100);
+    --dark: oklch(22% 0.006 100);
+    --muted: oklch(47% 0.006 100);
+    --grey: oklch(96.5% 0 0);
+    --accent: oklch(48% 0.09 160);
+    --accent-soft: oklch(95% 0.02 160);
+    --line: oklch(22% 0.006 100 / 0.2);
+    --line-strong: oklch(22% 0.006 100 / 0.4);
+  }
+}
+
+/* 4. Layout shift: fallback fonts sized to match the web fonts, and a stable scrollbar gutter,
+   so text and the page width don't jump when fonts and scrollbars load */
+@font-face { font-family: "Playfair Fallback"; src: local("Georgia"); size-adjust: 112%; ascent-override: 88%; descent-override: 22%; }
+@font-face { font-family: "Archivo Fallback"; src: local("Arial"); size-adjust: 98%; ascent-override: 92%; descent-override: 22%; }
+:root {
+  --serif: "Playfair Display", "Playfair Fallback", Georgia, serif;
+  --sans: "Satoshi", "Archivo", "Archivo Fallback", system-ui, sans-serif;
+}
+html { scrollbar-gutter: stable; }
+img, video, canvas, iframe { height: auto; }
+
+/* 1. Kerning: always use the font's own pair spacing (and ligatures) */
+html { font-kerning: normal; font-feature-settings: "kern" 1, "liga" 1; }
+
+/* 5. Tracking: tighten big display type, open up small uppercase labels */
+h1 { letter-spacing: -0.02em; }
+h2 { letter-spacing: -0.015em; }
+.eb, .eyebrow, dt, .ft .col p { letter-spacing: 0.2em; }
+
+/* 7. x-height: keep small text readable by matching x-height when a fallback font shows */
+body { font-size-adjust: from-font; }
+small, .trust, figcaption p, .legal { font-size: max(0.8125rem, 13px); }
+
+/* 9. Leading: tight for display headings, roomy for reading text */
+h1 { line-height: 1.04; }
+h2 { line-height: 1.1; }
+h3 { line-height: 1.25; }
+p, li, dd, .answer { line-height: 1.6; }
+.m { line-height: 1.45; }
+
+/* 15. Line length: reading text stays around 45–70 characters */
+main p { max-width: 65ch; }
+.lead { max-width: 46ch; }
+.center p, .pin.center p, .cta p { margin-inline: auto; }
+
+/* 12. Widow: no single lonely word on the last line */
+h1, h2, h3, .sh h2, .stmt p.big, summary { text-wrap: balance; }
+p, li, .answer, dd small { text-wrap: pretty; }
+
+/* 3. Tabular numbers: prices, steps and times line up in columns */
+.ledger dd, .price, .price-card, .proc .ix, .cards .ix, .ok, .plate .ph, time, table, .num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* 2. Optical centre: centred blocks sit slightly above the maths centre, which reads as centred */
+.pin.center .cp, .soon .cp, .page-404 .wrap { transform: translateY(-4svh); }
+.btn .ar, .btn svg { position: relative; top: -0.04em; } /* arrows sit on the text's visual middle */
+
+/* 8. Touch target: everything tappable is at least 44 × 44 px */
+a.btn, button, .btn, summary, .qa button, .mb, .hcta, .links a, .hd nav a, .ft .col a, .legal a, .soc a {
+  min-height: 44px;
+}
+.ft .col a, .legal a, .soc a, .hd nav a, .links a { display: inline-flex; align-items: center; }
+@media (pointer: coarse) { .ft .col ul { gap: 0.25rem; } }
+
+/* 16. Affordance: things that can be clicked look and feel clickable */
+a:not(.btn):not(.logo):not(.brand):not(.cta-b):hover { text-decoration: underline; text-underline-offset: 4px; }
+.btn, button, summary { cursor: pointer; transition: transform 0.15s var(--ease, ease), background 0.3s, color 0.3s, opacity 0.3s; }
+.btn:active, button:active, summary:active { transform: scale(0.97); }
+summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.5rem; line-height: 1; transition: transform 0.4s var(--ease, ease); }
+details[open] > summary::after { transform: rotate(45deg); }
+
+/* 18. Interruptible animation: transitions (not keyframes), so a second tap reverses smoothly
+   from wherever the motion is, instead of jumping */
+details > .answer { overflow: hidden; }
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; opacity: 0; transition: height 0.45s var(--ease, ease), opacity 0.45s, content-visibility 0.45s allow-discrete; }
+  details[open]::details-content { height: auto; opacity: 1; }
+}
+
+/* 10. Origin-aware animation: the menu grows out of the button that opened it */
+.mm .bg { transform: none !important; clip-path: circle(0 at var(--ox, 100%) var(--oy, 0%)); transition: clip-path 0.6s var(--ease); }
+.mm.open .bg { clip-path: circle(150% at var(--ox, 100%) var(--oy, 0%)); }
+
+/* 14. Stagger: lists reveal one item after another (delays set by terms.js) */
+.js [data-stagger] > * { transition-delay: calc(var(--i, 0) * 70ms) !important; }
+
+/* 13. Safe area: content stays clear of phone notches and the home bar */
+.hd .in, .nav { padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.hd { padding-top: env(safe-area-inset-top); }
+.ft, footer { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom)); }
+.wrap { padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+
+/* 20. Shared element transition: logo and page title morph smoothly between pages */
+@view-transition { navigation: auto; }
+.logo, .brand { view-transition-name: site-logo; }
+main h1 { view-transition-name: page-title; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+
+/* 17. Combobox (FAQ search) */
+.qsearch { position: relative; width: 100%; margin: 0 0 2rem; }
+.qsearch label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 0.6rem; }
+.qsearch input { width: 100%; min-height: 52px; padding: 0 1rem; font: inherit; font-size: 1rem; border: 1px solid var(--line-strong, #999); background: #fff; color: var(--ink); border-radius: 0; }
+.qsearch input:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.qsearch [role="listbox"] { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; margin: 0; padding: 0; list-style: none; background: #fff; border: 1px solid var(--ink); border-top: 0; max-height: 18rem; overflow: auto; transform-origin: top; transition: opacity 0.2s, transform 0.2s var(--ease, ease); }
+.qsearch [role="listbox"][hidden] { display: block; opacity: 0; transform: scaleY(0.96); pointer-events: none; visibility: hidden; }
+.qsearch [role="option"] { min-height: 44px; display: flex; align-items: center; padding: 0.6rem 1rem; cursor: pointer; }
+.qsearch [role="option"][aria-selected="true"], .qsearch [role="option"]:hover { background: var(--ink); color: #fff; }
+.qsearch .none { padding: 0.8rem 1rem; color: var(--muted); }
+details.hit > summary { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* 19. Progressive disclosure: extra detail stays folded until asked for */
+.more-detail > summary { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.14em; padding-block: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-group(*) { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .mm .bg { transition: none; }
+}

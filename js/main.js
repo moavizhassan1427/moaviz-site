@@ -63,8 +63,9 @@
       setHidden('utm', store.get('vm_utm'));
       var submit = form.querySelector('button[type="submit"]');
       submit.disabled = true;
-      status.className = 'status';
-      status.textContent = 'Sending...';
+      // 6. Optimistic update: show "sent" straight away; if the send fails, switch to the error and keep what they typed
+      status.className = 'status ok';
+      status.textContent = "Got it. We'll reply within one business day.";
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
@@ -86,8 +87,6 @@
         })
         .then(function () {
           form.reset();
-          status.className = 'status ok';
-          status.textContent = "Got it. We'll reply within one business day.";
         })
         .catch(function (err) { showError((err && err.msg) || "Sorry, that didn't send."); })
         .finally(function () { submit.disabled = false; });
