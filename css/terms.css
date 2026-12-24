@@ -388,3 +388,11 @@ a:hover .roll > span { transform: translateY(-1.3em); }
 button.sending { position: relative; overflow: hidden; }
 button.sending::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: currentColor; transform-origin: left; animation: sendbar 1.4s var(--ease) forwards; }
 @keyframes sendbar { from { transform: scaleX(0); } to { transform: scaleX(.92); } }
+
+/* Header: Facebook + LinkedIn icons beside the Free demo button */
+.soc-ic { display: inline-flex; align-items: center; gap: .25rem; margin-left: -1rem; }
+.soc-ic a { width: 36px; height: 36px; min-height: 36px !important; display: inline-grid !important; place-items: center; color: var(--ink); border: 1px solid var(--line); transition: background .25s, color .25s, border-color .25s; padding: 0 !important; background: none !important; }
+.soc-ic a:hover { background: var(--ink) !important; color: #fff; border-color: var(--ink); text-decoration: none !important; }
+.soc-ic svg { width: 16px; height: 16px; }
+.hd nav .soc-ic a::before { display: none; }
+@media (max-width: 1023px) { .links .soc-ic { margin: .75rem 0 0; } }
