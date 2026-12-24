@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your website chatbot demo · Golden Consultant · Vellmarch</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#0f1115;color:#f3f1ec;line-height:1.55}
+.hero{background:radial-gradient(900px 500px at 85% -10%,#3a2f12 0%,transparent 60%),#0f1115;padding:56px 20px 30px}
+.wrap{max-width:780px;margin:0 auto}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e0bd6a;border:1px solid #5a4a22;padding:6px 12px;border-radius:999px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.12;margin:18px 0 12px;font-weight:700}
+h1 em{color:#e0bd6a;font-style:italic}
+.lead{font-size:18px;color:#c9c6bd;margin:0}
+.arrow{color:#e0bd6a;font-weight:700}
+main{padding:10px 20px 140px}
+.card{background:#171a20;border:1px solid #262a33;border-radius:16px;padding:22px 24px;margin:18px 0}
+.card h2{font-size:18px;margin:0 0 12px;color:#fff}
+.try{display:flex;flex-wrap:wrap;gap:8px}
+.try button{background:#20242c;border:1px solid #2f3440;color:#e9e6de;border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
+.try button:hover{border-color:#e0bd6a}
+ul{margin:0;padding-left:20px;color:#c9c6bd}li{margin:6px 0}
+.note{font-size:14px;color:#8d8a82;margin-top:26px}
+a{color:#e0bd6a}
+/* chat */
+#launch{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,#e0bd6a,#b8902f);color:#111;font-size:28px;cursor:pointer;box-shadow:0 10px 30px rgba(224,189,106,.35)}
+#panel{position:fixed;right:22px;bottom:96px;width:370px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 130px);background:#fff;color:#16181d;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:none;flex-direction:column;overflow:hidden}
+#panel.open{display:flex}
+.ph{background:#16181d;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#e0bd6a,#b8902f);display:grid;place-items:center;color:#111;font-weight:800}
+.ph b{display:block;font-size:15px}.ph small{color:#9fd8b4;font-size:12px}
+#msgs{flex:1;overflow-y:auto;padding:16px;background:#f6f5f2}
+.m{max-width:84%;padding:10px 13px;border-radius:14px;margin:0 0 10px;font-size:14.5px;white-space:pre-line}
+.bot{background:#fff;border:1px solid #e6e3dc}
+.me{background:#16181d;color:#fff;margin-left:auto}
+.inp{display:flex;border-top:1px solid #e6e3dc}
+.inp input{flex:1;border:0;padding:14px;font-size:15px;outline:none}
+.inp button{border:0;background:#b8902f;color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
+@media(max-width:600px){h1{font-size:31px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <span class="tag">Private demo · built for Golden Consultant</span>
+  <h1>Your website's <em>24/7 assistant</em>, answering parents and students while you sleep</h1>
+  <p class="lead">Hi William, this is a working preview. Open the gold chat bubble in the <span class="arrow">bottom-right corner ↘</span> and ask it what a parent or student would ask you. It answers in English or Bahasa Indonesia.</p>
+</div></div>
+<main><div class="wrap">
+  <div class="card">
+    <h2>Try asking it</h2>
+    <div class="try">
+      <button>What tests do you offer?</button>
+      <button>My son is confused about which major to choose</button>
+      <button>Is there a psychologist?</button>
+      <button>How much does it cost?</button>
+      <button>Bisa tes minat bakat untuk SMA?</button>
+      <button>How do I book?</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>What it already knows</h2>
+    <ul>
+      <li>Your talent and interest (major) discovery service</li>
+      <li>Tests matched to age and ability, plus specialization and personality tests</li>
+      <li>Consultation sessions led by a psychologist, and planning for the student's future</li>
+      <li>How to collect the parent's name, WhatsApp number and the student's grade, so your team can follow up</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>What we'd add before it goes live</h2>
+    <ul>
+      <li>Your real prices, packages, location and opening hours (I didn't guess these, so the demo says your team will confirm)</li>
+      <li>Your exact test names and the age groups you work with</li>
+      <li>Where new leads go: your WhatsApp or email</li>
+    </ul>
+  </div>
+  <p class="note">Demo made by Moaviz at <a href="https://vellmarch.com">Vellmarch</a>. Nothing goes live on your website unless you approve it.</p>
+</div></main>
+
+<button id="launch" aria-label="Open chat">💬</button>
+<div id="panel" role="dialog" aria-label="Golden Consultant assistant">
+  <div class="ph"><div class="av">G</div><div><b>Golden Consultant Assistant</b><small>● Online now</small></div></div>
+  <div id="msgs"></div>
+  <form class="inp" id="f"><input id="q" placeholder="Type your question..." autocomplete="off"><button>Send</button></form>
+</div>
+
+<script>
+const P=document.getElementById('panel'),M=document.getElementById('msgs'),Q=document.getElementById('q');
+let stage=0,lead={};
+function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight}
+function open(){if(!P.classList.contains('open')){P.classList.add('open');if(!M.children.length)add("Hi! 👋 I'm the Golden Consultant assistant.\nI can help you understand our talent, interest and major assessments, or arrange a consultation. What would you like to know?",'bot')}}
+document.getElementById('launch').onclick=()=>P.classList.contains('open')?P.classList.remove('open'):open();
+const id=/\b(bisa|apa|berapa|saya|anak|untuk|jurusan|tes|minat|bakat|harga|daftar|psikolog|kapan)\b/i;
+function reply(t){
+  const s=t.toLowerCase(), ind=id.test(t);
+  if(stage===1){lead.name=t;stage=2;return ind?"Terima kasih, "+t+"! Boleh minta nomor WhatsApp Anda?":"Thanks, "+t+"! What's the best WhatsApp number to reach you?"}
+  if(stage===2){lead.wa=t;stage=3;return ind?"Siswa sekarang kelas berapa?":"And what grade is the student in right now?"}
+  if(stage===3){stage=0;return ind?"Sudah saya catat ✅ Tim Golden Consultant akan menghubungi Anda lewat WhatsApp untuk mengatur jadwal tes dan konsultasi.":"All noted ✅ The Golden Consultant team will message you on WhatsApp to arrange the test and consultation. (In the live version this goes straight to your WhatsApp or email.)"}
+  if(/book|daftar|jadwal|appointment|register|schedule|sign up/.test(s)){stage=1;return ind?"Tentu! Saya bantu daftarkan. Boleh tahu nama Anda?":"Happy to help you book. May I have your name first?"}
+  if(/price|cost|how much|harga|berapa|biaya|fee/.test(s))return ind?"Biaya tergantung paket tes dan sesi konsultasi yang dipilih. Tim kami akan mengirimkan daftar harga lengkap. Mau saya bantu daftarkan supaya tim menghubungi Anda?":"Pricing depends on the test package and consultation you choose. Our team will send you the full price list. Would you like me to take your details so they can contact you?";
+  if(/psycholog|psikolog|counsel|konsultasi/.test(s))return ind?"Ya. Setelah tes, ada sesi konsultasi yang dipimpin psikolog untuk membahas hasil dan rencana ke depan.":"Yes. After the tests, there's a consultation session led by a psychologist to explain the results and plan the next steps.";
+  if(/major|jurusan|confus|bingung|university|kuliah|college/.test(s))return ind?"Banyak siswa merasakan hal yang sama. Kami membantu menemukan bakat dan minat anak lewat tes sesuai usia dan kemampuan, lalu psikolog membahas jurusan yang paling cocok. Mau dibantu daftar?":"That's very common, and it's exactly what we help with. We use tests matched to the student's age and ability to find their talents and interests, then a psychologist talks through which majors fit best. Would you like to book an assessment?";
+  if(/test|tes|offer|service|layanan|personality|kepribadian|sma|smp/.test(s))return ind?"Kami menyediakan:\n• Tes minat dan bakat sesuai usia\n• Tes spesialisasi dan kepribadian\n• Konsultasi dengan psikolog\n• Rencana persiapan masa depan\nUntuk jenjang mana yang Anda cari?":"We offer:\n• Talent and interest tests matched to age and ability\n• Specialization and personality tests\n• A consultation led by a psychologist\n• A plan to prepare for the student's future\nWhich grade or age is the student?";
+  if(/where|location|lokasi|alamat|online/.test(s))return ind?"Tim kami akan mengonfirmasi lokasi dan apakah sesi bisa dilakukan online. Mau saya catat kontak Anda?":"Our team will confirm the location and whether sessions can be done online. Shall I take your contact details?";
+  if(/hi|hello|halo|hai|pagi|siang|malam/.test(s))return ind?"Halo! Ada yang bisa saya bantu tentang tes minat bakat atau konsultasi jurusan?":"Hello! How can I help with talent tests or choosing a major?";
+  stage=1;
+  return ind?"Pertanyaan bagus. Saya bantu teruskan ke tim Golden Consultant. Boleh tahu nama Anda?":"Good question. I'll pass it to the Golden Consultant team so they can answer properly. May I have your name?";
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const t=Q.value.trim();if(!t)return;add(t,'me');Q.value='';setTimeout(()=>add(reply(t),'bot'),450)};
+document.querySelectorAll('.try button').forEach(b=>b.onclick=()=>{open();setTimeout(()=>{add(b.textContent,'me');setTimeout(()=>add(reply(b.textContent),'bot'),450)},200)});
+</script>
+</body>
+</html>
