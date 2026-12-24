@@ -24,7 +24,7 @@
   --serif: "Playfair Display", "Playfair Fallback", Georgia, serif;
   --sans: "Satoshi", "Archivo", "Archivo Fallback", system-ui, sans-serif;
 }
-html { scrollbar-gutter: stable; }
+@media (pointer: fine) { html { scrollbar-gutter: stable; } }
 img, video, canvas, iframe { height: auto; }
 
 /* 1. Kerning: always use the font's own pair spacing (and ligatures) */
@@ -127,3 +127,76 @@ details.hit > summary { outline: 2px solid var(--ink); outline-offset: 4px; }
   *, *::before, *::after, ::view-transition-group(*) { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .mm .bg { transition: none; }
 }
+
+/* ============================================================
+   17 polish tips (before you publish)
+   ============================================================ */
+
+/* 10. Use my design system: every colour below comes from the site's own tokens */
+/* 4. All shades the same hue: every grey carries the same warm ink hue (100), no stray cool greys */
+@supports (color: oklch(0 0 0)) {
+  :root { --grey: oklch(96.5% 0.003 100); --faint: oklch(22% 0.006 100 / 0.3); --line-dark: oklch(100% 0 0 / 0.2); }
+  input, select, textarea { border-color: var(--line-strong) !important; }
+}
+
+/* 1. Fewer alignment lines: text, labels and buttons in a block all start on one left edge */
+.eb::before, .eyebrow::before { flex: none; }
+.row, .center-cta { align-items: stretch; }
+.cards article > *, .proc li > div > *, .ph-row > * { margin-left: 0; }
+
+/* 5. Buttons on one line: button labels never wrap */
+.btn, a.btn, .hcta, .cta-b { white-space: nowrap; }
+.qa button span, summary { white-space: normal; min-width: 0; }
+
+/* 6. Eased gradients: many stops along an ease curve, so fades have no hard band */
+.plate::after {
+  background: radial-gradient(120% 80% at 80% 0%,
+    rgb(255 255 255 / .10) 0%, rgb(255 255 255 / .087) 12%, rgb(255 255 255 / .066) 25%,
+    rgb(255 255 255 / .043) 38%, rgb(255 255 255 / .022) 50%, rgb(255 255 255 / .008) 60%, transparent 70%);
+}
+.soon::after {
+  background: linear-gradient(90deg,
+    rgb(25 25 23 / .92) 0%, rgb(25 25 23 / .87) 15%, rgb(25 25 23 / .74) 30%, rgb(25 25 23 / .55) 45%,
+    rgb(25 25 23 / .33) 58%, rgb(25 25 23 / .14) 68%, rgb(25 25 23 / 0) 78%);
+}
+
+/* 7. Slashed zeros in code: 0 and O can't be confused in code or keys */
+code, kbd, pre, samp { font-variant-numeric: slashed-zero tabular-nums; font-feature-settings: "zero" 1, "tnum" 1; }
+
+/* 8. Fade overlaps as a group: the menu fades as one layer, so overlapping parts don't show through each other */
+.mm .c { isolation: isolate; transition: opacity .4s var(--ease); opacity: 0; }
+.mm.open .c { opacity: 1; }
+.mm .bot { transition: none; opacity: 1; }
+
+/* 9. Highlights stick out: selected text, search hits and marked words use full-contrast ink */
+::selection { background: var(--ink); color: #fff; }
+mark { background: var(--ink); color: #fff; padding: 0 .2em; }
+.dark ::selection, .ft ::selection, .plate ::selection { background: #fff; color: var(--ink); }
+
+/* 11. Keep the focus ring: never removed, always visible on light and dark */
+:focus-visible { outline: 2px solid var(--ink) !important; outline-offset: 3px !important; }
+.dark :focus-visible, .ft :focus-visible, .plate :focus-visible, .mm :focus-visible { outline-color: #fff !important; }
+
+/* 12. Nothing scrolls sideways */
+html, body { overflow-x: clip; max-width: 100%; }
+img, svg, video, canvas, table, pre { max-width: 100%; }
+pre, code { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+/* 13. No thin small text: small sizes get a solid weight and enough contrast */
+small, .eb, .eyebrow, dt, .trust, .legal, figcaption p, .plate .ph, .ok, .ft .col p, .soon-tag { font-weight: 450; }
+dt { color: var(--muted); }
+.ft .col p, .legal { color: var(--on-muted); }
+
+/* 15. Full screens in svh: full-height sections fit the phone screen even with the browser bar showing */
+.hero, .pin, .soon { min-height: 100svh; }
+@media (max-width: 767px) { .hero { min-height: 0; } .soon { min-height: 90svh; } }
+
+/* 16. Tint shadows on colour: shadows use the ink colour, not flat black */
+.call { box-shadow: 0 30px 60px -30px oklch(22% 0.006 100 / .28) !important; }
+.btn:hover { box-shadow: none; }
+
+/* 17. Hang the quote marks: opening quotes sit outside the text edge, so the letters line up */
+blockquote, .quote, .hang { hanging-punctuation: first last; }
+.hang-q { text-indent: -0.42em; }
+/* 1 (phones): stacked buttons share one width, so their edges form one line instead of two */
+@media (max-width: 640px) { .row .btn, .center-cta .btn, .actions .btn { width: 100%; justify-content: center; } }
