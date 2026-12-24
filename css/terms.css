@@ -200,3 +200,57 @@ blockquote, .quote, .hang { hanging-punctuation: first last; }
 .hang-q { text-indent: -0.42em; }
 /* 1 (phones): stacked buttons share one width, so their edges form one line instead of two */
 @media (max-width: 640px) { .row .btn, .center-cta .btn, .actions .btn { width: 100%; justify-content: center; } }
+
+/* ============================================================
+   High-craft transitions (only the ones that fit this site)
+   ============================================================ */
+
+/* 1. 3D tilt: the hero chat box leans gently toward the mouse (desktop only) */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero .rt { perspective: 1200px; }
+  .hero .rt .plate { transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .5s var(--ease); will-change: transform; }
+}
+
+/* 2. Number pop-in: prices rise into place when they scroll into view */
+.ledger dd .n { display: inline-block; }
+.js .ledger dd .n { opacity: 0; transform: translateY(.35em) scale(.96); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.js .ledger.pop dd .n { opacity: 1; transform: none; }
+
+/* 3. Text state swap: the submit button's label slides from "Build my free demo" to "Sent" */
+.swap { display: inline-grid; overflow: hidden; vertical-align: bottom; }
+.swap > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .5rem; transition: transform .4s var(--ease), opacity .4s var(--ease); }
+.swap > .b { transform: translateY(110%); opacity: 0; }
+.swapped .swap > .a { transform: translateY(-110%); opacity: 0; }
+.swapped .swap > .b { transform: none; opacity: 1; }
+
+/* 7. Success check: the tick draws itself next to the "Got it" message */
+.status.ok::before { content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-right: .5em; vertical-align: -.2em;
+  background: currentColor; -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat;
+  clip-path: inset(0 100% 0 0); animation: draw-tick .5s .1s var(--ease) forwards; }
+:root { --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E"); }
+@keyframes draw-tick { to { clip-path: inset(0 0 0 0); } }
+
+/* 10. Error state shake: a missing field or failed send gives one short sideways shake */
+@keyframes shake { 0%,100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.shake { animation: shake .4s cubic-bezier(.36,.07,.19,.97); }
+input.bad, select.bad, textarea.bad { border-color: oklch(52% 0.17 25) !important; }
+
+/* 11. Input clear with dissolve: the × in the FAQ search fades the text out before clearing */
+.qsearch .clr { position: absolute; right: 4px; bottom: 4px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 1.25rem; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.qsearch.has .clr { opacity: 1; pointer-events: auto; }
+.qsearch input.dissolve { color: transparent; text-shadow: 0 0 8px rgb(25 25 23 / .4); transition: color .25s, text-shadow .25s; }
+
+/* 13. Text reveal: big headings already rise in line by line (existing data-lines effect) */
+
+/* 19. "Learn more" hover: the underline draws in from the left and the arrow slides on */
+.more a { text-decoration: none !important; background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat; padding-bottom: 2px; transition: background-size .45s var(--ease); }
+.more a { background-size: 100% 1px; }
+.more a:hover { background-size: 0% 1px; animation: line-in .45s .1s var(--ease) forwards; }
+@keyframes line-in { from { background-size: 0% 1px; } to { background-size: 100% 1px; } }
+.more a .ar { display: inline-block; transition: transform .4s var(--ease); }
+.more a:hover .ar { transform: translateX(.35rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  .shake, .status.ok::before { animation: none !important; clip-path: none !important; }
+  .js .ledger dd .n { opacity: 1; transform: none; }
+}

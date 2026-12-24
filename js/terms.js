@@ -70,3 +70,66 @@
   });
   input.addEventListener('blur', function () { setTimeout(close, 120); });
 })();
+
+// ---------- High-craft transitions ----------
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. 3D tilt on the hero chat box (desktop mouse only)
+  var rt = document.querySelector('.hero .rt'), plate = rt && rt.querySelector('.plate');
+  if (plate && !reduce && window.matchMedia('(pointer: fine)').matches) {
+    rt.addEventListener('mousemove', function (e) {
+      var r = rt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      plate.style.setProperty('--ty', (x * 6).toFixed(2) + 'deg'); plate.style.setProperty('--tx', (-y * 4).toFixed(2) + 'deg');
+    });
+    rt.addEventListener('mouseleave', function () { plate.style.setProperty('--ty', '0deg'); plate.style.setProperty('--tx', '0deg'); });
+  }
+
+  // 2. Number pop-in on the pricing ledger
+  var led = document.querySelector('.ledger');
+  if (led) {
+    led.querySelectorAll('dd').forEach(function (dd, i) {
+      var t = dd.firstChild; if (!t || t.nodeType !== 3) return;
+      var s = document.createElement('span'); s.className = 'n'; s.textContent = t.textContent; s.style.setProperty('--i', i);
+      dd.replaceChild(s, t);
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { led.classList.add('pop'); o.disconnect(); } }); }, { threshold: .4 }).observe(led);
+    } else led.classList.add('pop');
+  }
+
+  // 3 + 7 + 10. Contact form: label swap, drawn tick, shake on errors
+  var form = document.getElementById('contact-form');
+  if (form) {
+    var btn = form.querySelector('button[type="submit"]'), status = document.getElementById('form-status');
+    if (btn) {
+      var wrap = document.createElement('span'); wrap.className = 'swap';
+      var a = document.createElement('span'); a.className = 'a'; while (btn.firstChild) a.appendChild(btn.firstChild);
+      var b = document.createElement('span'); b.className = 'b'; b.textContent = 'Sent ✓';
+      wrap.appendChild(a); wrap.appendChild(b); btn.appendChild(wrap);
+    }
+    function shake(el) { if (reduce || !el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+    form.addEventListener('invalid', function (e) { e.target.classList.add('bad'); shake(e.target.closest('div') || e.target); }, true);
+    form.addEventListener('input', function (e) { e.target.classList.remove('bad'); });
+    form.addEventListener('submit', function () { if (btn) btn.classList.add('swapped'); });
+    if (status && 'MutationObserver' in window) {
+      new MutationObserver(function () {
+        if (status.classList.contains('err')) { if (btn) btn.classList.remove('swapped'); shake(status); }
+        if (status.classList.contains('ok') && btn) setTimeout(function () { btn.classList.remove('swapped'); }, 2600);
+      }).observe(status, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  // 11. FAQ search: clear button dissolves the text out
+  var qs = document.querySelector('.qsearch');
+  if (qs) {
+    var inp = qs.querySelector('input'), clr = document.createElement('button');
+    clr.type = 'button'; clr.className = 'clr'; clr.setAttribute('aria-label', 'Clear search'); clr.textContent = '×';
+    qs.appendChild(clr);
+    inp.addEventListener('input', function () { qs.classList.toggle('has', !!inp.value); });
+    clr.addEventListener('click', function () {
+      inp.classList.add('dissolve');
+      setTimeout(function () { inp.value = ''; inp.classList.remove('dissolve'); qs.classList.remove('has'); inp.dispatchEvent(new Event('input')); inp.focus(); }, reduce ? 0 : 250);
+    });
+  }
+})();
