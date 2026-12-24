@@ -342,3 +342,11 @@ a:hover .roll > span { transform: translateY(-1.3em); }
 .faq details > summary:hover, .acc-list .qa button:hover { opacity: 1 !important; }
 
 @media (prefers-reduced-motion: reduce) { .btn:hover .ar::before { animation: none; } }
+
+/* ============================================================
+   Design laws (missing ones)
+   ============================================================ */
+/* Goal-gradient + Zeigarnik: a progress line on the contact form shows how close you are */
+.fprog { display: flex; align-items: center; gap: .75rem; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fprog .bar { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+.fprog .bar i { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .35s var(--ease); }

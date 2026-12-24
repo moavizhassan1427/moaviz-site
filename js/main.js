@@ -65,7 +65,7 @@
       submit.disabled = true;
       // 6. Optimistic update: show "sent" straight away; if the send fails, switch to the error and keep what they typed
       status.className = 'status ok';
-      status.textContent = "Got it. We'll reply within one business day.";
+      status.textContent = "Got it. I'll start on your free demo and reply within one business day.";
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {

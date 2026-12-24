@@ -167,3 +167,19 @@
     em.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 10, 120 6 S 180 4, 198 7"/></svg>');
   }
 })();
+
+// Goal-gradient + Zeigarnik: contact form progress
+(function () {
+  var f = document.getElementById('contact-form'); if (!f) return;
+  var btn = f.querySelector('button[type="submit"]');
+  var box = document.createElement('div'); box.className = 'fprog'; box.setAttribute('aria-live', 'polite');
+  box.innerHTML = '<span class="bar"><i></i></span><span class="t"></span>';
+  btn.parentNode.insertBefore(box, btn);
+  var v = function (n) { var e = f.querySelector('[name="' + n + '"]'); return e && e.value.trim(); };
+  function upd() {
+    var done = [v('name'), v('website'), v('email') || v('phone'), v('industry')].filter(Boolean).length;
+    box.style.setProperty('--p', done / 4);
+    box.querySelector('.t').textContent = done === 4 ? 'All set. Send it.' : done + ' of 4 done';
+  }
+  f.addEventListener('input', upd); f.addEventListener('change', upd); upd();
+})();
