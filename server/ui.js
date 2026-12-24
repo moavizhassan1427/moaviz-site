@@ -288,7 +288,7 @@ function renderLeads(){var box=$('leads');box.textContent='';var q=$('q').value.
     sel.addEventListener('change',function(){save(l.id,{status:sel.value},function(){l.status=sel.value;toast('Status saved');if(sel.value==='spam'||l.status!=='spam'&&showSpam)loadLeads();else renderLeads()})});
     var notes=el('textarea',{placeholder:'Notes (saved automatically)'});notes.value=l.notes||'';notes.addEventListener('blur',function(){if(notes.value!==(l.notes||''))save(l.id,{notes:notes.value},function(){l.notes=notes.value;toast('Notes saved')})});
     right.appendChild(sel);right.appendChild(notes);
-    if(showSpam){var del=el('button',{cls:'btn ghost',type:'button',text:'Delete forever',style:'margin-top:8px;width:100%'});del.addEventListener('click',function(){if(window.confirm('Delete this spam forever?'))save(l.id,{delete:true},loadLeads)});right.appendChild(del)}
+    var del=el('button',{cls:'btn ghost',type:'button',text:'Delete',style:'margin-top:8px;width:100%'});del.addEventListener('click',function(){if(window.confirm('Delete this lead forever? This cannot be undone.'))save(l.id,{delete:true},function(){toast('Lead deleted');loadLeads()})});right.appendChild(del);
     c.appendChild(left);c.appendChild(mid);c.appendChild(right);box.appendChild(c)})}
 function loadLeads(){api('/admin/api/leads'+(showSpam?'?spam=1':'')).then(function(r){allLeads=r.leads;renderLeads();if(!showSpam){var n=r.leads.filter(function(l){return l.status==='new'}).length;$('newCount').textContent=n?n+' new':''}})}
 function save(id,body,cb){api('/admin/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({id:id},body))}).then(function(r){if(r.ok)cb&&cb();else toast('Could not save')})}
