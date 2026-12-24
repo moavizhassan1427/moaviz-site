@@ -133,3 +133,37 @@
     });
   }
 })();
+
+// ---------- Micro-interactions ----------
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 2. Letter roll on header links (not the Free demo button)
+  if (!reduce) document.querySelectorAll('.hd nav a:not(.cta-b), .links a:not(.btn)').forEach(function (a) {
+    var t = a.textContent.trim(); if (!t || a.children.length) return;
+    a.setAttribute('aria-label', t);
+    a.innerHTML = '<span class="roll" aria-hidden="true">' + t.split('').map(function (c, k) { return '<span style="--k:' + k + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>'; }).join('') + '</span>';
+  });
+  // 8. Selection hop: marker follows the pointed link
+  document.querySelectorAll('.hd nav, .links').forEach(function (nav) {
+    var hop = document.createElement('i'); hop.className = 'hop'; nav.appendChild(hop);
+    nav.querySelectorAll('a:not(.cta-b):not(.btn)').forEach(function (a) {
+      a.addEventListener('mouseenter', function () {
+        var n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+        hop.style.width = r.width + 'px'; hop.style.transform = 'translateX(' + (r.left - n.left) + 'px)'; hop.style.opacity = 1;
+      });
+    });
+    nav.addEventListener('mouseleave', function () { hop.style.opacity = 0; });
+  });
+  // 4. Tracing line: mark cards as they appear
+  var lines = document.querySelectorAll('.cards article, .proc li');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .3 });
+    lines.forEach(function (l) { io.observe(l); });
+  } else lines.forEach(function (l) { l.classList.add('in'); });
+  // 10. Pen underline under the hero's italic word
+  var em = document.querySelector('.hero h1 em');
+  if (em) {
+    em.classList.add('pen');
+    em.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 10, 120 6 S 180 4, 198 7"/></svg>');
+  }
+})();

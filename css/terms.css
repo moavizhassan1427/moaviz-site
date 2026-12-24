@@ -73,6 +73,7 @@ a.btn, button, .btn, summary, .qa button, .mb, .hcta, .links a, .hd nav a, .ft .
 
 /* 16. Affordance: things that can be clicked look and feel clickable */
 a:not(.btn):not(.logo):not(.brand):not(.cta-b):hover { text-decoration: underline; text-underline-offset: 4px; }
+.hd nav a:hover, .links a:hover, .more a:hover { text-decoration: none !important; }
 .btn, button, summary { cursor: pointer; transition: transform 0.15s var(--ease, ease), background 0.3s, color 0.3s, opacity 0.3s; }
 .btn:active, button:active, summary:active { transform: scale(0.97); }
 summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
@@ -253,4 +254,67 @@ input.bad, select.bad, textarea.bad { border-color: oklch(52% 0.17 25) !importan
 @media (prefers-reduced-motion: reduce) {
   .shake, .status.ok::before { animation: none !important; clip-path: none !important; }
   .js .ledger dd .n { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   Micro-interactions (the ones that fit)
+   ============================================================ */
+
+/* 1. Arrow relay: on hover the arrow runs out to the right and a fresh one comes in from the left */
+.btn .ar { position: relative; overflow: hidden; display: inline-flex; }
+.btn .ar::after { content: "\2192"; position: absolute; left: 0; transform: translateX(-140%); transition: transform .4s var(--ease); }
+.btn:hover .ar { transform: none !important; }
+.btn .ar { color: transparent; }
+.btn .ar::before { content: "\2192"; color: currentColor; position: absolute; left: 0; transition: transform .4s var(--ease); }
+.btn .ar::after { color: inherit; }
+.btn .ar { color: transparent; }
+.btn .ar::after, .btn .ar::before { color: var(--arc, currentColor); }
+.btn:hover .ar::before { transform: translateX(140%); }
+.btn:hover .ar::after { transform: none; }
+.btn { --arc: currentColor; }
+.solid .ar, .btn-primary .ar { --arc: #fff; }
+.dark .solid .ar { --arc: var(--ink); }
+.ghost .ar, .btn-ghost .ar { --arc: var(--ink); }
+.ghost:hover .ar, .btn-ghost:hover .ar, .dark .ghost .ar { --arc: #fff; }
+.dark .ghost:hover .ar { --arc: var(--ink); }
+
+/* 2. Letter roll: header links roll their letters up on hover */
+.roll { display: inline-flex; overflow: hidden; height: 1.3em; line-height: 1.3em; }
+.roll > span { display: inline-block; white-space: pre; transition: transform .45s var(--ease); transition-delay: calc(var(--k) * 18ms); text-shadow: 0 1.3em 0 currentColor; }
+a:hover .roll > span { transform: translateY(-1.3em); }
+
+/* 3. Square fill: outline buttons fill from the bottom instead of flipping colour at once */
+.ghost, .btn-ghost { background-image: linear-gradient(var(--ink), var(--ink)) !important; background-repeat: no-repeat !important; background-position: bottom !important; background-size: 100% 0% !important; transition: background-size .4s var(--ease), color .3s !important; }
+.ghost:hover, .btn-ghost:hover { background-size: 100% 100% !important; }
+.dark .ghost { background-image: linear-gradient(#fff, #fff) !important; }
+
+/* 4. Tracing line: the hairline above each card draws itself left to right as it appears */
+.cards article, .proc li { border-top-color: transparent !important; background: linear-gradient(var(--line), var(--line)) left top / 0% 1px no-repeat; transition: background-size 1s var(--ease); }
+.cards article.in, .proc li.in, html:not(.js) .cards article { background-size: 100% 1px; }
+
+/* 6. Brackets: corner brackets close in around the business type you hover */
+.trades li { position: relative; }
+.trades li::before, .trades li::after { content: ""; position: absolute; width: 10px; height: 10px; opacity: 0; transition: opacity .3s, transform .35s var(--ease); }
+.trades li::before { left: -10px; top: 10px; border-left: 1px solid; border-top: 1px solid; transform: translate(-6px, -6px); }
+.trades li::after { right: 6px; bottom: 10px; border-right: 1px solid; border-bottom: 1px solid; transform: translate(6px, 6px); }
+.trades li:hover::before, .trades li:hover::after { opacity: 1; transform: none; }
+
+/* 7. To Sent: done on the contact button (label slides to "Sent ✓") */
+/* 9. Plus to cross: done on FAQ items (+ turns into ×) */
+
+/* 8. Selection hop: a small marker hops along the header links to the one you point at */
+@media (min-width: 1024px) {
+  .hd nav, .links { position: relative; }
+  .hop { position: absolute; bottom: 4px; height: 1px; background: currentColor; left: 0; width: 0; opacity: 0; pointer-events: none; transition: transform .35s var(--ease), width .35s var(--ease), opacity .2s; }
+}
+
+/* 10. Pen underline: a hand-drawn line writes itself under the italic word in the hero */
+.pen { position: relative; display: inline-block; }
+.pen svg { position: absolute; left: -2%; bottom: -.08em; width: 104%; height: .32em; overflow: visible; pointer-events: none; }
+.pen path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: pen 1.1s 1s var(--ease) forwards; }
+@keyframes pen { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pen path { animation: none; stroke-dashoffset: 0; }
+  .roll > span { transition: none; }
 }
