@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VELL ONE: a camera that comes apart as you scroll | Vellmarch demo</title>
+<meta name="description" content="Scroll, and a camera comes apart into seven pieces, then goes back together. A free demo page by Vellmarch. The camera is made up.">
+<link rel="canonical" href="https://vellmarch.com/demo/scroll-camera">
+<meta property="og:title" content="Scroll, and this camera comes apart">
+<meta property="og:description" content="A demo page by Vellmarch. The camera is made up. The scrolling is real.">
+<meta property="og:image" content="https://vellmarch.com/demo/scroll-camera/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6e6e3">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{background:#e6e6e3;color:#0a0a0c;font-family:Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid #0a0a0c;outline-offset:4px}
+.track{height:760vh;height:760lvh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.name{position:absolute;left:0;right:0;top:50%;text-align:center;font-weight:900;font-stretch:125%;letter-spacing:-.06em;line-height:.78;font-size:31.5vw;will-change:transform,opacity;user-select:none}
+.name b{font-weight:inherit;display:block}
+.prod{position:absolute;left:50%;top:50%;will-change:transform}
+.prod img{position:absolute;inset:0;width:100%;height:100%;will-change:transform;user-select:none;-webkit-user-drag:none}
+.say{position:absolute;left:0;right:0;top:0;padding:max(1.5rem,env(safe-area-inset-top)) 1.5rem 0;pointer-events:none}
+.say p{position:absolute;left:1.5rem;right:1.5rem;font-weight:850;font-stretch:112%;letter-spacing:-.04em;line-height:.98;font-size:clamp(2.1rem,9.6vw,3.4rem);opacity:0;will-change:transform,opacity}
+.tags{position:absolute;inset:0;list-style:none;padding:0;pointer-events:none}
+.tags li{position:absolute;left:0;top:0;opacity:0;display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1rem;letter-spacing:-.01em;white-space:nowrap;will-change:transform,opacity}
+.tags li::before{content:"";width:clamp(18px,5vw,64px);height:2px;background:#0a0a0c}
+.bar{position:absolute;left:1.5rem;right:1.5rem;bottom:max(1.4rem,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;gap:1rem;font-size:.95rem;line-height:1.35;font-weight:600}
+.bar span:last-child{text-align:right}
+.end{background:#0a0a0c;color:#fff;padding:clamp(4rem,12vw,9rem) 1.5rem}
+.end div{max-width:60rem;margin:auto}
+.end h2{font-weight:900;font-stretch:112%;letter-spacing:-.045em;line-height:.95;font-size:clamp(2.6rem,9vw,6rem);text-wrap:balance}
+.end p{font-size:1.125rem;line-height:1.55;max-width:34rem;margin:1.6rem 0 0;color:#d6d6d2}
+.end .b{display:inline-flex;min-height:52px;align-items:center;background:#fff;color:#0a0a0c;font-weight:750;text-decoration:none;padding:.6rem 1.4rem;margin:2rem 1rem 0 0}
+.end .l{display:inline-flex;min-height:52px;align-items:center;margin-top:2rem;text-underline-offset:.25em}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:9;background:#fff;padding:1rem}
+@media (min-aspect-ratio:1/1){.name{font-size:15.6vw;line-height:.9;white-space:nowrap}.name b{display:inline}.name b+b{margin-left:.16em}.say{padding:2.5rem 3rem 0}.say p{left:3rem;right:auto;max-width:34rem;font-size:clamp(2.4rem,4.6vw,4.6rem)}.bar{left:3rem;right:3rem}.tags li{flex-direction:column;gap:.35rem}.tags li::before{width:2px;height:44px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#end">Skip the scroll story</a>
+<main>
+<h1 style="position:absolute;clip-path:inset(50%);height:1px;overflow:hidden">VELL ONE, a demo camera that comes apart as you scroll</h1>
+<section class="track" id="track" aria-label="A camera comes apart into seven pieces and goes back together">
+  <div class="stage" id="stage">
+    <div class="name" id="name" aria-hidden="true"><b>VELL</b><b>ONE</b></div>
+    <div class="prod" id="prod" role="img" aria-label="A silver and black camera with a purple front lens"></div>
+    <div class="say" id="say"><p>It opens from the front.</p><p>Seven parts.<br>One camera.</p><p>And back together.</p></div>
+    <ul class="tags" id="tags" aria-hidden="true"></ul>
+    <div class="bar" id="bar"><span>Scroll slowly</span><span>Demo page. This camera is not real.</span></div>
+  </div>
+</section>
+<section class="end" id="end"><div>
+  <h2>Your product could open like this.</h2>
+  <p>This page is seven pictures and one file of code. The guide has every prompt, and the free Claude skill builds the page for you.</p>
+  <a class="b" href="/guides/scroll-website">Read the free guide</a><a class="l" href="/claude-skills">See all free skills</a>
+</div></section>
+</main>
+<script>
+/* One picture per part, all the same size. "up" is how far a part travels, "a" and "b" are where in the scroll it leaves (0 to 1). Order: back to front. */
+var PARTS=[
+  {f:'body',   n:'Body',        up:-.45,a:.40,b:.58},
+  {f:'sensor', n:'Sensor',      up:.90, a:.38,b:.56},
+  {f:'lip'},
+  {f:'back',   n:'Back glass',  up:1.12,a:.35,b:.54},
+  {f:'iris',   n:'Aperture',    up:1.52,a:.33,b:.52},
+  {f:'barrel', n:'Focus ring',  up:2.35,a:.30,b:.50},
+  {f:'front',  n:'Front glass', up:3.05,a:.15,b:.42},
+  {f:'hood',   n:'Front ring',  up:3.85,a:.10,b:.40}
+];
+/* w,h: picture size. ax: one step of "up", as a share of the picture. at: centre of each part. fit: share of the screen used closed and open. */
+var VIEW={
+  tall:{w:1120,h:1120,ax:[0,-.18759],at:{hood:[.491,.253],front:[.491,.291],barrel:[.491,.431],iris:[.491,.469],back:[.491,.531],sensor:[.491,.632],body:[.491,.666]}},
+  wide:{w:1300,h:1022,ax:[-.15656,.04564],at:{hood:[.309,.563],front:[.34,.554],barrel:[.458,.52],iris:[.489,.511],back:[.541,.496],sensor:[.625,.471],body:[.653,.463]}}
+};
+(function(){
+  var $=function(i){return document.getElementById(i)},track=$('track'),prod=$('prod'),name=$('name'),say=$('say').children,tags=$('tags'),bar=$('bar');
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,V,mode='',S,W,H,cur=-1,last=-1;
+  function cl(x){return x<0?0:x>1?1:x}
+  function ez(x){x=cl(x);return x*x*x*(x*(6*x-15)+10)}
+  function mid(p,a,b,c,d){return ez((p-a)/(b-a))*(1-ez((p-c)/(d-c)))}
+  PARTS.forEach(function(q){q.i=new Image();q.i.alt='';q.i.decoding='async';prod.append(q.i);if(q.n){q.t=document.createElement('li');q.t.textContent=q.n;tags.append(q.t)}});
+  var LIP=PARTS[2],BODY=PARTS[0];
+  function size(){
+    W=innerWidth;H=$('stage').clientHeight;var m=W/H>=1?'wide':'tall';V=VIEW[m];
+    if(m!==mode){mode=m;PARTS.forEach(function(q){q.i.src='/demo/scroll-camera/'+m+'-'+q.f+'.webp'})}
+    S=m==='tall'?Math.min(W*1.12,H*.66):Math.min(W*.60,H*.98*V.w/V.h);
+    prod.style.width=S+'px';prod.style.height=S*V.h/V.w+'px';last=-1;
+  }
+  function draw(p){
+    var back=ez((p-.80)/.15),h=S*V.h/V.w,open=mid(p,.12,.52,.80,.95),k,cx,cy;
+    if(mode==='tall'){k=1+(Math.min(.70,H*.80/(h*1.32))-1)*open;cx=0;cy=h*.375*open*k+H*.035}
+    else{k=1+(Math.min(.80,W*.86/(S*1.28),H*.60/h)-1)*open;cx=S*.245*open*k-S*.03*(1-open);cy=H*.085+H*.005*open}
+    prod.style.transform='translate(-50%,-50%) translate('+cx+'px,'+cy+'px) scale('+k+')';
+    PARTS.forEach(function(q,i){
+      if(!q.n)return;var u=q.up*ez((p-q.a)/(q.b-q.a))*(1-back);q.u=u;
+      var x=u*V.ax[0]*S,y=u*V.ax[1]*h;q.i.style.transform='translate('+x+'px,'+y+'px)';
+      var at=V.at[q.f],px=W/2+cx+((at[0]-.5)*S+x)*k,py=H/2+cy+((at[1]-.5)*h+y)*k,o=mid(p,.56+(7-i)*.012,.61+(7-i)*.012,.765,.80);
+      q.t.style.opacity=o;
+      if(mode==='tall'){var sd={hood:.225,front:.19,barrel:.235,iris:.185,back:.165,sensor:.15,body:-.10}[q.f];q.t.style.transform='translate('+(px+sd*S*k+(1-o)*16)+'px,'+(py+(q.f==='body'?.285*h*k:0))+'px) translateY(-50%)'}
+      else{var dy={hood:.27,front:.225,barrel:.28,iris:.215,back:.19,sensor:.175,body:.41}[q.f]*h*k;q.t.style.transform='translate('+px+'px,'+(py+dy+(1-o)*16)+'px) translateX(-50%)'}
+    });
+    LIP.i.style.transform=BODY.i.style.transform;LIP.i.style.visibility=PARTS[1].u-BODY.u<.4?'visible':'hidden';
+    var nm=1-mid(p,.03,.16,.84,.96);name.style.opacity=nm;name.style.transform='translateY(-50%) translateY('+(mode==='tall'?-H*.17:-H*.235)+'px) scale('+(1+.10*(1-nm))+')';
+    [mid(p,.15,.20,.31,.35),mid(p,.54,.58,.765,.80),mid(p,.82,.86,.95,.985)].forEach(function(o,i){say[i].style.opacity=o;say[i].style.transform='translateY('+(1-o)*18+'px)'});
+    bar.firstElementChild.style.opacity=1-ez((p-.02)/.06);
+  }
+  function tick(){
+    var r=track.getBoundingClientRect(),t=cl(-r.top/(r.height-H));
+    if(cur<0||calm)cur=t;cur+=(t-cur)*.14;if(Math.abs(t-cur)<.00005)cur=t;
+    if(cur!==last){last=cur;draw(cur)}
+    if(!window.__hold)requestAnimationFrame(tick);
+  }
+  addEventListener('resize',size);size();window.__draw=function(p){last=cur=p;draw(p)};tick();
+})();
+</script>
+</body>
+</html>
