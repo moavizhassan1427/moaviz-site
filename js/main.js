@@ -5,9 +5,25 @@
   var btn = document.querySelector('.menu-btn');
   var links = document.getElementById('links');
   if (btn && links) {
-    btn.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var bar = document.querySelector('.nav');
+    var setMenu = function (open) {
+      links.classList.toggle('open', open);
+      if (bar) bar.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) links.querySelector('a').focus();
+    };
+    btn.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
+    links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    window.addEventListener('resize', function () { if (links.classList.contains('open') && !btn.offsetWidth) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (!links.classList.contains('open')) return;
+      if (e.key === 'Escape') { setMenu(false); btn.focus(); return; }
+      if (e.key !== 'Tab') return;
+      var a = [btn].concat(Array.prototype.filter.call(links.querySelectorAll('a'), function (x) { return x.offsetWidth; }));
+      var i = a.indexOf(document.activeElement), n = e.shiftKey ? i - 1 : i + 1;
+      e.preventDefault(); a[(n + a.length) % a.length].focus();
     });
   }
 

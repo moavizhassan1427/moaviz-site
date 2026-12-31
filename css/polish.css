@@ -152,3 +152,40 @@ select{background-color:#fff;color:var(--c-ink)}
 .form .bad{border-color:var(--c-bad)!important}
 .status.err{color:var(--c-bad)!important;font-size:var(--t-body)!important}.status.ok{font-size:var(--t-body)!important}
 #contact + *,.ft{border-top:1px solid rgba(255,255,255,.2)}
+
+/* ===== Keyboard, touch, contrast and safety fixes; one phone menu; demos index ===== */
+html{scroll-padding-top:6rem}
+/* If a script is blocked or fails, content still appears */
+@keyframes showanyway{to{opacity:1;transform:none}}
+.reveal:not(.in){animation:showanyway .4s 2.5s forwards}
+@media (scripting:none){.reveal{opacity:1!important;transform:none!important;animation:none!important}}
+/* Footer links big enough to tap */
+@media (max-width:1023px){.ft .col li a,.ftx .col li a,.ft .mail,.ftx .mail,.legal a{display:inline-block;padding-block:.5rem}.ft .col li,.ftx .col li{margin-block:0!important}.ftx .mail,.ft .mail{margin-top:.5rem!important}.legal a{padding-inline:.25rem}}
+/* Same dark phone menu on every page */
+.mm .top,.mm .top *{letter-spacing:0!important;text-transform:none!important;font-size:1rem!important}
+.mm .x{min-height:44px}
+.mm nav b{font-size:clamp(2rem,9vw,2.75rem)!important;line-height:1.25!important}
+@media (max-width:1023px){
+.nav.menu-open{background:var(--c-ink)!important;border-color:rgba(255,255,255,.2)}
+.nav.menu-open .brand,.nav.menu-open .brand span,.nav.menu-open .menu-btn{color:#fff!important}
+.nav.menu-open .hcta{visibility:hidden}
+header.nav .links.open{position:absolute!important;top:100%;left:0;right:0;height:calc(100dvh - 100%);height:calc(100dvh - 66px);overflow:auto;background:var(--c-ink);border:0;padding:2rem 1.5rem 3rem!important;gap:.35rem!important;justify-content:flex-start}
+header.nav .links.open a:not(.btn):not(.soc-ic a){font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,9vw,2.75rem)!important;line-height:1.25!important;font-weight:400;color:#fff!important;padding:.15rem 0!important}
+header.nav .links.open .btn{background:#fff!important;color:var(--c-ink)!important;border-color:#fff!important;margin-top:1.75rem;min-height:52px}
+header.nav .links.open .soc-ic{margin-top:1.25rem}header.nav .links.open .soc-ic a{color:#fff!important;border-color:rgba(255,255,255,.4)!important;background:none!important;width:44px;height:44px}
+header.nav .links.open :focus-visible,.nav.menu-open .menu-btn:focus-visible{outline-color:#fff!important}
+}
+/* Demos as a list you can compare */
+.demo-index{list-style:none;margin:0;padding:0;border-top:1px solid var(--c-ink)}
+.demo-index li{border-bottom:1px solid var(--c-line);margin:0}
+.demo-index a{display:grid;gap:.75rem;padding:1.75rem 0;color:inherit;text-decoration:none;position:relative}
+.demo-index strong{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.15;margin-bottom:.35rem;padding-right:2.5rem}
+.demo-index .small{display:block;color:var(--c-muted)}.di-t{color:var(--c-muted)}.di-q{font-size:var(--t-lead)}.di-q .small{margin-bottom:.15rem}
+.di-go{position:absolute;right:0;top:2rem;font-size:1.5rem;line-height:1;transition:transform .2s ease-out}
+@media (min-width:900px){.demo-index a{grid-template-columns:1.25fr 1.2fr 1fr 2rem;gap:2.5rem;align-items:center;padding:2.25rem 0}.di-go{position:static;justify-self:end}.demo-index strong{padding-right:0}}
+@media (hover:hover){.demo-index a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}.demo-index a:hover .di-go{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.di-go{transition:none!important}}
+/* Windows high-contrast mode */
+@media (forced-colors:active){.btn,.hcta,.cta-b,.try .m,.badge,.menu-btn{border:1px solid ButtonText!important}.try .tabs button[aria-pressed=true]{background:Highlight;color:HighlightText;forced-color-adjust:none}.pp-in input{-webkit-appearance:auto;appearance:auto;accent-color:Highlight}}
+@media (prefers-contrast:more){:root{--c-muted:#3a3a38;--c-line:rgba(25,25,23,.6)}main .muted,main .lead,main .note{color:#3a3a38!important}}
+@media (forced-colors:active){h1,h1 *{forced-color-adjust:none;color:CanvasText!important}}

@@ -77,11 +77,17 @@ para();
 
 /* menu */
 const mm = document.getElementById("mm");
-function openMenu() { mm.classList.add("open"); mm.setAttribute("aria-hidden", "false"); document.documentElement.style.overflow = "hidden"; lenis && lenis.stop(); mm.querySelector(".x").focus(); }
-function closeMenu() { if (!mm.classList.contains("open")) return; mm.classList.remove("open"); mm.setAttribute("aria-hidden", "true"); document.documentElement.style.overflow = ""; lenis && lenis.start(); }
+function openMenu() { mm.classList.add("open"); mm.setAttribute("aria-hidden", "false"); document.getElementById("mb").setAttribute("aria-expanded", "true"); document.documentElement.style.overflow = "hidden"; lenis && lenis.stop(); mm.querySelector(".x").focus(); }
+function closeMenu() { if (!mm.classList.contains("open")) return; mm.classList.remove("open"); document.getElementById("mb").setAttribute("aria-expanded", "false"); mm.setAttribute("aria-hidden", "true"); document.documentElement.style.overflow = ""; lenis && lenis.start(); document.getElementById("mb").focus(); }
 document.getElementById("mb").addEventListener("click", openMenu);
 mm.querySelector(".x").addEventListener("click", closeMenu);
-addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+addEventListener("keydown", e => {
+  if (!mm.classList.contains("open")) return;
+  if (e.key === "Escape") return closeMenu();
+  if (e.key !== "Tab") return;
+  const a = [...mm.querySelectorAll("a,button")], i = a.indexOf(document.activeElement), n = e.shiftKey ? i - 1 : i + 1;
+  e.preventDefault(); a[(n + a.length) % a.length].focus();
+});
 mm.querySelectorAll("nav a").forEach((a, i) => a.style.transitionDelay = mm ? `${180 + i * 70}ms` : "");
 mm.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
 
