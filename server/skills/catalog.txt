@@ -6,6 +6,11 @@ draft-response|Writes a professional reply to a customer, including bad news suc
 internal-comms|Writes staff updates, newsletters and company announcements.
 handoff|Sums up a long chat so you can carry on in a new one.
 caveman|Makes Claude answer in very few words.|Stays on until you say “stop caveman”.
+copy-editing|Tightens text you already wrote, line by line, without rewriting all of it.
+taste-copywriting|Writes website text, buttons and error messages in ordinary words.
+simplified-english|Writes in short, clear sentences that everyone can follow.
+stop-slop|Removes phrases that make text sound like AI.
+i-have-adhd|Puts the next step first and keeps answers short and numbered.|A writing style, not medical help. It runs when you ask for it.
 # Marketing and sales | Get noticed and win customers
 marketing-plan|Builds a full marketing plan with priorities for your team and budget.
 marketing-campaign|Plans a whole campaign: audience, message, landing page, emails, posts and ads.
@@ -18,6 +23,10 @@ banner-design|Designs banners for social media, ads, websites and print.
 pricing-page|Plans a pricing page: plans, wording, questions and layout.
 seo-audit|Finds out why a page doesn’t show up on Google and what to fix.
 newsworthiness-check|Scores whether a story is worth sending to journalists.
+copywriting|Writes homepage, landing page and pricing page text, and only makes claims you can support.
+seo-geo|Checks if AI search tools such as ChatGPT can find and quote your page.
+seo-local|Checks how a local business shows up on Google, including its business profile and reviews.
+survey-design|Writes customer survey questions that get honest answers.
 # Business paperwork | Documents, sheets and plans
 docx|Creates and edits Word documents.
 xlsx|Creates, reads and fixes Excel spreadsheets.
@@ -33,6 +42,16 @@ data-cleaning|Removes duplicates and fixes messy data, with a list of every chan
 audit-xls|Checks a spreadsheet for wrong formulas and mistakes.
 contract-review|Reads a contract and points out the risky parts.|Not legal advice.
 hiring-scorecard|Makes interview questions and a fair scoring sheet for a job.
+data-analysis|Answers questions about your Excel or CSV file and makes summary tables.
+data-storytelling|Turns numbers into a clear story for a meeting.
+notary|Checks that every number in a report has a source.|Best in Claude Code.
+convert-pdf-to-md|Turns a PDF into plain text that Claude can read well.
+file-conversion|Changes pictures, sound, video and documents from one format to another.
+chart-visualization|Picks the right chart from 26 types and draws it.|Sends your chart data to an outside server to draw it. Don’t use it with private numbers.
+officecli-pitch-deck|Builds a PowerPoint deck for investors.|Installs a free program from the maker on your computer.
+baoyu-slide-deck|Makes each slide as a finished picture.|Works in Claude Code. Needs an AI picture tool.
+frontend-slides|Makes animated slides that open in a web browser. Can also convert a PowerPoint.
+frontend-slides-ecc|A shorter version of frontend-slides from another maker.
 # Thinking and learning | Research, study and better decisions
 grilling|Asks you hard questions about a plan until the weak points show.
 brainstorming|Turns a rough idea into a clear plan through questions, before any work starts.|Runs before every creative job, which slows small ones.
@@ -41,6 +60,11 @@ literature-review|Searches medical and science papers and sums up what they say.
 socratic-tutor|Teaches with questions, so you work out the answer yourself.
 teach|Teaches you a new subject in steps, over several sessions.
 diagram-maker|Draws diagrams of ideas, steps and systems.
+flashcard-deck|Turns your notes into flashcards you can study or put into Anki.
+socratic-tutor-jane-street|Tests what you know, then teaches you step by step until you master it.
+statistical-analysis|Picks the right statistics test for research data and writes up the result.
+notebooklm|Runs Google’s NotebookLM from Claude: notebooks, sources and audio.|Works in Claude Code. Unofficial tool. Needs your Google login.
+prompt-master|Writes a better prompt for the AI tool you name.
 # Video, pictures and art | Things people look at
 photo-lighting|Picks the best of 30 lights for your photo and writes the words to paste into an AI photo editor.|Works with any AI photo editor, such as Gemini. See our picture guide for every light.
 explainer-video|Makes explainer videos in many well-known YouTube styles.|Voice extras need outside accounts. Contains the maker’s own referral links.
@@ -55,6 +79,12 @@ algorithmic-art|Makes art with code, with controls you can play with.
 slack-gif-creator|Makes small animated GIFs that fit Slack’s limits.
 theme-factory|Gives slides, documents and pages one of 10 ready colour and font themes.
 taste-brand-mark|Draws a simple one-colour logo and website icon.
+diagram-design|Draws clean, branded diagrams of almost any type.
+excalidraw-diagram-generator|Turns a description into a diagram you can edit in Excalidraw.
+video-beat-board|Tells you if a script fits the video length, and what to cut.
+ffmpeg-skill|Cuts, joins, crops and captions video and sound.|Works in Claude Code. Installs a free tool.
+brag-slim|Turns a project or website into a short launch video with music.|Works in Claude Code.
+manim-video|Makes animated explainer videos for maths and technical ideas.|Needs Manim, a free program.
 # Website design | Make pages that don’t look like AI made them
 frontend-design|Helps Claude design websites that don’t look like a template.
 unslop|Finds and fixes the signs that make a website look AI-made.
@@ -84,6 +114,8 @@ taste-style-character|Adds a small original character to a page.|Works with the 
 taste-style-index|Layouts for portfolios, catalogues and schedules.|Works with the maker’s main Taste Skill.
 taste-style-objects|Layouts built around one product or object.|Works with the maker’s main Taste Skill.
 taste-style-operations|Layouts for work screens such as scheduling and tracking.|Works with the maker’s main Taste Skill.
+animate|Adds small, smooth movements to buttons, menus and pages.
+gsap-core|The official guide to GSAP, a popular tool for website animation.
 # Design systems and tools | For people who use these programs
 design|Logos, brand kits, banners and social pictures in one large skill.|Pictures need a key from an outside AI service.
 design-system|Sets up colours, spacing and parts for a product, and makes slides.
@@ -118,6 +150,18 @@ ponytail-audit|Checks a whole project and lists the most important problems firs
 codebase-onboarding|Explains a project’s code to someone new.
 webapp-testing|Opens a web app in a browser and tests it.
 mcp-builder|Helps you connect Claude to other services.
+code-simplification|Makes working code shorter and easier to read.
+diagnosing-bugs|Finds the real cause of a hard bug before fixing it.
+test-driven-development|Writes the test first, then the code.
+verification-before-completion|Makes Claude prove that work is finished before saying so.
+browser-qa|Opens a website and checks pages, forms and errors after an update.|Needs a browser tool.
+scope-creep-detector|Shows if a code change grew bigger than planned.
+git-guardrails|Blocks dangerous Git commands before they run.|For Claude Code.
+project-graveyard|Finds your unfinished projects and picks the one most worth finishing.|For Claude Code. Reads project folders on your computer.
 # Make your own skills | Build, test and check skills
 skill-creator|Helps you make your own skill and test it.
 skill-inspector|Checks a skill for danger before you install it.|Uses NVIDIA’s free SkillSpector program.
+writing-skills|Shows how to write a new skill and test it.
+book-to-skill|Turns a book or document into a skill.|For Claude Code. Only use books you have the right to use.
+project-md-writer|Writes the CLAUDE.md file that explains your project to Claude.
+self-assessment|A quiz that shows how well you know Claude Code.
