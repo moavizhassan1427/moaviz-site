@@ -1,0 +1,37 @@
+/* /claude-skills: the skill shelf. Uses the shared values from polish.css */
+.sk-all{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:2rem}
+.sk-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:1.5rem}
+.sk-steps li{counter-increment:s;border-top:1px solid var(--c-ink);padding-top:1rem;line-height:1.6}
+.sk-steps li::before{content:counter(s);display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;line-height:1.3;font-variant-numeric:lining-nums}
+.sk-steps b{font-weight:600}
+@media (min-width:800px){.sk-steps{grid-template-columns:repeat(3,1fr);gap:2rem}}
+main p.sk-note{margin-top:1.75rem;max-width:72ch;color:var(--c-muted);line-height:1.6}
+.sk-note a,.sk-m a{text-decoration:underline;text-underline-offset:.2em}
+.sk-find{margin-bottom:1rem}
+.sk-find label{display:block;font-weight:600;margin-bottom:.5rem}
+.sk-find input{width:100%;max-width:34rem;min-height:52px;padding:0 1rem;font:inherit;font-size:1rem;color:var(--c-ink);background:#fff;border:1px solid var(--c-ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.sk-find input::placeholder{color:var(--c-muted);opacity:1}
+.sk-f{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1rem}
+.sk-f button{font:inherit;font-size:.9375rem;min-height:44px;padding:.4rem .9rem;color:var(--c-ink);background:#fff;border:1px solid var(--c-line);border-radius:0;cursor:pointer}
+.sk-f button[aria-pressed=true]{background:var(--c-ink);border-color:var(--c-ink);color:#fff}
+@media (hover:hover){.sk-f button:not([aria-pressed=true]):hover{border-color:var(--c-ink)}}
+.sk-find input:focus-visible,.sk-f button:focus-visible,.sk-d:focus-visible,#sk-reset:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px}
+.shelf{padding-top:2.5rem}
+.shelf-h{padding-bottom:1rem;border-bottom:1px solid var(--c-ink)}
+.shelf-h h2{font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.2;margin:0}
+.shelf-h p{margin:.35rem 0 0!important;color:var(--c-muted)}
+.shelf-l{list-style:none;margin:0;padding:0}
+.shelf-l li{display:grid;grid-template-columns:1fr auto;gap:.5rem 1.25rem;padding:1.25rem 0;border-bottom:1px solid var(--c-line);margin:0}
+.shelf-l li[hidden],.shelf[hidden]{display:none}
+.shelf-l h3{margin:0;font-family:inherit;font-weight:600;font-size:1.125rem!important;line-height:1.35;overflow-wrap:anywhere}
+.sk-t p{margin:.25rem 0 0!important;line-height:1.55}
+main p.sk-n,main p.sk-m{font-size:.875rem!important;color:var(--c-muted);line-height:1.6}
+main p.sk-m{margin:0;grid-column:1}
+.sk-m br{display:none}.sk-m a{color:inherit;margin-right:.6em}
+.sk-d{grid-column:2;grid-row:1/span 2;align-self:center;display:grid;justify-items:center;align-content:center;min-width:7.25rem;min-height:56px;padding:.4rem .9rem;border:1px solid var(--c-ink);color:var(--c-ink);text-decoration:none;font-weight:500;line-height:1.35;transition:background-color .15s,color .15s}
+.sk-d small{font-weight:400}
+@media (hover:hover){.sk-d:hover{background:var(--c-ink);color:#fff}}
+@media (max-width:480px){.sk-d{min-width:0;padding:.4rem .7rem;font-size:.9375rem}}
+@media (min-width:900px){.shelf-l li{grid-template-columns:minmax(0,1fr) 13rem 8.5rem;gap:2.5rem;align-items:center}main p.sk-m{grid-column:2}.sk-m br{display:inline}.sk-d{grid-column:3;grid-row:1}}
+.sk-none{padding:2.5rem 0}
+#sk-reset{font:inherit;color:inherit;background:none;border:0;padding:.6rem 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}

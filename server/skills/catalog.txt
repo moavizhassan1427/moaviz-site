@@ -1,0 +1,121 @@
+# Writing | Edit and improve anything you write
+humanizer|Rewrites AI-sounding text so it reads like a person wrote it, without changing the meaning.
+first-reader|Reads your draft like a real reader and shows where people would stop reading.
+emails|Writes email series: welcome emails, follow-ups and messages that win back old customers.
+draft-response|Writes a professional reply to a customer, including bad news such as a delay.
+internal-comms|Writes staff updates, newsletters and company announcements.
+handoff|Sums up a long chat so you can carry on in a new one.
+caveman|Makes Claude answer in very few words.|Stays on until you say “stop caveman”.
+# Marketing and sales | Get noticed and win customers
+marketing-plan|Builds a full marketing plan with priorities for your team and budget.
+marketing-campaign|Plans a whole campaign: audience, message, landing page, emails, posts and ads.
+launch|Plans a product launch, from the waiting list to launch day.
+ad-creative|Writes and judges ads for Google, Meta, LinkedIn and TikTok.
+cold-email|Writes cold emails and follow-ups, and helps them reach the inbox.
+linkedin-content|Writes, edits and reviews LinkedIn posts.
+ig-carousel|Makes an Instagram carousel: cover, slide text and the finished images.
+banner-design|Designs banners for social media, ads, websites and print.
+pricing-page|Plans a pricing page: plans, wording, questions and layout.
+seo-audit|Finds out why a page doesn’t show up on Google and what to fix.
+newsworthiness-check|Scores whether a story is worth sending to journalists.
+# Business paperwork | Documents, sheets and plans
+docx|Creates and edits Word documents.
+xlsx|Creates, reads and fixes Excel spreadsheets.
+pptx|Creates and edits PowerPoint slides.
+pdf|Reads, joins, splits and fills in PDF files.
+nano-pdf|Changes a PDF when you describe the edit in plain words.|Needs the separate nano-pdf program.
+kami|Lays out CVs, letters, one-page papers and slides in a clean book style.
+executive-deck|Builds a management presentation where every slide title says the main point.
+meeting-minutes|Turns notes or a transcript into minutes with decisions and tasks.
+sop-writer|Turns the way you do a job into a step-by-step company procedure.
+budget-planner|Turns a business plan into a yearly budget in Excel.
+data-cleaning|Removes duplicates and fixes messy data, with a list of every change.
+audit-xls|Checks a spreadsheet for wrong formulas and mistakes.
+contract-review|Reads a contract and points out the risky parts.|Not legal advice.
+hiring-scorecard|Makes interview questions and a fair scoring sheet for a job.
+# Thinking and learning | Research, study and better decisions
+grilling|Asks you hard questions about a plan until the weak points show.
+brainstorming|Turns a rough idea into a clear plan through questions, before any work starts.|Runs before every creative job, which slows small ones.
+evidence-research|Does deeper research and compares several sources.
+literature-review|Searches medical and science papers and sums up what they say.|Its picture tool needs an OpenRouter key.
+socratic-tutor|Teaches with questions, so you work out the answer yourself.
+teach|Teaches you a new subject in steps, over several sessions.
+diagram-maker|Draws diagrams of ideas, steps and systems.
+# Video, pictures and art | Things people look at
+explainer-video|Makes explainer videos in many well-known YouTube styles.|Voice extras need outside accounts. Contains the maker’s own referral links.
+huashu-motion|Makes moving graphics, launch videos and explainers you can edit.
+video-editing|Guides you through cutting and improving real footage.|Some steps need outside accounts.
+ui-demo|Records a clean demo video of a website or app.
+cuboid-carousel|A ready-made 3D moving carousel for a video.|Made for HyperFrames.
+wireframe-portal-title|A ready-made animated title for a video.|Made for HyperFrames.
+canvas-design|Makes posters and art as picture or PDF files.
+algorithmic-art|Makes art with code, with controls you can play with.
+slack-gif-creator|Makes small animated GIFs that fit Slack’s limits.
+theme-factory|Gives slides, documents and pages one of 10 ready colour and font themes.
+taste-brand-mark|Draws a simple one-colour logo and website icon.
+# Website design | Make pages that don’t look like AI made them
+frontend-design|Helps Claude design websites that don’t look like a template.
+unslop|Finds and fixes the signs that make a website look AI-made.
+hallmark|Designs new web pages that look made by a designer. Comes with ready themes.
+impeccable|Designs, checks and polishes websites and app screens.
+ui-ux-pro-max|A big library of styles, colours and fonts for many kinds of business.
+web-design-engineer|Builds polished web pages, dashboards and slides.
+frontend-design-direction|Picks a clear design direction before any building starts.
+premium-frontend-ui|Advice for rich websites with strong motion and type.|Written for GitHub Copilot; the advice works anywhere.
+frontend-ui-engineering|Builds website screens that work well on every device.
+make-interfaces-feel-better|Fixes the small details: spacing, shadows, icons and movement.
+better-interface|Reviews a whole screen and returns one ranked list of fixes.
+design-critique|Reviews a design and says what to change first, and why.
+design-is|Scores a design against Dieter Rams’ ten rules of good design.|Its last step hands over to another tool, claude-mem.
+steve-jobs-design-review|A blunt review: is it good enough, and what should you cut?|Not connected to Steve Jobs or Apple.
+apple-design|Smooth, natural movement for websites, based on Apple’s published design advice.|Not made by Apple.
+design-qa|Tests a finished screen for problems before you publish.
+web-design-guidelines|Checks a website’s code against common design rules.
+wireframe|Draws simple black-and-white sketches of a screen.
+prototype|Makes several versions of one design so you can pick the best.
+design-brief|Turns “make it look professional” into exact design choices.
+animation-vocabulary|Finds the right name for a movement you can only describe.
+accessibility-compliance|Builds pages that people with disabilities can use.
+accessibility-engineering|Tests an existing page for accessibility problems and fixes them.
+web-artifacts-builder|Builds bigger interactive pages inside Claude.
+taste-style-character|Adds a small original character to a page.|Works with the maker’s main Taste Skill.
+taste-style-index|Layouts for portfolios, catalogues and schedules.|Works with the maker’s main Taste Skill.
+taste-style-objects|Layouts built around one product or object.|Works with the maker’s main Taste Skill.
+taste-style-operations|Layouts for work screens such as scheduling and tracking.|Works with the maker’s main Taste Skill.
+# Design systems and tools | For people who use these programs
+design|Logos, brand kits, banners and social pictures in one large skill.|Pictures need a key from an outside AI service.
+design-system|Sets up colours, spacing and parts for a product, and makes slides.
+design-system-patterns|Builds a design system with themes such as light and dark.
+design-md|Writes your design rules into one file from a Google Stitch project.
+learn-taste|Turns your design corrections into rules Claude can reuse.
+markdown-brand-setup|Saves your brand colours and fonts for turning notes into web pages.
+figma|Brings Figma designs into a video.|Needs a Figma key. Made for HyperFrames.
+figma-designer|Designs inside Figma with proper styles and parts.
+penpot-uiux-design|Designs screens in Penpot, the free design program.
+design-space-explore|Makes many versions of a 3D part in Autodesk Fusion.|Needs Autodesk Fusion.
+shadcn|Adds and fixes shadcn/ui parts in a web project.
+json-render-shadcn|Uses shadcn/ui parts with json-render.
+ui-styling|Styles websites with Tailwind CSS and shadcn/ui.
+daisyui-colors|Colour rules for daisyUI.
+heroui-theming|Changes the look of HeroUI parts across an app.
+chakra-ui-builder|Builds screens with Chakra UI.
+material-ui-styling|Picks the right way to style Material UI.
+material-ui-tailwind|Uses Material UI and Tailwind CSS together.
+bootstrap-color-system|Works with Bootstrap 6 colours.
+bootstrap-component|Builds new parts for Bootstrap 6.
+bootstrap-npm|Starts a small Bootstrap 6 project.
+build-ghost-app-ui|Builds screens for Ghost apps.
+shade-use-primitives|Lays out Ghost screens with Shade.
+ui-review|Shows website parts in Storybook so you can review them.
+# Coding and safety | For websites and apps
+security-audit|Looks for security holes in a website or app’s code.
+systematic-debugging|Finds the real cause of a problem before changing anything.
+code-review-and-quality|Reviews new code before it goes live.
+ponytail|Makes the smallest code change that fully solves the problem.
+ponytail-audit|Checks a whole project and lists the most important problems first.
+codebase-onboarding|Explains a project’s code to someone new.
+webapp-testing|Opens a web app in a browser and tests it.
+mcp-builder|Helps you connect Claude to other services.
+# Make your own skills | Build, test and check skills
+skill-creator|Helps you make your own skill and test it.
+skill-inspector|Checks a skill for danger before you install it.|Uses NVIDIA’s free SkillSpector program.
