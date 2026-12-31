@@ -47,7 +47,7 @@ h=h.replace('Website Chatbot Guides in Plain English | Vellmarch',T).replace('Pl
 j=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',h,re.S)[1])
 j['@graph'][0]['mainEntity']=[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]
 h=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps(j,ensure_ascii=False)+'</script>',h,flags=re.S)
-h=h.replace('</head>','  <link rel="stylesheet" href="/css/skills.css?v=1">\n</head>')
+h=h.replace('</head>','  <link rel="stylesheet" href="/css/skills.css?v=2">\n</head>')
 ld={'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','@id':U+'#page','url':U,'name':f'{N} free Claude skills','description':D,'isPartOf':{'@id':'https://vellmarch.com/#site'},'publisher':{'@id':'https://vellmarch.com/#org'},'inLanguage':'en'},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://vellmarch.com/'},{'@type':'ListItem','position':2,'name':'Claude skills','item':U}]}]}
 foot=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script src="/js/skills.js?v=1" defer></script>\n  <script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',foot,flags=re.S)
 chips='<button type="button" aria-pressed="true" data-f="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-f="{slug(c)}">{e(c)}</button>' for c,_,_ in cats)

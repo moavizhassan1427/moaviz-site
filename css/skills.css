@@ -35,3 +35,8 @@ main p.sk-m{margin:0;grid-column:1}
 @media (min-width:900px){.shelf-l li{grid-template-columns:minmax(0,1fr) 13rem 8.5rem;gap:2.5rem;align-items:center}main p.sk-m{grid-column:2}.sk-m br{display:inline}.sk-d{grid-column:3;grid-row:1}}
 .sk-none{padding:2.5rem 0}
 #sk-reset{font:inherit;color:inherit;background:none;border:0;padding:.6rem 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+/* Blocks sit next to each other here, so each one adds less space of its own */
+main .page-hero{padding-bottom:1.5rem!important}
+main .section-tight{padding-block:1.5rem!important}
+main .section-tight:last-child{padding-bottom:4rem!important}
+.shelf:last-of-type{padding-bottom:1rem}
