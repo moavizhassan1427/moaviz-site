@@ -36,7 +36,7 @@ for c,d,it in cats:
 qa=[('What is a Claude skill?','A small folder of instructions. When your request matches a skill, Claude reads it and follows a better way of doing that job.'),
 ('Did Vellmarch make these skills?','No. Each skill belongs to the maker named beside it. We picked them, got the newest version, checked them and wrote the plain descriptions. The maker’s licence is inside every file.'),
 ('Are they free?','Yes, every download is free and you don’t need to give your email. Claude is a separate product with its own free and paid plans. A few skills use outside services, and those are marked.'),
-('Are they safe?','We ran a security scanner on the skills and read the parts it warned about. We found nothing harmful, but no check is perfect. Look at what a skill does before you use it with private information.'),
+('Are they safe?','We ran a security scanner on 110 skills and read its serious warnings. The other two were too big for it, so we checked their code by hand. We found nothing harmful, but no check is perfect. Look at what a skill does before you use it with private information.'),
 ('Which one should I start with?','Try humanizer for writing, xlsx for spreadsheets or grilling for testing a plan. Add two or three that fit your work. Too many at once can make Claude pick the wrong one.'),
 ('I made one of these. Can you change or remove it?','Yes. Write to info@vellmarch.com and we will fix or remove it.')]
 T=f'{N} Free Claude Skills to Download | Vellmarch'; D=f'Download {N} free Claude skills for writing, marketing, business, video, websites and code. Each one is checked, explained in plain English and ready as a ZIP file.'
