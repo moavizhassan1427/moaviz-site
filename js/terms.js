@@ -111,11 +111,10 @@
     function shake(el) { if (reduce || !el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
     form.addEventListener('invalid', function (e) { e.target.classList.add('bad'); shake(e.target.closest('div') || e.target); }, true);
     form.addEventListener('input', function (e) { e.target.classList.remove('bad'); });
-    form.addEventListener('submit', function () { if (btn) btn.classList.add('swapped'); });
     if (status && 'MutationObserver' in window) {
       new MutationObserver(function () {
-        if (status.classList.contains('err')) { if (btn) btn.classList.remove('swapped'); shake(status); }
-        if (status.classList.contains('ok') && btn) setTimeout(function () { btn.classList.remove('swapped'); }, 2600);
+        if (status.classList.contains('err')) { if (btn) btn.classList.remove('swapped'); }
+        if (status.classList.contains('ok') && btn && !btn.classList.contains('swapped')) { btn.classList.add('swapped'); setTimeout(function () { btn.classList.remove('swapped'); }, 2600); }
       }).observe(status, { attributes: true, attributeFilter: ['class'] });
     }
   }
@@ -162,39 +161,3 @@
   }
 })();
 
-// Goal-gradient + Zeigarnik: contact form progress
-(function () {
-  var f = document.getElementById('contact-form'); if (!f) return;
-  var btn = f.querySelector('button[type="submit"]');
-  var box = document.createElement('div'); box.className = 'fprog'; box.setAttribute('aria-live', 'polite');
-  box.innerHTML = '<span class="bar"><i></i></span><span class="t"></span>';
-  btn.parentNode.insertBefore(box, btn);
-  var v = function (n) { var e = f.querySelector('[name="' + n + '"]'); return e && e.value.trim(); };
-  function upd() {
-    var done = [v('name'), v('website'), v('email') || v('phone'), v('industry')].filter(Boolean).length;
-    box.style.setProperty('--p', done / 4);
-    box.querySelector('.t').textContent = done === 4 ? 'All set. Send it.' : done + ' of 4 done';
-  }
-  f.addEventListener('input', upd); f.addEventListener('change', upd); upd();
-})();
-
-// Magnetic buttons + button-to-progress
-(function () {
-  if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.btn.solid, .btn-primary, .cta-b').forEach(function (b) {
-      b.classList.add('mag');
-      b.addEventListener('mousemove', function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .15).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + 'px)';
-      });
-      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
-    });
-  }
-  var f = document.getElementById('contact-form'), st = document.getElementById('form-status');
-  if (f && st) {
-    var btn = f.querySelector('button[type="submit"]');
-    f.addEventListener('submit', function () { btn.classList.add('sending'); });
-    new MutationObserver(function () { if (/ok|err/.test(st.className)) setTimeout(function () { btn.classList.remove('sending'); }, 1400); })
-      .observe(st, { attributes: true, attributeFilter: ['class'] });
-  }
-})();

@@ -55,17 +55,47 @@
       status.appendChild(a);
       status.appendChild(document.createTextNode(' instead.'));
     };
+    // Clear messages next to the field that needs fixing
+    form.noValidate = true;
+    var el = function (n) { return form.querySelector('[name="' + n + '"]'); };
+    function say(input, text) {
+      var id = input.id + '-err', p = document.getElementById(id);
+      if (!p) { p = document.createElement('p'); p.id = id; p.className = 'ferr'; input.parentNode.appendChild(p); }
+      p.textContent = text; input.classList.toggle('bad', !!text);
+      if (text) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); }
+      else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+      return text ? input : null;
+    }
+    function check() {
+      var mail = el('email').value.trim(), tel = el('phone').value.trim(), digits = tel.replace(/\D/g, '');
+      var a = say(el('name'), el('name').value.trim() ? '' : 'Please add your name.');
+      var b = say(el('email'), mail ? (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail) ? '' : 'This email looks wrong. Example: you@yourbusiness.com') : (tel ? '' : 'Add your email or your WhatsApp number, so I can reply.'));
+      var c = say(el('phone'), tel && (digits.length < 7 || digits.length > 15) ? 'Please add the full number with the country code.' : '');
+      return a || b || c;
+    }
+    form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid')) { say(e.target, ''); if (e.target.name === 'phone') say(el('email'), ''); } });
+
+    // Coming from "Join the waitlist": say so, and save it as a waitlist request
+    var waitlist = location.hash === '#call-agent';
+    if (waitlist) {
+      el('interest').value = 'AI Call Agent (waitlist)';
+      var h = document.querySelector('.page-hero h1'), l = document.querySelector('.page-hero .lead');
+      if (h) h.textContent = 'Join the call agent waitlist.';
+      if (l) l.textContent = 'An AI that answers your business phone is coming soon. Leave your details and I’ll write to you when it is ready. No cost, no call.';
+      var bt = form.querySelector('button[type="submit"]'); if (bt) bt.textContent = 'Join the waitlist';
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       setHidden('_t', String(loadedAt));
       setHidden('src', store.get('vm_src'));
       setHidden('landing', store.get('vm_landing'));
       setHidden('utm', store.get('vm_utm'));
+      var bad = check(); if (bad) { bad.focus(); return; }
       var submit = form.querySelector('button[type="submit"]');
-      submit.disabled = true;
-      // 6. Optimistic update: show "sent" straight away; if the send fails, switch to the error and keep what they typed
-      status.className = 'status ok';
-      status.textContent = "Got it. I'll start on your free demo and reply within one business day.";
+      submit.disabled = true; submit.classList.add('sending');
+      status.className = 'status';
+      status.textContent = 'Sending…';
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
@@ -86,10 +116,12 @@
           });
         })
         .then(function () {
+          status.className = 'status ok';
+          status.textContent = waitlist ? "You’re on the list. I’ll write to you when the call agent is ready." : "Got it. I’ll start on your free demo and reply within one business day.";
           form.reset();
         })
         .catch(function (err) { showError((err && err.msg) || "Sorry, that didn't send."); })
-        .finally(function () { submit.disabled = false; });
+        .finally(function () { submit.disabled = false; submit.classList.remove('sending'); });
     });
   }
 
@@ -146,11 +178,4 @@
     if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); send(); }
     else if (hiddenAt) { hidden += Date.now() - hiddenAt; hiddenAt = 0; }
   });
-})();
-
-// Preselect "AI Call Agent (waitlist)" when coming from the waitlist button
-(function () {
-  if (location.hash !== '#call-agent') return;
-  var s = document.getElementById('interest');
-  if (s) { s.value = 'AI Call Agent (waitlist)'; }
 })();

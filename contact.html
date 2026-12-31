@@ -27,7 +27,7 @@
   
   <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_Vm9WSN6AjSrsDM");whop.track("page");</script>
   <link rel="stylesheet" href="/css/terms.css">
-  <link rel="stylesheet" href="/css/polish.css?v=5">
+  <link rel="stylesheet" href="/css/polish.css?v=6">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if I don't like the demo?", "acceptedAnswer": {"@type": "Answer", "text": "Tell me what to change, or just say no. You owe nothing for the demo."}}, {"@type": "Question", "name": "Do I need to give you access to my website?", "acceptedAnswer": {"@type": "Answer", "text": "Not for the demo. I use the pages anyone can see. If you go ahead, it's one line of code that I can add for you or send to your web person."}}, {"@type": "Question", "name": "How long until it is live?", "acceptedAnswer": {"@type": "Answer", "text": "Usually about a week after you say yes, depending on how many changes you want."}}]}, {"@type": "Person", "@id": "https://vellmarch.com/about#moaviz", "name": "Moaviz Hassan", "jobTitle": "Founder", "url": "https://vellmarch.com/about", "worksFor": {"@id": "https://vellmarch.com/#org"}}]}</script>
 </head>
 <body>
@@ -65,13 +65,12 @@
               <div><label for="website">Your website <span class="opt">(so I can build your demo)</span></label><input id="website" name="website" type="text" inputmode="url" placeholder="yourbusiness.com" autocomplete="url"></div>
             </div>
             <div class="row2">
-              <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com"></div>
-              <div><label for="phone">WhatsApp number <span class="opt">(optional, instead of email)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"></div>
+              <div><label for="email">Email <span class="opt">(or WhatsApp)</span></label><input spellcheck="false" id="email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com"></div>
+              <div><label for="phone">WhatsApp <span class="opt">(with country code)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"></div>
             </div>
             <div><label for="industry">Your business type</label><select id="industry" name="industry"><option value="">Choose one</option><option>Dental or clinic</option><option>Cleaning</option><option>Home services (roofing, plumbing, HVAC)</option><option>Law firm</option><option>Restaurant</option><option>Real estate</option><option>Salon or spa</option><option>Online store</option><option>Other</option></select></div>
             <input type="hidden" name="interest" value="AI Website Chatbot">
             <div><label for="message">Anything else? <span class="opt">(optional)</span></label><textarea id="message" name="message"></textarea></div>
-            <p class="muted small" style="margin:0">Free. No call needed. No card. Reply within one business day.</p>
             <button class="btn btn-primary" type="submit">Build my free demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <p class="status" id="form-status" role="status" aria-live="polite"></p>
             <p class="muted small">We only use your details to reply and build your demo. <a href="/privacy">Privacy</a></p>
@@ -90,7 +89,7 @@
             <li>You ask it anything and tell me what to change.</li>
             <li>If you want it on your website, you choose a plan. If not, you owe nothing.</li>
           </ol></div>
-          <div class="card"><h3>Helpful to add</h3><p class="muted">The questions customers ask you most, prices you're happy to show, and what counts as urgent. If you're not sure, leave it empty. Your website is enough to start.</p></div>
+          <div class="card"><h3>Helpful to add</h3><p class="muted">The questions customers ask you most, prices you’re happy to show, and what counts as urgent. If you’re not sure, leave it empty. Your website is enough to start.</p></div>
         </aside>
       </div>
     </section>
@@ -98,8 +97,8 @@
       <div class="wrap">
         <h2 class="qs-h">Before you send</h2>
         <div class="faq">
-          <details><summary>What if I don't like the demo?</summary><div class="answer"><p>Tell me what to change, or just say no. You owe nothing for the demo.</p></div></details>
-          <details><summary>Do I need to give you access to my website?</summary><div class="answer"><p>Not for the demo. I use the pages anyone can see. If you go ahead, it's one line of code that I can add for you or send to your web person.</p></div></details>
+          <details><summary>What if I don’t like the demo?</summary><div class="answer"><p>Tell me what to change, or just say no. You owe nothing for the demo.</p></div></details>
+          <details><summary>Do I need to give you access to my website?</summary><div class="answer"><p>Not for the demo. I use the pages anyone can see. If you go ahead, it’s one line of code that I can add for you or send to your web person.</p></div></details>
           <details><summary>How long until it is live?</summary><div class="answer"><p>Usually about a week after you say yes, depending on how many changes you want.</p></div></details>
         </div>
       </div>
@@ -110,7 +109,7 @@
   <footer class="footer ftx">
     <div class="wrap">
       <div class="fgrid">
-        <div class="fb"><a class="fl" href="/"><i></i><span>vellmarch</span></a>
+        <div class="fb"><a class="fl" href="/"><i></i><span translate="no">vellmarch</span></a>
           <p class="tag">Your website, answering every visitor.</p>
           <a class="mail" href="mailto:info@vellmarch.com">info@vellmarch.com</a><br><a class="mail" href="mailto:support@vellmarch.com">support@vellmarch.com</a></div>
         <div class="col"><p>Explore</p><ul><li><a href="/#how">How it works</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/demos">Demos</a></li><li><a href="/faq">FAQ</a></li><li><a href="/guides">Guides</a></li><li><a href="/tools/after-hours-leads">After-hours calculator</a></li><li><a href="/chatbot-for-dentists">Chatbot for dentists</a></li><li><a href="/chatbot-for-law-firms">Chatbot for law firms</a></li></ul></div>
@@ -122,12 +121,12 @@
     <div class="wrap"><div class="legal"><span>&copy; <span data-year>2026</span> Vellmarch. All rights reserved.</span><span><a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a></span></div></div>
   </footer>
 
-  <script src="/js/main.js?v=20261223d" defer></script>
+  <script src="/js/main.js?v=20261231" defer></script>
 
   <!-- ===== AI WEBSITE CHATBOT (must be on every page) ===== -->
   <script src="https://aicanhandle.com/api/public/chatbot-widget.js?id=e8c0a582-edd2-4cf7-9a53-c64f85953d5a" defer></script>
   <script src="/js/widget.js?v=3" defer></script>
-  <script src="/js/terms.js?v=2" defer></script>
+  <script src="/js/terms.js?v=3" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ContactPage", "@id": "https://vellmarch.com/contact#page", "url": "https://vellmarch.com/contact", "name": "Get a Free AI Chatbot Demo for Your Website", "description": "Send your website. I build a free chatbot demo on it and reply within one business day. No call, no card.", "isPartOf": {"@id": "https://vellmarch.com/#site"}, "publisher": {"@id": "https://vellmarch.com/#org"}, "inLanguage": "en"}, {"@type": "Organization", "@id": "https://vellmarch.com/#org", "name": "Vellmarch", "url": "https://vellmarch.com/", "logo": "https://vellmarch.com/assets/vellmarch-avatar-256.png", "email": "info@vellmarch.com", "sameAs": ["https://www.linkedin.com/company/-vellmarch/", "https://www.facebook.com/vellmarch"], "founder": {"@id": "https://vellmarch.com/about#moaviz"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vellmarch.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://vellmarch.com/contact"}]}]}</script>
 </body>
 </html>

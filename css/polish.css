@@ -117,3 +117,38 @@ h1,h2,h3,.stat,.price,.price strong,.ledger dd,.big{font-variant-numeric:lining-
 @media (max-width:480px){.hero .plate.try{padding:1.25rem}.try .tabs{grid-template-columns:1fr 1fr}.try .tabs button:nth-child(3){border-left:0}.try .tabs button:nth-child(n+3){border-top:1px solid rgba(255,255,255,.3)}.try .ms{min-height:15.5rem}}
 .try .ok{max-width:none!important;width:100%}
 main .wrap.qa>*{max-width:720px}
+
+/* ===== Rebuild: Home, Pricing, Contact. One set of values used by the new parts ===== */
+:root{--c-ink:#191917;--c-muted:#5f5f5c;--c-line:rgba(25,25,23,.2);--c-good:#17734d;--c-bad:#a4342a;--t-small:.875rem;--t-body:1rem;--t-lead:1.125rem;--t-title:1.25rem;--t-big:clamp(2rem,4vw,3rem)}
+a,button,input,select,textarea,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(25,25,23,.12)}
+.mm,.links.open{overscroll-behavior:contain}
+select{background-color:#fff;color:var(--c-ink)}
+:is(h2,h3)[id],section[id]{scroll-margin-top:6rem}
+@media (min-width:1024px){.hero .trust{display:none}}
+.card h2.h3{font-family:inherit;font-size:var(--t-title)!important;font-weight:500;letter-spacing:0;line-height:1.3;margin:0 0 1rem}
+/* Home: the lead you receive */
+.lead-card{border:1px solid var(--c-ink);background:#fff;padding:1.75rem;align-self:start}
+.lead-card .lh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding-bottom:1rem;border-bottom:1px solid var(--c-ink)}
+.lead-card .lh b{color:var(--c-good);font-weight:600}.lead-card .lh span{font-size:var(--t-small);color:var(--c-muted)}
+.lead-card dl{margin:0}.lead-card dl>div{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--c-line)}
+.lead-card dl>div:last-child{border-bottom:0;padding-bottom:0}
+.lead-card dt{color:var(--c-muted)!important;font-size:var(--t-small)!important;line-height:1.6}.lead-card dd{margin:0;font-size:var(--t-lead)!important;line-height:1.45}
+@media (min-width:1024px){.lead-sec .l{grid-column:span 5}.lead-sec .lead-card{grid-column:span 7;padding:2.25rem}}
+.lead-sec .answer-top{margin-top:1.5rem}
+/* Pricing: which plan */
+.plan-pick{display:grid;border:1px solid var(--c-line);margin-top:2rem;max-width:880px}
+.pp-in,.pp-out{padding:1.75rem}.pp-out{background:#f4f3f1}
+@media (min-width:800px){.plan-pick{grid-template-columns:1.3fr 1fr}.pp-in,.pp-out{padding:2.25rem}}
+.pp-in label{display:block;font-size:var(--t-lead);line-height:1.5}
+.pp-in input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;border:0;padding:0;margin:1rem 0 .25rem;cursor:pointer}
+.pp-in input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(var(--c-ink),var(--c-ink)) 0/var(--fill,13%) 100% no-repeat,var(--c-line)}
+.pp-in input::-moz-range-track{height:3px;background:var(--c-line)}.pp-in input::-moz-range-progress{height:3px;background:var(--c-ink)}
+.pp-in input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10.5px;background:var(--c-ink);border:0;border-radius:50%}
+.pp-in input::-moz-range-thumb{width:24px;height:24px;background:var(--c-ink);border:0;border-radius:50%}
+.pp-n{margin:0;color:var(--c-muted)}.pp-n output{color:var(--c-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.pp-out p{margin:0}.pp-plan{font-size:var(--t-lead)!important}.pp-cost{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.75rem,3vw,2.25rem)!important;line-height:1.2;margin:.25rem 0 .75rem!important;font-variant-numeric:lining-nums}
+/* Contact: errors beside the field */
+.ferr{margin:.4rem 0 0;color:var(--c-bad);font-size:var(--t-small)!important;line-height:1.45}.ferr:empty{display:none}
+.form .bad{border-color:var(--c-bad)!important}
+.status.err{color:var(--c-bad)!important;font-size:var(--t-body)!important}.status.ok{font-size:var(--t-body)!important}
+#contact + *,.ft{border-top:1px solid rgba(255,255,255,.2)}
