@@ -51,6 +51,19 @@
   "files": 5,
   "size": 60069
  },
+ "animation-styles": {
+  "repo": "charlie947/animation-styles-skill",
+  "path": "skills/animation-styles/SKILL.md",
+  "lic": "MIT",
+  "head": "a67e6c248ce462ad7d920ee5910fc32f830cc2e5",
+  "date": "2026-12-23",
+  "updated": 0,
+  "changes": [],
+  "name": "animation-styles",
+  "desc": "Animate any subject in one of 12 handmade styles using only code (knitted wool, stained glass, foil balloon, chalk, clay, embroidery, oil paint, toy bricks, paper pop-up, marble, origami, chocolate). Makes a 4-second loop where the subject acts, comes apart and is rebuilt out of its own material. Use when the user types /animation-styles, names one of these styles, or asks for something animated in a material.",
+  "files": 12,
+  "size": 83056
+ },
  "animation-vocabulary": {
   "repo": "emilkowalski/skills",
   "path": "skills/animation-vocabulary/SKILL.md",

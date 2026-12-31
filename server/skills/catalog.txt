@@ -43,6 +43,7 @@ teach|Teaches you a new subject in steps, over several sessions.
 diagram-maker|Draws diagrams of ideas, steps and systems.
 # Video, pictures and art | Things people look at
 explainer-video|Makes explainer videos in many well-known YouTube styles.|Voice extras need outside accounts. Contains the maker’s own referral links.
+animation-styles|Turns any subject into a short handmade-looking loop in wool, clay, chalk, toy bricks and 8 more materials.|Works in Claude Code. 7 of the 12 styles need Blender, a free 3D program.
 huashu-motion|Makes moving graphics, launch videos and explainers you can edit.
 video-editing|Guides you through cutting and improving real footage.|Some steps need outside accounts.
 ui-demo|Records a clean demo video of a website or app.

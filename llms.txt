@@ -15,7 +15,7 @@
 - [Live demos](https://vellmarch.com/demos): four sample chatbots (dental, cleaning, restaurant, law)
 - [FAQ](https://vellmarch.com/faq): cost, setup, accuracy and data
 - [Guides](https://vellmarch.com/guides): plain guides for business owners
-- [Free Claude skills](https://vellmarch.com/claude-skills): 112 free skills for Claude, with credits and licences
+- [Free Claude skills](https://vellmarch.com/claude-skills): 113 free skills for Claude, with credits and licences
 - [Chatbot for dentists](https://vellmarch.com/chatbot-for-dentists)
 - [Chatbot for law firms](https://vellmarch.com/chatbot-for-law-firms)
 - [After-hours lead calculator](https://vellmarch.com/tools/after-hours-leads)
