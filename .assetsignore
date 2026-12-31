@@ -8,3 +8,4 @@ CHATBOT.md
 server
 node_modules
 .wrangler
+functions
