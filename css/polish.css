@@ -60,3 +60,24 @@ main p svg,main a:not(.btn) > svg[viewBox="0 0 24 24"]{width:1em;height:1em;vert
 .wrap p + h2{margin-top:2.5rem}
 main p a > svg{display:inline-block!important}
 main a.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em}
+
+/* ===== Taking the last "AI look" signs away ===== */
+/* One fixed base size, so text sizes don't drift with the window width */
+html{font-size:16px!important}
+/* Menus, buttons and small text: normal letters */
+.btn,.hd nav a,.links a,.hcta,.mb,.mm .top,.soc,.ft .mail,.ftx .mail,.footer .mail,.soon-tag,.hd .meta p+p,.more-detail>summary,.qsearch label,.ftx .col p{text-transform:none!important;letter-spacing:0!important}
+.btn,.hd nav a,.links a,.hcta,.mb{font-size:1rem!important;font-weight:500}
+@media (max-width:640px){.hcta{font-size:.875rem!important}}
+/* No giant word behind the footer links, one upright line instead of italic */
+.giant{display:none!important}
+.ft .tag,.ftx .tag{font-style:normal!important}
+/* Six text sizes: 14, 16, 18, 20, 24, 32 plus the big headings */
+small,.small,.note,.legal,.ftx .legal,.trust,dd small,.ledger dd small,figcaption p,.trades small,.eb,.eyebrow,dt,.crumb,.f small,.badge,.soon-line,.status,.opt{font-size:.875rem!important}
+main p:not(.stat):not(.big):not(.tag),main li,main label,.example,.care-line,.ticks,.facts li,.m,.plate .m,.plate.wide .m,dd:not(.ledger dd),.contacts a,.contacts span,.brand+*,.ftx a,.ft li a{font-size:1rem}
+main p.small,main p.note,main .muted.small,figcaption p{font-size:.875rem!important}
+main .lead,main p.lead,.pin .body,.soon .body,.proc p,main .answer-top,.checks li{font-size:1.125rem!important}
+main h3,.cards h3,figcaption h3,.faq summary,.qa button span,.trades li,.proc h3{font-size:1.25rem!important}
+.prose h2,.qs-h,.ft .tag,.ftx .tag{font-size:1.5rem!important}
+.prose h3,.card h3{font-size:1.125rem!important}
+.qs-h{margin-bottom:1rem}
+.ftx .legal,.ftx .legal *,.legal *,.price-card .badge,.plate .ok,.plate .ok *,.links a.btn,.form .fprog{font-size:.875rem!important}

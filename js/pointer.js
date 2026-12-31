@@ -6,13 +6,13 @@
     '.cp-wrap{position:fixed;right:92px;bottom:26px;z-index:2147483000;pointer-events:none;display:flex;flex-direction:row;align-items:center;gap:6px;' +
     'opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}' +
     '.cp-wrap.show{opacity:1;transform:none}.cp-wrap.gone{opacity:0;transform:translateY(10px) scale(.96)}' +
-    '.cp-label{background:rgba(255,255,255,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:10px 14px;box-shadow:0 10px 30px -18px rgba(25,25,23,.35);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:30px;line-height:1.1;color:#191917;text-align:right;white-space:nowrap}' +
-    '.cp-label small{display:block;font-family:Archivo,system-ui,sans-serif;font-style:normal;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#5f5f5c;margin-top:6px}' +
+    '.cp-label{background:rgba(255,255,255,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:10px 14px;font-family:"Playfair Display",Georgia,serif;font-style:normal;font-size:28px;line-height:1.1;color:#191917;text-align:right;white-space:nowrap}' +
+    '.cp-label small{display:block;font-family:Archivo,system-ui,sans-serif;font-style:normal;font-size:14px;color:#5f5f5c;margin-top:6px}' +
     '.cp-arrow{width:200px;height:70px;transform-origin:100% 60%;transform:rotate(var(--r,0deg)) translate(var(--x,0px),var(--y,0px));transition:transform .5s cubic-bezier(.34,1.4,.64,1)}' +
     '.cp-arrow path{fill:none;stroke:#191917;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}' +
     '.cp-arrow .line{stroke-dasharray:1;stroke-dashoffset:1}.cp-wrap.show .cp-arrow .line{animation:cpdraw 1s .2s cubic-bezier(.16,1,.3,1) forwards}' +
     '.cp-arrow .head{opacity:0}.cp-wrap.show .cp-arrow .head{animation:cpfade .3s 1.05s forwards}' +
-    '.cp-wrap.nudge .cp-arrow{animation:cpnudge 1.6s ease-in-out infinite}' +
+    '.cp-wrap.nudge .cp-arrow{animation:cpnudge 1.6s ease-in-out 3}' +
     '@keyframes cpdraw{to{stroke-dashoffset:0}}@keyframes cpfade{to{opacity:1}}' +
     '@keyframes cpnudge{0%,100%{translate:0 0}50%{translate:8px 0}}' +
     '@media (max-width:767px){.cp-wrap{right:80px;bottom:30px}.cp-label{font-size:17px;padding:6px 10px}.cp-label small{display:none}.cp-arrow{width:80px;height:34px}}.cp-wrap.dark{opacity:0!important}' +

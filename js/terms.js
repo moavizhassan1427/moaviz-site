@@ -19,7 +19,7 @@
   // 17. Combobox: search the FAQ questions, pick one with keyboard or tap, it opens
   var faq = document.querySelector('.faq');
   var items = faq ? faq.querySelectorAll('details') : [];
-  if (!items.length) return;
+  if (items.length < 8) return; // short lists need no search box
   var box = document.createElement('div');
   box.className = 'qsearch';
   box.innerHTML =
@@ -137,12 +137,6 @@
 // ---------- Micro-interactions ----------
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 2. Letter roll on header links (not the Free demo button)
-  if (!reduce) document.querySelectorAll('.hd nav a:not(.cta-b), .links a:not(.btn)').forEach(function (a) {
-    var t = a.textContent.trim(); if (!t || a.children.length) return;
-    a.setAttribute('aria-label', t);
-    a.innerHTML = '<span class="roll" aria-hidden="true">' + t.split('').map(function (c, k) { return '<span style="--k:' + k + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>'; }).join('') + '</span>';
-  });
   // 8. Selection hop: marker follows the pointed link
   document.querySelectorAll('.hd nav, .links').forEach(function (nav) {
     var hop = document.createElement('i'); hop.className = 'hop'; nav.appendChild(hop);
