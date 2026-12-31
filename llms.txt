@@ -1,0 +1,25 @@
+# Vellmarch
+
+> Vellmarch builds AI chatbots for business websites. Each chatbot is built from the business's own website, answers visitors' questions, and saves their details for follow-up. Every client starts with a free demo. Founder: Moaviz Hassan.
+
+## Prices (US dollars)
+- Essential: $79 a month, 1,000 chat replies, 1 chatbot
+- Growth: $149 a month, 3,000 chat replies, up to 3 chatbots
+- Extra replies: $0.04 each
+- Setup: $199, waived for the first 5 clients
+- No contract, cancel anytime
+
+## Pages
+- [Home](https://vellmarch.com/): what the chatbot does and how it works
+- [Pricing](https://vellmarch.com/pricing): plans, usage, what is and isn't included
+- [Live demos](https://vellmarch.com/demos): four sample chatbots (dental, cleaning, restaurant, law)
+- [FAQ](https://vellmarch.com/faq): cost, setup, accuracy and data
+- [Guides](https://vellmarch.com/guides): plain guides for business owners
+- [Chatbot for dentists](https://vellmarch.com/chatbot-for-dentists)
+- [Chatbot for law firms](https://vellmarch.com/chatbot-for-law-firms)
+- [After-hours lead calculator](https://vellmarch.com/tools/after-hours-leads)
+- [About](https://vellmarch.com/about): who builds the chatbots
+- [Contact](https://vellmarch.com/contact): ask for a free demo
+
+## Contact
+info@vellmarch.com. Replies by email or WhatsApp within one business day.

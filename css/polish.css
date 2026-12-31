@@ -1,0 +1,62 @@
+/* Final polish, loaded last. Same look, fewer repeated tricks. */
+
+/* Small labels: normal sentence case, no wide letter spacing */
+.eb,.eyebrow,dt,.plate .ph,.plate .ok,.ft .col p,.footer .col p,.ft .mail,.footer .mail,.qsearch label{text-transform:none!important;letter-spacing:0!important}
+.eb,.eyebrow,dt,.plate .ph,.ft .col p,.footer .col p{font-size:.875rem!important}
+.eb::before,.eyebrow::before{display:none}
+
+/* Headings start the section, so they need no extra space above */
+.sh h2,.pin h2{margin-top:0}
+.stmt p.big{margin-top:0}
+.cards h3{margin-top:0}
+.sh h2{font-size:clamp(2rem,4.2vw,3.5rem)!important}
+
+/* The short answer near the top */
+.answer-top{margin-top:2rem;max-width:62ch!important;font-size:1.125rem;line-height:1.65;color:var(--muted)}
+
+/* The closing block: strong, not a full empty screen */
+.pin.center{min-height:0;padding-block:clamp(5rem,10vw,8rem)}
+.pin.center .cp{transform:none}
+
+/* Everything on the inner pages starts on the same left edge */
+.note{text-align:left!important;margin-inline:0!important}
+.cta p{margin-inline:0!important}
+.steps2{list-style:decimal;padding-left:1.4rem}
+.steps2 li{padding-left:.35rem}
+.page-hero .lead{max-width:56ch}
+.crumb{margin-bottom:1rem;font-size:.9375rem}
+.crumb a,.prose h2 a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.prose h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+.prose h3{font-size:1.125rem}
+.prose p,.prose li{line-height:1.7}
+.page-hero h1.center{text-align:left;margin-inline:0}
+
+/* Demo pages: keep the text away from the "Try the chatbot here" arrow */
+@media (min-width:1024px){.demo-lists{max-width:760px}}
+@media (max-width:767px){.hero{padding-top:6.5rem}.answer-top{font-size:1.0625rem}}
+
+/* Contact side boxes */
+aside .card+.card{margin-top:1.5rem}
+
+/* Reading pages: text starts on the same left edge as the heading */
+.wrap.prose{max-width:var(--max,1280px)}
+.wrap.prose>*{max-width:720px}
+.prose p+p{margin-top:1rem}
+.prose .list+p{margin-top:1.25rem}
+.faq.wrap,.wrap .faq,.wrap.faq{margin-inline:0}
+.center-cta{justify-content:flex-start}
+@media (min-width:1024px){.wrap.demo-lists{max-width:var(--max,1280px);grid-template-columns:310px 350px}}
+
+/* Phone header on inner pages: the menu button was squeezed to zero width */
+.menu-btn{flex:none;padding:0!important}
+@media (max-width:1023px){header.nav{padding-inline:0!important}header.nav .wrap{gap:12px}header.nav .brand{margin-right:auto}}
+
+/* Small fixes: loose arrow icons, long buttons on phones, question blocks */
+main p svg,main a:not(.btn) > svg[viewBox="0 0 24 24"]{width:1em;height:1em;vertical-align:-.12em}
+@media (max-width:600px){main .btn{white-space:normal;height:auto;min-height:48px;text-align:center;line-height:1.4}main .btn svg{flex:none}}
+.wrap h2 + h3{margin-top:1.25rem}
+.wrap h2 + p{margin-top:.75rem}
+.wrap p + h3{margin-top:1.5rem}
+.wrap p + h2{margin-top:2.5rem}
+main p a > svg{display:inline-block!important}
+main a.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em}

@@ -31,6 +31,9 @@
   setTimeout(function () { w.classList.add('show'); }, 1200);
   setTimeout(function () { if (!w.classList.contains('gone')) w.classList.add('nudge'); }, 2600);
 
+  // phones: the screen is small, so the arrow leaves after a few seconds and doesn't cover the text
+  if (window.innerWidth < 768) setTimeout(function () { gone(); }, 6000);
+
   // scroll reaction: the arrow swings with scroll speed, then settles back on the button
   var last = window.scrollY, t;
   window.addEventListener('scroll', function () {
