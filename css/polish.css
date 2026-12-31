@@ -189,3 +189,7 @@ header.nav .links.open :focus-visible,.nav.menu-open .menu-btn:focus-visible{out
 @media (forced-colors:active){.btn,.hcta,.cta-b,.try .m,.badge,.menu-btn{border:1px solid ButtonText!important}.try .tabs button[aria-pressed=true]{background:Highlight;color:HighlightText;forced-color-adjust:none}.pp-in input{-webkit-appearance:auto;appearance:auto;accent-color:Highlight}}
 @media (prefers-contrast:more){:root{--c-muted:#3a3a38;--c-line:rgba(25,25,23,.6)}main .muted,main .lead,main .note{color:#3a3a38!important}}
 @media (forced-colors:active){h1,h1 *{forced-color-adjust:none;color:CanvasText!important}}
+/* Closed answers can't be reached with the keyboard; without scripts they are open */
+.qa .pn{visibility:hidden;transition:height .55s var(--ease),opacity .55s var(--ease),visibility 0s .55s}
+.qa.on .pn{visibility:visible;transition:height .55s var(--ease),opacity .55s var(--ease),visibility 0s}
+@media (scripting:none){.qa .pn{height:auto!important;opacity:1!important;visibility:visible!important}}
