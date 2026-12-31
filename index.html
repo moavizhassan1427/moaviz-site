@@ -22,7 +22,7 @@
   <script type="module" src="/js/ed.js?v=20261223g"></script>
     <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_Vm9WSN6AjSrsDM");whop.track("page");</script>
   <link rel="stylesheet" href="/css/terms.css">
-  <link rel="stylesheet" href="/css/polish.css?v=4">
+  <link rel="stylesheet" href="/css/polish.css?v=5">
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -32,7 +32,7 @@
     <div class="r">
       <nav aria-label="Primary"><a href="/pricing">Pricing</a><a href="/demos">Demos</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/tools/after-hours-leads">Lead Calculator</a><a class="cta-b" href="/contact">Free demo</a><span class="soc-ic"><a href="https://www.facebook.com/vellmarch" target="_blank" rel="noopener" aria-label="Vellmarch on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6V14h2.7v8z"/></svg></a><a href="https://www.linkedin.com/company/-vellmarch/" target="_blank" rel="noopener" aria-label="Vellmarch on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.9 8.6H3.6V20h3.3zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.4c0-3.1-1.7-5-4.3-5-1.5 0-2.5.8-3 1.6V8.6H9.9V20h3.3v-6c0-1.5.7-2.6 2.1-2.6s2 1 2 2.6v6h3.2z"/></svg></a></span></nav>
       <a class="hcta" href="/contact">Free demo</a>
-      <button class="mb" id="mb" type="button" aria-controls="mm" aria-expanded="false"><span class="w">Menu</span><span class="bars"><i></i><i></i></span></button>
+      <button class="mb" id="mb" type="button" aria-label="Menu" aria-controls="mm" aria-expanded="false"><span class="w">Menu</span><span class="bars"><i></i><i></i></span></button>
     </div>
   </div></header>
 
@@ -61,13 +61,20 @@
           <div><dt>Contract</dt><dd>None, cancel anytime</dd></div>
         </dl>
       </div>
-      <div class="rt" data-r="plate" style="--d:200ms"><div class="plate seq"><div class="ph"><span>Sample chat</span><span>Dental clinic</span></div><div class="ms"><p class="m u">Do you take new patients? And are you open on Saturdays?</p><p class="m a">Yes, we're welcoming new patients, and we're open Saturdays 9 to 1. Can I take your name and number so the team can book you in?</p><p class="m u">Sara, 555-0142.</p><p class="m a">Thanks Sara! What's the visit for: a check-up, cleaning or something else?</p></div><p class="ok"><b>Lead saved</b> &middot; name, phone, request</p></div></div>
+      <div class="rt" data-r="plate" style="--d:200ms"><div class="plate try" id="try">
+        <div class="ph"><span>Tap a question</span><span>Example answers</span></div>
+        <div class="tabs" role="group" aria-label="Choose a business"><button type="button" aria-pressed="true" data-k="dental">Dentist</button><button type="button" aria-pressed="false" data-k="law">Law firm</button><button type="button" aria-pressed="false" data-k="cleaning">Cleaning</button><button type="button" aria-pressed="false" data-k="restaurant">Restaurant</button></div>
+        <div class="ms" aria-live="polite"><p class="m u">Are you open on Saturdays?</p><p class="m a">Yes, Saturdays from 9 to 1. Would you like to come in? Leave your name and number and the team will confirm a time.</p></div>
+        <p class="ok"><b>Answered</b> <span>Then asked for their details</span></p>
+        <div class="qs" role="group" aria-label="Questions to try"><button type="button">Are you open on Saturdays?</button><button type="button">I have bad tooth pain</button><button type="button">How much is whitening?</button></div>
+        <p class="real"><a href="/demos/dental">Talk to a real one <span aria-hidden="true">&rarr;</span></a></p>
+      </div></div>
     </div></section>
 
     <section class="sec stmt"><div class="wrap">
       
       <p class="big">Many visitors come with one question. If your website can't answer it, some of them leave without calling or emailing. A chatbot can answer in seconds, in your words, and ask for their details.</p>
-      <p class="answer-top">Vellmarch builds AI chatbots for business websites. You send your website, we build a free demo from your own services, prices and hours, and you test it. If you like it, it goes live from $79 a month, with no contract. Every chat is saved in your own dashboard.</p>
+      <p class="answer-top">Vellmarch builds AI chatbots for business websites. You send your website, I build a free demo from your own services, prices and hours, and you test it. If you like it, it goes live from $79 a month, with no contract. Every chat is saved in your own dashboard.</p>
       <p class="more" data-r="up"><a href="/tools/after-hours-leads">See what after-hours visitors could be worth <span class="ar" aria-hidden="true">&rarr;</span></a></p>
     </div></section>
 
@@ -127,7 +134,7 @@
       <div class="cp">
         
         <h2>Start with a free demo.</h2>
-        <p class="body">Send your website. I build a demo on your own site. We reply by email or WhatsApp within one business day. No call, no card, no contract.</p>
+        <p class="body">Send your website. I build a demo on your own site. I reply by email or WhatsApp within one business day. No call, no card, no contract.</p>
         <div class="row" data-r="up" style="--d:300ms"><a class="btn solid" href="/contact">Get my free demo <span class="ar" aria-hidden="true">&rarr;</span></a></div>
       </div>
     </div></section>
@@ -166,5 +173,6 @@
   <script src="/js/widget.js?v=3" defer></script>
   <script src="/js/terms.js?v=2" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://vellmarch.com/#org", "name": "Vellmarch", "url": "https://vellmarch.com/", "logo": "https://vellmarch.com/assets/vellmarch-avatar-256.png", "email": "info@vellmarch.com", "sameAs": ["https://www.linkedin.com/company/-vellmarch/", "https://www.facebook.com/vellmarch"], "founder": {"@id": "https://vellmarch.com/about#moaviz"}}, {"@type": "Person", "@id": "https://vellmarch.com/about#moaviz", "name": "Moaviz Hassan", "jobTitle": "Founder", "url": "https://vellmarch.com/about", "worksFor": {"@id": "https://vellmarch.com/#org"}}, {"@type": "WebSite", "@id": "https://vellmarch.com/#site", "url": "https://vellmarch.com/", "name": "Vellmarch", "publisher": {"@id": "https://vellmarch.com/#org"}}, {"@type": "Service", "name": "AI website chatbot", "provider": {"@id": "https://vellmarch.com/#org"}, "serviceType": "AI chatbot for business websites", "areaServed": "Worldwide", "offers": [{"@type": "Offer", "name": "Essential", "price": "79", "priceCurrency": "USD", "url": "https://vellmarch.com/pricing"}, {"@type": "Offer", "name": "Growth", "price": "149", "priceCurrency": "USD", "url": "https://vellmarch.com/pricing"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work for my kind of business?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you have a website. It learns from your website and the details you give us: services, approved prices, hours, location and common questions. Clinics, shops, online stores, law firms, restaurants, agencies and service businesses all work."}}, {"@type": "Question", "name": "Will it make things up?", "acceptedAnswer": {"@type": "Answer", "text": "It's set up to answer only from what you give it, and to take the visitor's details when it doesn't know. No AI is perfect, so you test it with your own questions before it goes live, and you can read every chat in your dashboard."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Essential is $79 a month with 1,000 chat replies. Growth is $149 a month with 3,000 replies and up to 3 chatbots. Extra replies are $0.04 each. Setup is $199, waived for our first 5 clients. No contract, cancel anytime."}}, {"@type": "Question", "name": "Do I have to change my website?", "acceptedAnswer": {"@type": "Answer", "text": "No. We add one small line of code, or send it to whoever manages your site. It works on WordPress, Wix, Squarespace, Shopify, Webflow, GoDaddy and most other builders."}}]}]}</script>
+<script src="/js/try.js?v=1" defer></script>
 </body>
 </html>

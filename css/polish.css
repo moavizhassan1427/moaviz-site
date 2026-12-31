@@ -81,3 +81,39 @@ main h3,.cards h3,figcaption h3,.faq summary,.qa button span,.trades li,.proc h3
 .prose h3,.card h3{font-size:1.125rem!important}
 .qs-h{margin-bottom:1rem}
 .ftx .legal,.ftx .legal *,.legal *,.price-card .badge,.plate .ok,.plate .ok *,.links a.btn,.form .fprog{font-size:.875rem!important}
+
+/* ===== Review with the design and accessibility skills ===== */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Footer labels were too faint to read */
+.ft .col p,.ftx .col p,.ft .legal,.ftx .legal,.ft .legal *,.ftx .legal *,.legal span{color:rgba(255,255,255,.68)!important}
+main .muted{opacity:1!important}
+/* Stray thick bar above the chat titles */
+.plate .ph{border-top:0!important}
+/* Numbers in one style everywhere */
+h1,h2,h3,.stat,.price,.price strong,.ledger dd,.big{font-variant-numeric:lining-nums}
+/* Calmer spacing: less empty scrolling on computers, more air in the price cards */
+@media (min-width:1024px){.sec{padding-top:6rem!important;padding-bottom:6rem!important}}
+.price-card .price{margin-bottom:.75rem}.price-card .care-line{margin-bottom:.35rem}.price-card p.small{margin-bottom:1rem}.price-card>p.muted:not(.small){margin-bottom:1rem}
+.stat{margin-bottom:.5rem}
+.btn:active,.hcta:active{transform:scale(.98)}
+/* Home: the chat you can tap */
+.hero .plate.try{height:auto;aspect-ratio:auto;transform:none!important;gap:1.25rem;padding:1.75rem}
+.try .tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.3)}
+.try button{font:inherit;font-size:.9375rem;color:#fff;background:none;border:0;border-radius:0;min-height:44px;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.try .tabs button{padding:0 .5rem}.try .tabs button+button{border-left:1px solid rgba(255,255,255,.3)}
+.try .tabs button[aria-pressed=true]{background:#fff;color:#191917;font-weight:500}
+.try .ms{flex:none;min-height:12.5rem;justify-content:flex-start;padding-top:0}
+.try .ok{margin:0;padding-top:1rem;color:rgba(255,255,255,.72);transition:opacity .2s}
+.try .ok.wait{opacity:0}.try .ok b{margin-right:.4rem;color:#8fd9b3!important}
+.try .qs{display:flex;flex-wrap:wrap;gap:.5rem}
+.try .qs button{border:1px solid rgba(255,255,255,.4);padding:.5rem .9rem;text-align:left}
+.try .qs button.used{border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.72)}
+@media (hover:hover){.try .tabs button:not([aria-pressed=true]):hover,.try .qs button:hover{background:rgba(255,255,255,.12)}}
+.try .real{margin:0}.try .real a{color:#fff;text-decoration:underline;text-underline-offset:.3em;display:inline-block;padding:.4rem 0}
+.try .dots{display:flex;gap:.3rem;align-items:center;min-height:2.9rem}
+.try .dots i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.35;animation:trydot .7s ease-in-out infinite alternate}
+.try .dots i:nth-child(2){animation-delay:.15s}.try .dots i:nth-child(3){animation-delay:.3s}
+@keyframes trydot{to{opacity:1}}
+@media (max-width:480px){.hero .plate.try{padding:1.25rem}.try .tabs{grid-template-columns:1fr 1fr}.try .tabs button:nth-child(3){border-left:0}.try .tabs button:nth-child(n+3){border-top:1px solid rgba(255,255,255,.3)}.try .ms{min-height:15.5rem}}
+.try .ok{max-width:none!important;width:100%}
+main .wrap.qa>*{max-width:720px}
