@@ -15,7 +15,8 @@
 - [Live demos](https://vellmarch.com/demos): four sample chatbots (dental, cleaning, restaurant, law)
 - [FAQ](https://vellmarch.com/faq): cost, setup, accuracy and data
 - [Guides](https://vellmarch.com/guides): plain guides for business owners
-- [Free Claude skills](https://vellmarch.com/claude-skills): 113 free skills for Claude, with credits and licences
+- [30 ways to light a photo with AI](https://vellmarch.com/guides/ai-photo-lighting): each light on the same 3D robot, with a prompt to copy
+- [Free Claude skills](https://vellmarch.com/claude-skills): 114 free skills for Claude, with credits and licences
 - [YouTube channel](https://www.youtube.com/@vellmarch): short videos about AI chatbots, free AI tools and Claude skills
 - [Chatbot for dentists](https://vellmarch.com/chatbot-for-dentists)
 - [Chatbot for law firms](https://vellmarch.com/chatbot-for-law-firms)

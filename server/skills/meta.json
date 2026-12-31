@@ -999,6 +999,20 @@
   "files": 7,
   "size": 51959
  },
+ "photo-lighting": {
+  "repo": "Vellmarch/photo-lighting",
+  "path": "SKILL.md",
+  "lic": "MIT",
+  "head": "",
+  "date": "2026-12-31",
+  "updated": 0,
+  "changes": [],
+  "name": "photo-lighting",
+  "desc": "Chooses the right light for a photo and writes a ready-to-paste prompt for an AI photo editor such as Gemini. Covers 30 lighting setups. Use when someone wants to relight, improve or change the mood of a photo, portrait, product shot or video clip, or asks for lighting words for an AI image.",
+  "files": 3,
+  "size": 12234,
+  "url": "/guides/ai-photo-lighting"
+ },
  "ponytail": {
   "repo": "DietrichGebert/ponytail",
   "path": ".openclaw/skills/ponytail/SKILL.md",
