@@ -8,7 +8,7 @@
       return { el: li, text: (li.textContent + ' ' + s.querySelector('h2').textContent).toLowerCase().replace(/-/g, ' ') };
     }) };
   });
-  var also = { excel: 'spreadsheet', powerpoint: 'slides', word: 'word', cv: 'cvs', resume: 'cvs' };
+  var also = { excel: 'spreadsheet', powerpoint: 'slides', word: 'word', cv: 'cvs', resume: 'cv', instagram: 'reel', outlook: 'email', gmail: 'email' };
   function run() {
     var words = q.value.toLowerCase().replace(/-/g, ' ').split(/\s+/).filter(Boolean), n = 0;
     secs.forEach(function (s) {

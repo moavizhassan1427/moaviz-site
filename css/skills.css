@@ -40,3 +40,29 @@ main .page-hero{padding-bottom:1.5rem!important}
 main .section-tight{padding-block:1.5rem!important}
 main .section-tight:last-child{padding-bottom:4rem!important}
 .shelf:last-of-type{padding-bottom:1rem}
+
+/* Dark opening, six picks and the shelf download */
+.sk-hero{background:var(--c-ink);color:#fff;padding:clamp(3.5rem,8vw,7rem) 0 clamp(2.5rem,5vw,4rem)}
+main .sk-hero h1{color:#fff;font-size:clamp(3rem,9vw,7rem);line-height:1.02;margin:0;letter-spacing:-.02em}
+main .sk-hero .lead{color:#e9e8e4!important;max-width:38ch;margin:1.5rem 0 0}
+main .sk-hero .btn.sk-go{background:#fff!important;color:var(--c-ink)!important;border:1px solid #fff!important}
+.sk-hero .sk-how{color:#fff;text-decoration:underline;text-underline-offset:.3em;min-height:44px;display:inline-flex;align-items:center}
+.sk-hero :focus-visible{outline:2px solid #fff!important;outline-offset:3px}
+.sk-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem 2rem;margin:clamp(2.5rem,6vw,5rem) 0 0;border-top:1px solid rgba(255,255,255,.35);padding-top:1.5rem}
+.sk-facts dt{font-size:.9375rem;color:#cfcec9}
+main .sk-hero .sk-facts dd{margin:.15rem 0 0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.75rem,3.4vw,2.5rem)!important;line-height:1.15;font-variant-numeric:lining-nums}
+@media (min-width:800px){.sk-facts{grid-template-columns:repeat(4,1fr)}}
+main .sk-hero+.section-tight{padding-top:3.5rem!important}
+.sk-picks{list-style:none;margin:0;padding:0;display:grid;border:1px solid var(--c-ink);border-width:1px 0 0 1px}
+.sk-picks li{display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:1.5rem;border:1px solid var(--c-ink);border-width:0 1px 1px 0}
+.sk-picks h3{margin:1.25rem 0 .25rem;font-size:1.625rem!important;line-height:1.2;overflow-wrap:anywhere}
+.sk-picks p{margin:0!important;line-height:1.55}
+main .sk-picks .sk-who{color:var(--c-muted)}
+.sk-get{margin-top:auto;padding-top:1.25rem;min-height:44px;display:inline-flex;align-items:flex-end;color:var(--c-ink);font-weight:600;text-decoration:underline;text-underline-offset:.3em}
+@media (min-width:640px){.sk-picks{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.sk-picks{grid-template-columns:repeat(3,1fr)}}
+.shelf-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.5rem 1.5rem}
+.sk-pack small{text-decoration:none;border:0!important}.sk-pack{min-height:44px;display:inline-flex;align-items:center;gap:.5em;color:var(--c-ink);font-weight:600;text-decoration:underline;text-underline-offset:.3em;white-space:nowrap}
+.sk-pack small{font-weight:400;font-size:.875rem;color:var(--c-muted)}
+#how,#shelves,.shelf,.shelf-l li{scroll-margin-top:90px}
+@media (max-width:639px){.sk-picks li{padding:1.1rem 1.25rem}.sk-picks h3{margin-top:.35rem;font-size:1.375rem!important}.sk-get{padding-top:.25rem}}

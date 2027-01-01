@@ -10,7 +10,7 @@
   "name": "accessibility-compliance",
   "desc": "Implement WCAG 2.2 compliant interfaces with mobile accessibility, inclusive design patterns, and assistive technology support. Use when auditing accessibility, implementing ARIA patterns, building for screen readers, or ensuring inclusive user experiences.",
   "files": 7,
-  "size": 53935
+  "size": 53938
  },
  "accessibility-engineering": {
   "repo": "addyosmani/agent-skills",
@@ -23,7 +23,7 @@
   "name": "accessibility-engineering",
   "desc": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen reader and contrast issues before shipping.",
   "files": 5,
-  "size": 23262
+  "size": 23263
  },
  "ad-creative": {
   "repo": "coreyhaines31/marketingskills",
@@ -36,7 +36,7 @@
   "name": "ad-creative",
   "desc": "\"When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells like 'it's not X, it's Y'. For campaign strategy, see ads. For landing pages, see copywriting.\"",
   "files": 16,
-  "size": 252535
+  "size": 252534
  },
  "algorithmic-art": {
   "repo": "anthropics/skills",
@@ -49,7 +49,7 @@
   "name": "algorithmic-art",
   "desc": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
   "files": 5,
-  "size": 60069
+  "size": 60068
  },
  "animate": {
   "repo": "nexu-io/openmotion",
@@ -64,7 +64,7 @@
   "name": "animate",
   "desc": "Implement purposeful interface animations: easing, springs, interruption, exits, and reduced motion. Use on existing components or an accepted UI brief; this is not a video template.",
   "files": 5,
-  "size": 22109
+  "size": 22106
  },
  "animation-styles": {
   "repo": "charlie947/animation-styles-skill",
@@ -83,27 +83,27 @@
   "repo": "emilkowalski/skills",
   "path": "skills/animation-vocabulary/SKILL.md",
   "lic": "MIT",
-  "head": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
-  "date": "2026-12-27",
+  "head": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "animation-vocabulary",
   "desc": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in; \"the iOS rubber-band scroll\" → Rubber-banding). Use when the user asks \"what's it called when…\", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.",
   "files": 3,
-  "size": 15209
+  "size": 15210
  },
  "apple-design": {
   "repo": "emilkowalski/skills",
   "path": "skills/apple-design/SKILL.md",
   "lic": "MIT",
-  "head": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
-  "date": "2026-12-27",
+  "head": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "apple-design",
   "desc": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
   "files": 3,
-  "size": 24799
+  "size": 24800
  },
  "audit-xls": {
   "repo": "anthropics/financial-services",
@@ -116,7 +116,7 @@
   "name": "audit-xls",
   "desc": "Audit a spreadsheet for formula accuracy, errors, and common mistakes. Scopes to a selected range, a single sheet, or the entire model (including financial-model integrity checks like BS balance, cash tie-out, and logic sanity). Triggers on \"audit this sheet\", \"check my formulas\", \"find formula errors\", \"QA this spreadsheet\", \"sanity check this\", \"debug model\", \"model check\", \"model won't balance\", \"something's off in my model\", \"model review\".",
   "files": 3,
-  "size": 18030
+  "size": 18029
  },
  "banner-design": {
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -129,7 +129,7 @@
   "name": "banner-design",
   "desc": "\"Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, website hero, print. Styles: minimalist, gradient, bold typography, photo-based, illustrated, geometric, retro, glassmorphism, 3D, neon, duotone, editorial, collage.\"",
   "files": 4,
-  "size": 13446
+  "size": 13448
  },
  "baoyu-slide-deck": {
   "repo": "JimLiu/baoyu-skills",
@@ -144,27 +144,27 @@
   "name": "baoyu-slide-deck",
   "desc": "Generates professional slide deck images from content. Creates outlines with style instructions, then generates individual slide images. Use when user asks to \"create slides\", \"make a presentation\", \"generate deck\", \"slide deck\", or \"PPT\".",
   "files": 37,
-  "size": 127631
+  "size": 127632
  },
  "better-interface": {
   "repo": "jakubkrehel/skills",
   "path": "skills/better-interface/SKILL.md",
   "lic": "MIT",
-  "head": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6",
-  "date": "2026-12-29",
+  "head": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "better-interface",
   "desc": "Reviews a screen, flow or whole interface across accessibility, layout, writing, typography, color, UI polish and motion, and returns one ranked report.",
   "files": 5,
-  "size": 11747
+  "size": 11748
  },
  "book-to-skill": {
   "repo": "virgiliojr94/book-to-skill",
   "path": "SKILL.md",
   "lic": "MIT",
-  "head": "263b0dfa0409ebd077659d126eb2e7769aa338c5",
-  "date": "2026-12-28",
+  "head": "d67567a47b33e0ee4ccf74e9c718448626d51749",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [
    "only the files the skill uses are packed"
@@ -172,7 +172,7 @@
   "name": "book-to-skill",
   "desc": "Converts books and documents into structured agent skills from local files (PDF, EPUB, DOCX, HTML, Markdown, TXT, RTF, MOBI/AZW) or remote MCP book search (`/book-to-skill search 'Pro Git'`), extracting frameworks, mental models, principles, techniques, and anti-patterns. Use via GitHub Copilot CLI, Amp, Claude Code, Hermes Agent, OpenCode, or OpenClaw to study a document or apply an author's frameworks.",
   "files": 44,
-  "size": 503709
+  "size": 506628
  },
  "bootstrap-color-system": {
   "repo": "twbs/bootstrap",
@@ -185,7 +185,7 @@
   "name": "bootstrap-color-system",
   "desc": "Work with Bootstrap 6's color system in Sass and CSS. Use when customizing colors, adding or overriding theme colors, working with color modes, or using the color scales, semantic tokens, and theme classes.",
   "files": 3,
-  "size": 13910
+  "size": 13915
  },
  "bootstrap-component": {
   "repo": "twbs/bootstrap",
@@ -198,7 +198,7 @@
   "name": "bootstrap-component",
   "desc": "Build a Bootstrap 6 component's CSS and markup. Use when creating a new component, adding modifier or variant classes, or authoring component styles with Bootstrap's Sass token maps and theme overrides.",
   "files": 3,
-  "size": 13852
+  "size": 13857
  },
  "bootstrap-npm": {
   "repo": "twbs/bootstrap",
@@ -211,7 +211,7 @@
   "name": "bootstrap-npm",
   "desc": "Build a Bootstrap 6 starter project using just npm and command-line tools (no bundler). Use when setting up Bootstrap with npm, compiling Bootstrap's Sass to CSS from the command line, or creating an npm-based Bootstrap project.",
   "files": 3,
-  "size": 6553
+  "size": 6558
  },
  "brag-slim": {
   "repo": "latent-spaces/brag",
@@ -237,46 +237,46 @@
   "name": "brainstorming",
   "desc": "\"You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).\"",
   "files": 10,
-  "size": 86598
+  "size": 86607
  },
  "browser-qa": {
   "repo": "affaan-m/ECC",
   "path": "skills/browser-qa/SKILL.md",
   "lic": "MIT",
-  "head": "e9d7b7fea1f123b175ae11730b3ddb9af27930d9",
-  "date": "2026-12-31",
+  "head": "72d0fe2643fa32c3f985304b926201df52b23c6e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "browser-qa",
   "desc": "Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome, Playwright, or Puppeteer): console-error and Core Web Vitals smoke checks, form and auth-flow interaction tests, screenshot visual regression across three breakpoints, and axe-core accessibility audits ending in a SHIP / DO-NOT-SHIP verdict. Use when testing a deployed feature on staging or preview, before shipping frontend changes, reviewing a frontend PR, or checking responsive layout and accessibility.",
   "files": 3,
-  "size": 5433
+  "size": 5439
  },
  "budget-planner": {
   "repo": "genspark-ai/genoffice",
   "path": "skills/recommended/budget-planner/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "3f26e99824ef9054ede620b407bff3f946551d61",
-  "date": "2026-12-31",
+  "head": "bee95dc63fa643bc4962975a9fde153b3fd2f2aa",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "budget-planner",
   "desc": "Turn a business plan into an annual or project budget with account lines, monthly spread, summaries and a separate assumptions sheet, delivered as an Excel workbook",
   "files": 5,
-  "size": 22620
+  "size": 22617
  },
  "build-ghost-app-ui": {
   "repo": "TryGhost/Ghost",
   "path": "clients/shade/skills/build-ghost-app-ui/SKILL.md",
   "lic": "MIT",
-  "head": "91417d99600678185d2fab14d9fcfe91756871c7",
-  "date": "2026-12-31",
+  "head": "97de5d4c2ff5a0d3d849f39dc023d153007363c3",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "build-ghost-app-ui",
   "desc": "Build a Ghost app's screens with Shade, Ghost's design system, and find its docs and skills. Use when building or changing a Ghost app's UI, or adding Shade to an app.",
   "files": 3,
-  "size": 5710
+  "size": 5707
  },
  "canvas-design": {
   "repo": "anthropics/skills",
@@ -289,7 +289,7 @@
   "name": "canvas-design",
   "desc": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
   "files": 84,
-  "size": 5554284
+  "size": 5554283
  },
  "caveman": {
   "repo": "JuliusBrussee/caveman",
@@ -302,7 +302,7 @@
   "name": "caveman",
   "desc": "> Terse caveman voice: answer first, fluff gone, every technical fact kept. Use for /caveman, \"caveman mode\", \"talk like caveman\", \"be brief\", \"less tokens\". Stays on until \"stop caveman\" or \"normal mode\".",
   "files": 8,
-  "size": 21113
+  "size": 21114
  },
  "chakra-ui-builder": {
   "repo": "chakra-ui/chakra-ui",
@@ -321,8 +321,8 @@
   "repo": "bytedance/deer-flow",
   "path": "skills/public/chart-visualization/SKILL.md",
   "lic": "MIT",
-  "head": "ef5af203ad024435dc9c93f85f310abac423a777",
-  "date": "2026-12-31",
+  "head": "f25371045639d46b9399c4221a0489c5494b4671",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "chart-visualization",
@@ -341,7 +341,7 @@
   "name": "code-review-and-quality",
   "desc": "Conducts multi-axis code review. Use before merging any change. Use when reviewing code written by yourself, another agent, or a human. Use when you need to assess code quality across multiple dimensions before it enters the main branch. Use when asked to review a diff or a pull request, even when the diff is pasted inline and the review looks quick to do from reading it.",
   "files": 6,
-  "size": 56532
+  "size": 56533
  },
  "code-simplification": {
   "repo": "addyosmani/agent-skills",
@@ -354,20 +354,20 @@
   "name": "code-simplification",
   "desc": "Simplifies code for clarity. Use when refactoring code for clarity without changing behavior. Use when code works but is harder to read, maintain, or extend than it should be. Use when reviewing code that has accumulated unnecessary complexity. Use when asked to simplify, clean up, or reduce the nesting of a function or module that already works, even when the code is pasted inline and nothing else needs to change.",
   "files": 3,
-  "size": 15171
+  "size": 15172
  },
  "codebase-onboarding": {
   "repo": "affaan-m/ECC",
   "path": "pi/core/skills/codebase-onboarding/SKILL.md",
   "lic": "MIT",
-  "head": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e",
-  "date": "2026-12-30",
+  "head": "72d0fe2643fa32c3f985304b926201df52b23c6e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "codebase-onboarding",
   "desc": "Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points, conventions, and a starter CLAUDE.md. Use when joining a new project or setting up Claude Code for the first time in a repo.",
   "files": 3,
-  "size": 9593
+  "size": 9599
  },
  "cold-email": {
   "repo": "coreyhaines31/marketingskills",
@@ -382,7 +382,7 @@
   "name": "cold-email",
   "desc": "\"When the user wants to write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works or why nobody replies: cold emails, follow-ups, sending domains, deliverability, LinkedIn, cadences. Send from secondary domains, verify lists first, turn off open tracking, stop every channel when a prospect replies. No AI tells like 'it's not X, it's Y'. For the list, see prospecting. For lifecycle email, see emails. For call scripts, see sales-enablement.\"",
   "files": 17,
-  "size": 131832
+  "size": 131831
  },
  "contract-review": {
   "repo": "anthropics/knowledge-work-plugins",
@@ -395,7 +395,7 @@
   "name": "contract-review",
   "desc": "> Lightweight NDA, MSA, and vendor contract review for SMBs without legal on staff. Reads contracts from local files, mail attachments (Gmail or M365), a connected file store (Google Drive or M365), or DocuSign envelopes; flags non-standard terms; explains risks in plain English; and outputs a marked-up redline as a separate DOCX. Use when the user says \"review this contract,\" \"what am I signing,\" \"red flags,\" \"flag any concerns,\" \"check the payment terms,\" or uploads/forwards a contract or legal agreement.",
   "files": 8,
-  "size": 35973
+  "size": 35972
  },
  "convert-pdf-to-md": {
   "repo": "github/awesome-copilot",
@@ -408,7 +408,7 @@
   "name": "convert-pdf-to-md",
   "desc": "Converts PDF (.pdf) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .pdf file — even if they don't say \"convert\" or \"markdown\" explicitly. This includes requests to \"read\", \"summarize\", \"review\", \"extract data from\", \"compare\", or \"analyze\" a PDF report, paper, invoice, form, contract, or scanned document. Always run the bundled conversion script to produce Markdown first; do not attempt to parse PDF content directly or write ad-hoc extraction code. Also use this skill for batch requests involving a whole folder of PDF documents. IMPORTANT: When the user references a folder or set of documents containing multiple file types (.pdf, .docx, .xlsx), invoke ALL three sibling skills — convert-pdf-to-md, convert-word-to-md, and convert-excel-to-md — so no file type is silently skipped.",
   "files": 6,
-  "size": 22500
+  "size": 22516
  },
  "copy-editing": {
   "repo": "coreyhaines31/marketingskills",
@@ -421,7 +421,7 @@
   "name": "copy-editing",
   "desc": "When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or change a line in it, without rewriting from scratch. Every edit removes AI tells: 'it's not X, it's Y' reveals, 'no X, no Y, no Z' lists, and sentences that trail into extra comma clauses. A request to fix one line gets a point edit to that line only. For new copy, see copywriting.",
   "files": 7,
-  "size": 49284
+  "size": 49283
  },
  "copywriting": {
   "repo": "coreyhaines31/marketingskills",
@@ -434,20 +434,20 @@
   "name": "copywriting",
   "desc": "When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead with. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for. Claims must be supportable; a declined claim names the evidence that would unlock it. No AI tells like 'it's not X, it's Y' or 'no X, no Y, no Z'. For editing, see copy-editing. For emails, see emails. For the offer, see offers.",
   "files": 7,
-  "size": 73954
+  "size": 73953
  },
  "cuboid-carousel": {
   "repo": "heygen-com/hyperframes",
   "path": "registry/blocks/cuboid-carousel/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "94bbc8d97f8870dcab361821a6e9a3b9d60bc3be",
-  "date": "2026-12-31",
+  "head": "b458ab34d1acc6dd497383ac9dd2ccfca9172247",
+  "date": "2027-01-01",
   "updated": 1,
   "changes": [],
   "name": "cuboid-carousel",
   "desc": "A chain of bevelled cuboids rides a travelling wave as a content carousel. HyperFrames block, 1920×1080, 6.666666666666667s, 40 variables.",
   "files": 13,
-  "size": 1889007
+  "size": 1889003
  },
  "daisyui-colors": {
   "repo": "saadeghi/daisyui",
@@ -460,33 +460,33 @@
   "name": "daisyui-colors",
   "desc": "Color rules that you must use with daisyUI 5",
   "files": 3,
-  "size": 8243
+  "size": 8242
  },
  "data-analysis": {
   "repo": "bytedance/deer-flow",
   "path": "skills/public/data-analysis/SKILL.md",
   "lic": "MIT",
-  "head": "ef5af203ad024435dc9c93f85f310abac423a777",
-  "date": "2026-12-31",
+  "head": "f25371045639d46b9399c4221a0489c5494b4671",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "data-analysis",
   "desc": "Use this skill when the user uploads Excel (.xlsx/.xls) or CSV files and wants to perform data analysis, generate statistics, create summaries, pivot tables, SQL queries, or any form of structured data exploration. Supports multi-sheet Excel workbooks, aggregation, filtering, joins, and exporting results to CSV/JSON/Markdown.",
   "files": 5,
-  "size": 75060
+  "size": 78898
  },
  "data-cleaning": {
   "repo": "genspark-ai/genoffice",
   "path": "skills/recommended/data-cleaning/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "3f26e99824ef9054ede620b407bff3f946551d61",
-  "date": "2026-12-31",
+  "head": "bee95dc63fa643bc4962975a9fde153b3fd2f2aa",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "data-cleaning",
   "desc": "Define cleaning rules, then deduplicate and standardise dirty data into a clean table with a line-by-line cleaning log, delivered as an Excel workbook",
   "files": 5,
-  "size": 22295
+  "size": 22292
  },
  "data-storytelling": {
   "repo": "wshobson/agents",
@@ -499,7 +499,7 @@
   "name": "data-storytelling",
   "desc": "Transform data into compelling narratives using visualization, context, and persuasive structure. Use when presenting analytics to stakeholders, creating data reports, or building executive presentations.",
   "files": 4,
-  "size": 13798
+  "size": 13801
  },
  "design": {
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -512,7 +512,7 @@
   "name": "design",
   "desc": "\"Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or MartLLM AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon design (15 styles, SVG, Gemini 3.1 Pro), social photos (HTML→screenshot, multi-platform). Actions: design logo, create CIP, generate mockups, build slides, design banner, generate icon, create social photos, social media images, brand identity, design system. Platforms: Facebook, Twitter, LinkedIn, YouTube, Instagram, Pinterest, TikTok, Threads, Google Ads.\"",
   "files": 46,
-  "size": 327183
+  "size": 327185
  },
  "design-brief": {
   "repo": "nexu-io/openmotion",
@@ -525,27 +525,27 @@
   "name": "design-brief",
   "desc": "| Parse a structured design brief written in I-Lang protocol format into a concrete design spec. Eliminates ambiguity from vague requests like \"make it professional\" by requiring explicit dimensions: palette, typography, layout, mood, density, and constraints. Trigger keywords: \"design brief\", \"create a design brief\", \"ilang brief\", \"structured brief\".",
   "files": 3,
-  "size": 25455
+  "size": 25452
  },
  "design-critique": {
   "repo": "paperclipai/paperclip",
   "path": "packages/skills-catalog/catalog/optional/product/design-critique/SKILL.md",
   "lic": "MIT",
-  "head": "deeb14df1e256aa040bea3b2319125e76c2e6695",
-  "date": "2026-12-31",
+  "head": "1f72e51b5fdecde69697e86862a6dd61e32b33a2",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "design-critique",
   "desc": "Give a structured product design critique — user job clarity, hierarchy, affordance, error states, accessibility, and consistency — focused on what to change, in what order, and why.",
   "files": 3,
-  "size": 6245
+  "size": 6243
  },
  "design-is": {
   "repo": "thedotmack/claude-mem",
   "path": "plugin/skills/design-is/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "b9458f63f6c20cd17af8c2b42e91dcf98964022b",
-  "date": "2026-12-30",
+  "head": "790093ff8449a213253d6579cb4063cf0d5ddfbf",
+  "date": "2026-12-31",
   "updated": 0,
   "changes": [],
   "name": "design-is",
@@ -564,20 +564,20 @@
   "name": "design-md",
   "desc": "Analyze Stitch projects and synthesize a semantic design system into DESIGN.md files",
   "files": 5,
-  "size": 32126
+  "size": 32121
  },
  "design-qa": {
   "repo": "alirezarezvani/claude-skills",
   "path": "product-team/design-qa/skills/design-qa/SKILL.md",
   "lic": "MIT",
-  "head": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-  "date": "2026-12-03",
+  "head": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "date": "2026-12-31",
   "updated": 0,
   "changes": [],
   "name": "design-qa",
   "desc": "Use when a UI screen, page or component is about to be called done, handed off or shipped, or when generated UI looks generic or half-finished. Gates the rendered result, not the design file - finds controls that do nothing, placeholder copy, removed focus rings, missing loading/empty/error states, low contrast, small targets, hidden focus and broken reflow measured in the real browser, and flags template defaults without blocking on taste.",
   "files": 15,
-  "size": 93812
+  "size": 93951
  },
  "design-space-explore": {
   "repo": "anthropics/claude-plugins-official",
@@ -590,7 +590,7 @@
   "name": "design-space-explore",
   "desc": "\"Generates a batch of CAD variants directly in Autodesk Fusion by applying changed parameters to an engineer's existing model, never designing from scratch and never overwriting the base. Checks first whether the parameters the engineer wants to vary actually drive the model's geometry, and stops rather than generating garbage if they don't. Confirms the variant count with the engineer before generating anything. Captures mass, volume, bounding box and every other model-computed property per variant, and hands the batch off in the shape trade-study-report consumes — it does not run analysis itself. Use when someone says \\\"explore the design space,\\\" \\\"generate variants,\\\" \\\"try different wall thicknesses,\\\" \\\"run a parameter sweep,\\\" or \\\"vary this and see what happens.\\\"\"",
   "files": 7,
-  "size": 49703
+  "size": 49702
  },
  "design-system": {
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -603,7 +603,7 @@
   "name": "design-system",
   "desc": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.",
   "files": 36,
-  "size": 208641
+  "size": 208643
  },
  "design-system-patterns": {
   "repo": "wshobson/agents",
@@ -616,7 +616,7 @@
   "name": "design-system-patterns",
   "desc": "Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. Use when creating design tokens, implementing theme switching, building component libraries, or establishing design system foundations.",
   "files": 7,
-  "size": 49870
+  "size": 49873
  },
  "diagnosing-bugs": {
   "repo": "mattpocock/skills",
@@ -629,14 +629,14 @@
   "name": "diagnosing-bugs",
   "desc": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
   "files": 5,
-  "size": 11441
+  "size": 11442
  },
  "diagram-design": {
   "repo": "cathrynlavery/diagram-design",
   "path": "skills/diagram-design/SKILL.md",
   "lic": "MIT",
-  "head": "faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f",
-  "date": "2026-12-30",
+  "head": "d11bed3ec1e1da14d7c35999b493090a4f28f69a",
+  "date": "2026-12-31",
   "updated": 0,
   "changes": [
    "168 extra example pages left out (dark, full and animated copies) to keep the file small"
@@ -644,14 +644,14 @@
   "name": "diagram-design",
   "desc": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid (punch card), heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with interactive maps, .drawio/Mermaid/.excalidraw/PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding.",
   "files": 189,
-  "size": 3260182
+  "size": 3260785
  },
  "diagram-maker": {
   "repo": "openclaw/openclaw",
   "path": "skills/diagram-maker/SKILL.md",
   "lic": "MIT",
-  "head": "a718ed61110e86c73aea1aacb1c7d079fb997449",
-  "date": "2026-12-31",
+  "head": "752b720acd311b9dc7ff0b0984e8a7091502c217",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "diagram-maker",
@@ -670,7 +670,7 @@
   "name": "docx",
   "desc": "\"Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.\"",
   "files": 62,
-  "size": 1166421
+  "size": 1166420
  },
  "draft-response": {
   "repo": "anthropics/knowledge-work-plugins",
@@ -683,7 +683,7 @@
   "name": "draft-response",
   "desc": "Draft a professional customer-facing response tailored to the situation and relationship. Use when answering a product question, responding to an escalation or outage, delivering bad news like a delay or won't-fix, declining a feature request, or replying to a billing issue.",
   "files": 3,
-  "size": 26504
+  "size": 26503
  },
  "emails": {
   "repo": "coreyhaines31/marketingskills",
@@ -696,14 +696,14 @@
   "name": "emails",
   "desc": "\"When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms.\"",
   "files": 8,
-  "size": 49518
+  "size": 49517
  },
  "evidence-research": {
   "repo": "bytedance/deer-flow",
   "path": "skills/public/deep-research/SKILL.md",
   "lic": "MIT",
-  "head": "0bed5c23514b10f200db36fd8fc5b15b9f51a842",
-  "date": "2026-12-31",
+  "head": "f25371045639d46b9399c4221a0489c5494b4671",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [
    "name or description line adjusted so Claude accepts the file",
@@ -711,8 +711,8 @@
   ],
   "name": "evidence-research",
   "desc": "Use for substantial investigations needing current evidence, source comparison, or synthesis across several dimensions. Scale research to the question and requested depth.",
-  "files": 3,
-  "size": 10803
+  "files": 5,
+  "size": 19069
  },
  "excalidraw-diagram-generator": {
   "repo": "github/awesome-copilot",
@@ -725,59 +725,59 @@
   "name": "excalidraw-diagram-generator",
   "desc": "Generate Excalidraw diagrams from natural language descriptions. Use when asked to \"create a diagram\", \"make a flowchart\", \"visualize a process\", \"draw a system architecture\", \"create a mind map\", or \"generate an Excalidraw file\". Supports flowcharts, relationship diagrams, mind maps, and system architecture diagrams. Outputs .excalidraw JSON files that can be opened directly in Excalidraw.",
   "files": 18,
-  "size": 146021
+  "size": 146037
  },
  "executive-deck": {
   "repo": "genspark-ai/genoffice",
   "path": "skills/recommended/executive-deck/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "3f26e99824ef9054ede620b407bff3f946551d61",
-  "date": "2026-12-31",
+  "head": "bee95dc63fa643bc4962975a9fde153b3fd2f2aa",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "executive-deck",
   "desc": "Build a reporting or executive presentation where every slide title states a conclusion and the deck follows a pyramid, answer-first structure. Use when the user asks for a management update, board deck, status report, business review or a presentation that argues for a decision, including turning a document into slides.",
   "files": 5,
-  "size": 22305
+  "size": 22302
  },
  "explainer-video": {
   "repo": "doorlessai/explainer-video",
   "path": "skills/explainer-video/SKILL.md",
   "lic": "MIT",
-  "head": "204b6bec0b8b6e8050a1fccdfd36e2de9a115537",
-  "date": "2026-12-31",
+  "head": "ec2b64028ac3716a5dda559dec6551c40c164ba5",
+  "date": "2027-01-01",
   "updated": 1,
   "changes": [],
   "name": "explainer-video",
   "desc": ">- Replicate the visual styles of 100+ iconic YouTube 3D & animation channels including Vox, Kurzgesagt, Fern, 3Blue1Brown, Johnny Harris, LEMMiNO, Branch Education, OverSimplified, TED-Ed, Hoog and MetaBallStudios in pure Three.js and Canvas code at $0 AI generation cost. Choose from 133 deterministic templates across 8 categories, including 33 developer 3D launch styles, CLI demos and Shorts. Use for youtube-animation, 3d-explainer videos, faceless documentaries, motion graphics, maps, SaaS product launches and open-source project reels. Also use for standalone thumbnails or cover images (缩略图、视频封面), editable text, hook variants, and horizontal or vertical cover art. Render 1080p MP4 in 16:9 or 9:16 with neural TTS, captions, Foley, -14 LUFS mastering and automated dual-aspect readcheck QA.",
   "files": 13,
-  "size": 98854
+  "size": 98855
  },
  "ffmpeg-skill": {
   "repo": "kajisho5/ffmpeg-skill",
   "path": "skills/ffmpeg-skill/SKILL.md",
   "lic": "MIT",
-  "head": "fbbb81e3ad41656511230c18818bbe4381b5e76a",
+  "head": "14b739e1129f99ee3afa00005a1bdce264ba1fad",
   "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "ffmpeg-skill",
   "desc": "Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that follows a face, captions and subtitle files (from a file or from the speech), text, music, noise and hum removal, loudness, speed, chapters, GIF, thumbnail, smaller files - and turns a talk into a finished short. Use for any request about a video or audio file.",
   "files": 3,
-  "size": 18781
+  "size": 18358
  },
  "figma": {
   "repo": "heygen-com/hyperframes",
   "path": "skills/figma/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "94bbc8d97f8870dcab361821a6e9a3b9d60bc3be",
-  "date": "2026-12-31",
+  "head": "b458ab34d1acc6dd497383ac9dd2ccfca9172247",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "figma",
   "desc": "Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states, not slides), shaders and connector-assisted motion. Use when the person asks to use a Figma design, frame, logo or brand in a video; a bare figma.com link is not that ask.",
   "files": 6,
-  "size": 25967
+  "size": 25963
  },
  "figma-designer": {
   "repo": "elayadesign/ai-design-skills",
@@ -790,7 +790,7 @@
   "name": "figma-designer",
   "desc": "\"Design inside Figma the way this designer does: real variables, text styles, auto layout and components, on a fixed visual system (Tailwind type and radius scale, spacing tokens, two-layer color tokens, button and state rules). Use this skill whenever you create, edit or review anything in a Figma file through the Figma MCP: screens, landing pages, components, mockups, design systems, tokens, or any UI. Use it even when the user doesn't name the skill and only says things like 'design a page in Figma', 'make a button component', 'mock this up' or shares a figma.com link. Load it before writing any use_figma code.\"",
   "files": 3,
-  "size": 23429
+  "size": 23423
  },
  "file-conversion": {
   "repo": "wshobson/agents",
@@ -803,33 +803,33 @@
   "name": "file-conversion",
   "desc": "Use when the user needs a local file converted between common image, audio, video, document, or data formats. Select installed tools, preserve originals, and verify the output.",
   "files": 3,
-  "size": 9550
+  "size": 9553
  },
  "first-reader": {
   "repo": "Shubhamsaboo/awesome-llm-apps",
   "path": "agent_skills/first-reader/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "008866d104a8ea35fad6f57e3f7c6d03bf67e038",
-  "date": "2026-12-30",
+  "head": "385b2a0deaaea249b872debd0f90956a1bc3b8c9",
+  "date": "2026-12-31",
   "updated": 2,
   "changes": [],
   "name": "first-reader",
   "desc": "Beta readers for any draft, run by simulating how a real reader experiences it, moment by moment. A skim gate, a no-lookahead timed read producing an attention transcript with quit points, a recall test of what a reader remembers the next day, and a trust ledger of the implied author. Use when the user asks for a beta read, beta readers, test readers, human review, reader review, to read something like a human, to be a first reader, whether a piece holds attention or will actually get read, for a quick read of whether a busy skimmer would even open a post, what readers will remember or take away tomorrow, where readers stop reading or bounce, or why a draft still feels off or hollow after anti-slop or humanizer edits. Final gate before publishing; reports where the reading broke; never rewrites.",
   "files": 15,
-  "size": 134085
+  "size": 134405
  },
  "flashcard-deck": {
   "repo": "HKUDS/DeepTutor",
   "path": "eduhub/skills/registry.official.deeptutor/flashcard-deck/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "514d192bbfa519726a69214016abbd80fce349e9",
-  "date": "2026-12-29",
+  "head": "17cedeca45733c339b808819eb1f720ad6f00e72",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "flashcard-deck",
   "desc": "Turn notes, a chapter, or a topic into spaced-repetition flashcards (Q/A and cloze deletions) ready to study or import into Anki. Use when the user wants to memorize, review, \"make flashcards\", or drill facts and definitions.",
   "files": 4,
-  "size": 14552
+  "size": 14572
  },
  "frontend-design": {
   "repo": "anthropics/skills",
@@ -842,20 +842,20 @@
   "name": "frontend-design",
   "desc": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
   "files": 3,
-  "size": 19849
+  "size": 19848
  },
  "frontend-design-direction": {
   "repo": "affaan-m/ECC",
   "path": "skills/frontend-design-direction/SKILL.md",
   "lic": "MIT",
-  "head": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e",
-  "date": "2026-12-30",
+  "head": "72d0fe2643fa32c3f985304b926201df52b23c6e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "frontend-design-direction",
   "desc": "Set an ECC-specific frontend design direction for production UI work. Use when building or improving websites, dashboards, applications, components, landing pages, visual tools, or any web UI that needs stronger product-specific design judgment.",
   "files": 4,
-  "size": 13897
+  "size": 13903
  },
  "frontend-slides": {
   "repo": "zarazhangrui/frontend-slides",
@@ -870,14 +870,14 @@
   "name": "frontend-slides",
   "desc": "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices.",
   "files": 81,
-  "size": 1748468
+  "size": 1748466
  },
  "frontend-slides-ecc": {
   "repo": "affaan-m/ECC",
   "path": "plugins/devin/skills/frontend-slides/SKILL.md",
   "lic": "MIT",
-  "head": "e9d7b7fea1f123b175ae11730b3ddb9af27930d9",
-  "date": "2026-12-31",
+  "head": "72d0fe2643fa32c3f985304b926201df52b23c6e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [
    "renamed from frontend-slides, because another skill has the same name"
@@ -885,7 +885,7 @@
   "name": "frontend-slides-ecc",
   "desc": "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices.",
   "files": 9,
-  "size": 55494
+  "size": 55500
  },
  "frontend-ui-engineering": {
   "repo": "addyosmani/agent-skills",
@@ -898,7 +898,7 @@
   "name": "frontend-ui-engineering",
   "desc": "Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces and pages, creating components, implementing layouts, meeting WCAG accessibility requirements, managing state, or when the output needs to look and feel production-quality rather than AI-generated.",
   "files": 4,
-  "size": 19837
+  "size": 19838
  },
  "git-guardrails": {
   "repo": "mattpocock/skills",
@@ -913,7 +913,7 @@
   "name": "git-guardrails",
   "desc": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
   "files": 5,
-  "size": 4376
+  "size": 4377
  },
  "grilling": {
   "repo": "mattpocock/skills",
@@ -926,7 +926,7 @@
   "name": "grilling",
   "desc": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
   "files": 4,
-  "size": 3379
+  "size": 3380
  },
  "gsap-core": {
   "repo": "greensock/gsap-skills",
@@ -954,7 +954,7 @@
   "name": "hallmark",
   "desc": "\"Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign PATH`.\"",
   "files": 188,
-  "size": 7080119
+  "size": 7080133
  },
  "handoff": {
   "repo": "mattpocock/skills",
@@ -967,20 +967,20 @@
   "name": "handoff",
   "desc": "Compact the current conversation into a handoff document for another agent to pick up.",
   "files": 4,
-  "size": 2620
+  "size": 2621
  },
  "heroui-theming": {
   "repo": "heroui-inc/heroui",
   "path": "skills/heroui-theming/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "d7522a59386b692cd60231b0b7edbed65f5dd29d",
-  "date": "2026-12-30",
+  "head": "a1370f4e8944724e7a99f30bd7b5e1ddd0c5ad39",
+  "date": "2026-12-31",
   "updated": 1,
   "changes": [],
   "name": "heroui-theming",
   "desc": "\"Globally customize HeroUI v3 and author complete custom themes with CSS only. Use when restyling HeroUI components app-wide, changing design tokens (colors, radius, shadows, fields), overriding BEM component classes, adding variants, creating a named light/dark theme, or using @heroui/styles on plain HTML and non-React frameworks. Keywords: HeroUI theme, theming, custom theme, design tokens, CSS variables, oklch, BEM, data-theme, dark mode, @heroui/styles, global styles.\"",
   "files": 10,
-  "size": 138687
+  "size": 138683
  },
  "hiring-scorecard": {
   "repo": "OneWave-AI/claude-skills",
@@ -1006,7 +1006,7 @@
   "name": "huashu-motion",
   "desc": "\"Motion graphics, launch videos and explainers as editable code. A director picks the motion language for your product; you point at frames to change them. 动画、发布片、解说视频，指着画面改。\"",
   "files": 49,
-  "size": 319123
+  "size": 319119
  },
  "humanizer": {
   "repo": "blader/humanizer",
@@ -1019,7 +1019,7 @@
   "name": "humanizer",
   "desc": "| Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler.",
   "files": 7,
-  "size": 36375
+  "size": 36378
  },
  "i-have-adhd": {
   "repo": "ayghri/i-have-adhd",
@@ -1048,14 +1048,14 @@
   "name": "ig-carousel",
   "desc": ">- Build an Instagram carousel - the cover that earns the swipe, slide-by-slide copy, and the 1080x1350 files to upload. Use when the user says \"carousel\", \"slides\", \"swipe post\", \"turn this into a carousel\", or has a list-shaped or step-shaped idea that would die as a single image.",
   "files": 3,
-  "size": 5458
+  "size": 5459
  },
  "impeccable": {
   "repo": "pbakaus/impeccable",
   "path": ".claude/skills/impeccable/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
-  "date": "2026-12-29",
+  "head": "b6ac55db8e4d880695f2a5f03dc39e9facf0e839",
+  "date": "2027-01-01",
   "updated": 33,
   "changes": [
    "name or description line adjusted so Claude accepts the file"
@@ -1063,7 +1063,7 @@
   "name": "impeccable",
   "desc": "\"Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.\"",
   "files": 65,
-  "size": 2235437
+  "size": 2236818
  },
  "internal-comms": {
   "repo": "anthropics/skills",
@@ -1076,7 +1076,7 @@
   "name": "internal-comms",
   "desc": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).",
   "files": 7,
-  "size": 22676
+  "size": 22675
  },
  "json-render-shadcn": {
   "repo": "vercel-labs/json-render",
@@ -1115,33 +1115,33 @@
   "name": "launch",
   "desc": "\"When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes. For marketing after launch, see marketing-ideas. For the offer, see offers.\"",
   "files": 7,
-  "size": 40679
+  "size": 40678
  },
  "learn-taste": {
   "repo": "emilkowalski/skills",
   "path": "skills/learn-taste/SKILL.md",
   "lic": "MIT",
-  "head": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
-  "date": "2026-12-27",
+  "head": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "learn-taste",
   "desc": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
   "files": 3,
-  "size": 10687
+  "size": 10688
  },
  "linkedin-content": {
   "repo": "alirezarezvani/claude-skills",
   "path": "marketing/linkedin/skills/linkedin-content/SKILL.md",
   "lic": "MIT",
-  "head": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-  "date": "2026-12-03",
+  "head": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "date": "2026-12-31",
   "updated": 0,
   "changes": [],
   "name": "linkedin-content",
   "desc": "\"Write, edit or review a LinkedIn post: story, how-to, carousel, video script or poll. Use whenever the user wants a LinkedIn post, asks if their draft is good, or wants a blog or talk turned into posts.\"",
   "files": 12,
-  "size": 78549
+  "size": 80377
  },
  "literature-review": {
   "repo": "K-Dense-AI/scientific-agent-skills",
@@ -1154,40 +1154,40 @@
   "name": "literature-review",
   "desc": "Conducts systematic, scoping, and narrative literature reviews using PubMed, arXiv, bioRxiv, Semantic Scholar, and other appropriate sources. Use for research synthesis, reproducible literature searches, screening, citation checking, or preparing Markdown and PDF reviews. Tracks search coverage, records versus studies, and evidence limitations; supports meta-analysis planning but does not supply a meta-analysis engine.",
   "files": 14,
-  "size": 132887
+  "size": 132884
  },
  "make-interfaces-feel-better": {
   "repo": "affaan-m/ECC",
   "path": "pi/core/skills/make-interfaces-feel-better/SKILL.md",
   "lic": "MIT",
-  "head": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e",
-  "date": "2026-12-30",
+  "head": "72d0fe2643fa32c3f985304b926201df52b23c6e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "make-interfaces-feel-better",
   "desc": "Apply concrete design-engineering details that make interfaces feel polished. Use when reviewing or improving UI spacing, typography, borders, shadows, motion, hit areas, icons, text wrapping, and interaction states.",
   "files": 3,
-  "size": 6169
+  "size": 6175
  },
  "manim-video": {
   "repo": "affaan-m/ECC",
   "path": "skills/manim-video/SKILL.md",
   "lic": "MIT",
-  "head": "e9d7b7fea1f123b175ae11730b3ddb9af27930d9",
-  "date": "2026-12-31",
+  "head": "72d0fe2643fa32c3f985304b926201df52b23c6e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "manim-video",
   "desc": "Build reusable Manim explainers for technical concepts, graphs, system diagrams, and product walkthroughs, then hand off to the wider ECC video stack if needed. Use when the user wants a clean animated explainer rather than a generic talking-head script.",
   "files": 4,
-  "size": 7137
+  "size": 7143
  },
  "markdown-brand-setup": {
   "repo": "alirezarezvani/claude-skills",
   "path": "markdown-html/skills/design-system/SKILL.md",
   "lic": "MIT",
-  "head": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-  "date": "2026-12-03",
+  "head": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "date": "2026-12-31",
   "updated": 0,
   "changes": [
    "name or description line adjusted so Claude accepts the file",
@@ -1196,20 +1196,20 @@
   "name": "markdown-brand-setup",
   "desc": "\"Use when setting up brand settings before the first markdown-to-HTML conversion, or changing them. Runs a 10-question onboarding with onboard.py (colors, fonts, style, TOC) and refuses palettes that fail WCAG AA via brand_palette_validator.py.\"",
   "files": 10,
-  "size": 58322
+  "size": 58323
  },
  "marketing-campaign": {
   "repo": "affaan-m/ECC",
   "path": "skills/marketing-campaign/SKILL.md",
   "lic": "MIT",
-  "head": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e",
-  "date": "2026-12-30",
+  "head": "72d0fe2643fa32c3f985304b926201df52b23c6e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "marketing-campaign",
   "desc": "End-to-end marketing campaign planning and execution. Covers audience research, positioning, campaign angle definition, landing page copy, email sequences, social posts, ad copy, short-form video scripts, and content calendars. Use as the orchestration layer for multi-channel product launches. Use when planning or executing a multi-channel product launch, or producing landing page, email, social, or ad copy.",
   "files": 3,
-  "size": 6641
+  "size": 6647
  },
  "marketing-plan": {
   "repo": "coreyhaines31/marketingskills",
@@ -1222,14 +1222,14 @@
   "name": "marketing-plan",
   "desc": "\"When the user wants a full marketing or go-to-market plan for a client, an advised company, or their own product, or asks how to sequence or prioritize several initiatives with a fixed team and budget: channels, budget, team, goals across AARRR, market sizing. For positioning first, see product-marketing. For ideas only, see marketing-ideas.\"",
   "files": 18,
-  "size": 289069
+  "size": 289068
  },
  "material-ui-styling": {
   "repo": "mui/material-ui",
   "path": "skills/material-ui-styling/SKILL.md",
   "lic": "MIT",
-  "head": "be2fff4c6cfe902a3a95b77847f321eaf5b1f867",
-  "date": "2026-12-30",
+  "head": "173c90eaac4cb7741d2485c38cef7c96fa3f4b0e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "material-ui-styling",
@@ -1241,8 +1241,8 @@
   "repo": "mui/material-ui",
   "path": "skills/material-ui-tailwind/SKILL.md",
   "lic": "MIT",
-  "head": "be2fff4c6cfe902a3a95b77847f321eaf5b1f867",
-  "date": "2026-12-30",
+  "head": "173c90eaac4cb7741d2485c38cef7c96fa3f4b0e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "material-ui-tailwind",
@@ -1261,27 +1261,27 @@
   "name": "mcp-builder",
   "desc": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
   "files": 12,
-  "size": 159436
+  "size": 159435
  },
  "meeting-minutes": {
   "repo": "genspark-ai/genoffice",
   "path": "skills/recommended/meeting-minutes/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "3f26e99824ef9054ede620b407bff3f946551d61",
-  "date": "2026-12-31",
+  "head": "bee95dc63fa643bc4962975a9fde153b3fd2f2aa",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "meeting-minutes",
   "desc": "Turn a transcript, chat log or loose notes into structured meeting minutes with decisions and action items, delivered as a Word document",
   "files": 5,
-  "size": 21637
+  "size": 21634
  },
  "nano-pdf": {
   "repo": "openclaw/openclaw",
   "path": "skills/nano-pdf/SKILL.md",
   "lic": "MIT",
-  "head": "a718ed61110e86c73aea1aacb1c7d079fb997449",
-  "date": "2026-12-31",
+  "head": "752b720acd311b9dc7ff0b0984e8a7091502c217",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "nano-pdf",
@@ -1300,20 +1300,20 @@
   "name": "newsworthiness-check",
   "desc": "\"Score whether a news event is worth newsjacking, or whether a user's pitch idea is actually newsworthy to journalists. Uses calibrated anchors, hard anti-inflation rules, standing checks, timing windows, and brand-safety kill switches.\"",
   "files": 3,
-  "size": 22172
+  "size": 22174
  },
  "notary": {
   "repo": "Shubhamsaboo/awesome-llm-apps",
   "path": "agent_skills/notary/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "62dad4a76f8167589955324128a0ede796626cd1",
+  "head": "385b2a0deaaea249b872debd0f90956a1bc3b8c9",
   "date": "2026-12-31",
   "updated": 0,
   "changes": [],
   "name": "notary",
   "desc": "Makes every number in a report traceable. Before stating results, metrics, counts, timings or any other figure, the agent writes a receipt for each one (the file and exact quote, the logged command output, the calculation, or the user's words) and a checker verifies them against the real files and tool output. Unmeasured values are written N/A, never 0. Use when reporting experiment results, benchmarks, metrics, data analysis, test counts, costs or any summary full of numbers, and when the user says \"notary\", \"receipts\", \"show your sources\", \"where does this number come from\", \"don't make up numbers\".",
   "files": 5,
-  "size": 46333
+  "size": 46334
  },
  "notebooklm": {
   "repo": "teng-lin/notebooklm-py",
@@ -1354,7 +1354,7 @@
   "name": "pdf",
   "desc": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
   "files": 13,
-  "size": 68864
+  "size": 68863
  },
  "penpot-uiux-design": {
   "repo": "github/awesome-copilot",
@@ -1367,7 +1367,7 @@
   "name": "penpot-uiux-design",
   "desc": "'Comprehensive guide for creating professional UI/UX designs in Penpot using MCP tools. Use this skill when: (1) Creating new UI/UX designs for web, mobile, or desktop applications, (2) Building design systems with components and tokens, (3) Designing dashboards, forms, navigation, or landing pages, (4) Applying accessibility standards and best practices, (5) Following platform guidelines (iOS, Android, Material Design), (6) Reviewing or improving existing Penpot designs for usability. Triggers: \"design a UI\", \"create interface\", \"build layout\", \"design dashboard\", \"create form\", \"design landing page\", \"make it accessible\", \"design system\", \"component library\".'",
   "files": 7,
-  "size": 51959
+  "size": 51975
  },
  "photo-lighting": {
   "repo": "Vellmarch/photo-lighting",
@@ -1394,7 +1394,7 @@
   "name": "ponytail",
   "desc": "\"Lazy senior dev mode for any coding task: the smallest change that fully solves it, and a reply a busy human understands in one read.\"",
   "files": 3,
-  "size": 4622
+  "size": 4623
  },
  "ponytail-audit": {
   "repo": "DietrichGebert/ponytail",
@@ -1407,7 +1407,7 @@
   "name": "ponytail-audit",
   "desc": "\"Quality audit of the whole repo: bugs, security, real load, missing tests, speed, and what to delete. Most important first.\"",
   "files": 3,
-  "size": 6617
+  "size": 6618
  },
  "pptx": {
   "repo": "anthropics/skills",
@@ -1420,7 +1420,7 @@
   "name": "pptx",
   "desc": "\"Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates (.potx), layouts, speaker notes, or comments. Trigger whenever the user mentions \\\"deck,\\\" \\\"slides,\\\" \\\"presentation,\\\" or references a .pptx or .potx filename, regardless of what they plan to do with the content afterward. If a .pptx or .potx file needs to be opened, created, or touched, use this skill.\"",
   "files": 59,
-  "size": 1199924
+  "size": 1199923
  },
  "premium-frontend-ui": {
   "repo": "github/awesome-copilot",
@@ -1433,7 +1433,7 @@
   "name": "premium-frontend-ui",
   "desc": "'A comprehensive guide for GitHub Copilot to craft immersive, high-performance web experiences with advanced motion, typography, and architectural craftsmanship.'",
   "files": 3,
-  "size": 8534
+  "size": 8550
  },
  "pricing-page": {
   "repo": "MengTo/Skills",
@@ -1446,20 +1446,20 @@
   "name": "pricing-page",
   "desc": "Use when designing or rewriting a high-converting SaaS pricing page (structure, plan design, copywriting, SEO/AEO, FAQs, layout patterns, experiments). Includes checklists, templates, and common pitfalls.",
   "files": 7,
-  "size": 80672
+  "size": 80673
  },
  "project-graveyard": {
   "repo": "Shubhamsaboo/awesome-llm-apps",
   "path": "agent_skills/project-graveyard/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "62dad4a76f8167589955324128a0ede796626cd1",
+  "head": "385b2a0deaaea249b872debd0f90956a1bc3b8c9",
   "date": "2026-12-31",
   "updated": 0,
   "changes": [],
   "name": "project-graveyard",
   "desc": "Scans the developer's machine for dead side projects, autopsies each one from its git history (died at the payments wall, killed by a newer project, finished but never shipped), surfaces their personal death patterns, and picks the corpse most worth resurrecting — then helps ship it. Use when the user mentions abandoned, unfinished, or old side projects, asks \"what should I finish\", wants to revive or resurrect a project, says \"run the graveyard\", wonders why they never finish anything, or is about to start a new project that sounds like one they already built. Runs entirely locally.",
   "files": 6,
-  "size": 62934
+  "size": 62935
  },
  "project-md-writer": {
   "repo": "luongnv89/claude-howto",
@@ -1495,27 +1495,27 @@
   "repo": "emilkowalski/skills",
   "path": "skills/prototype/SKILL.md",
   "lic": "MIT",
-  "head": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
-  "date": "2026-12-27",
+  "head": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "prototype",
   "desc": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.",
   "files": 4,
-  "size": 17181
+  "size": 17182
  },
  "scope-creep-detector": {
   "repo": "Shubhamsaboo/awesome-llm-apps",
   "path": "agent_skills/scope-creep-detector/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "62dad4a76f8167589955324128a0ede796626cd1",
+  "head": "385b2a0deaaea249b872debd0f90956a1bc3b8c9",
   "date": "2026-12-31",
   "updated": 0,
   "changes": [],
   "name": "scope-creep-detector",
   "desc": "Analyzes git diffs against a stated intent to detect scope creep, unrelated files, broad pull requests, changes that grew beyond a fix, dependency additions, public API renames, config or CI edits, oversized hunks, and formatting-only files. Use when the user asks whether a change grew beyond the fix, a PR is too broad, or what unrelated stuff they touched, and wants keep, split, or justify guidance. Operates locally and offline.",
   "files": 6,
-  "size": 48904
+  "size": 48905
  },
  "scroll-website": {
   "repo": "Vellmarch/scroll-website",
@@ -1570,14 +1570,14 @@
   "name": "seo-audit",
   "desc": "\"When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo.\"",
   "files": 13,
-  "size": 90861
+  "size": 90860
  },
  "seo-geo": {
   "repo": "AgriciDaniel/claude-seo",
   "path": "skills/seo-geo/SKILL.md",
   "lic": "MIT",
-  "head": "63e1a5905c709e2149f0143d6c29b67892baa140",
-  "date": "2026-12-24",
+  "head": "16d479239eaa83f1e2da6a2c8ad088f673c7a280",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [
    "settings lines that Claude does not accept removed"
@@ -1591,8 +1591,8 @@
   "repo": "AgriciDaniel/claude-seo",
   "path": "skills/seo-local/SKILL.md",
   "lic": "MIT",
-  "head": "63e1a5905c709e2149f0143d6c29b67892baa140",
-  "date": "2026-12-24",
+  "head": "16d479239eaa83f1e2da6a2c8ad088f673c7a280",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [
    "settings lines that Claude does not accept removed"
@@ -1606,34 +1606,34 @@
   "repo": "shadcn-ui/ui",
   "path": "skills/shadcn/SKILL.md",
   "lic": "MIT",
-  "head": "00d00f6a6c64c5854dcfa5be1351d9f00c57383c",
-  "date": "2026-12-29",
+  "head": "8e277dbcc3cb2753c3f0354455338f68443e63f8",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "shadcn",
   "desc": "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", \"switch to --preset\", and for building a design system or applying a DESIGN.md or brand spec to shadcn/ui, including with UI SDK (`--base ui-sdk`).",
   "files": 24,
-  "size": 174665
+  "size": 174662
  },
  "shade-use-primitives": {
   "repo": "TryGhost/Ghost",
   "path": "clients/shade/skills/shade-use-primitives/SKILL.md",
   "lic": "MIT",
-  "head": "91417d99600678185d2fab14d9fcfe91756871c7",
-  "date": "2026-12-31",
+  "head": "97de5d4c2ff5a0d3d849f39dc023d153007363c3",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "shade-use-primitives",
   "desc": "Lay out Ghost UI with Shade's layout primitives. Use when laying out a screen, section or row, or when spacing, aligning, stacking or wrapping elements.",
   "files": 3,
-  "size": 3045
+  "size": 3042
  },
  "simplified-english": {
   "repo": "paperclipai/paperclip",
   "path": "packages/skills-catalog/catalog/optional/content/simplified-english/SKILL.md",
   "lic": "MIT",
-  "head": "6ae6efa5fa51bbe023a5fbffdfd9921c56f426f8",
-  "date": "2026-12-31",
+  "head": "1f72e51b5fdecde69697e86862a6dd61e32b33a2",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [
    "settings lines that Claude does not accept removed"
@@ -1641,7 +1641,7 @@
   "name": "simplified-english",
   "desc": "Write user-facing comments, plans, and documents in ASD-STE100 Simplified Technical English — short, unambiguous sentences with approved words and one meaning each — so readers understand them the first time.",
   "files": 3,
-  "size": 2845
+  "size": 2843
  },
  "skill-creator": {
   "repo": "anthropics/skills",
@@ -1654,7 +1654,7 @@
   "name": "skill-creator",
   "desc": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
   "files": 19,
-  "size": 225273
+  "size": 225272
  },
  "skill-inspector": {
   "repo": "NVIDIA/SkillSpector",
@@ -1680,20 +1680,20 @@
   "name": "slack-gif-creator",
   "desc": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack.\"",
   "files": 8,
-  "size": 43986
+  "size": 43985
  },
  "socratic-tutor": {
   "repo": "HKUDS/DeepTutor",
   "path": "eduhub/skills/registry.official.deeptutor/socratic-tutor/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "514d192bbfa519726a69214016abbd80fce349e9",
-  "date": "2026-12-29",
+  "head": "17cedeca45733c339b808819eb1f720ad6f00e72",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "socratic-tutor",
   "desc": "Teach by asking guiding questions instead of handing over answers. Use when a learner asks you to explain or solve something and the goal is understanding, not just the result — homework help, concept doubts, \"walk me through it\".",
   "files": 4,
-  "size": 14667
+  "size": 14687
  },
  "socratic-tutor-jane-street": {
   "repo": "janestreet/agent_skills",
@@ -1708,20 +1708,20 @@
   "name": "socratic-tutor-jane-street",
   "desc": "Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diagnostic placement, a skill map with levels 0-5, spaced review, and a final assessment. Trigger phrases: 'teach me', 'tutor me', 'quiz me', 'drill me', 'help me master'. Not for one-off 'explain X' or 'what is X' questions.",
   "files": 3,
-  "size": 6738
+  "size": 6739
  },
  "sop-writer": {
   "repo": "genspark-ai/genoffice",
   "path": "skills/recommended/sop-writer/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "3f26e99824ef9054ede620b407bff3f946551d61",
-  "date": "2026-12-31",
+  "head": "bee95dc63fa643bc4962975a9fde153b3fd2f2aa",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "sop-writer",
   "desc": "Turn existing practice into an SOP or policy document with roles, steps, checkpoints, exception handling and version history, delivered as a Word document",
   "files": 5,
-  "size": 22425
+  "size": 22422
  },
  "statistical-analysis": {
   "repo": "K-Dense-AI/scientific-agent-skills",
@@ -1734,20 +1734,20 @@
   "name": "statistical-analysis",
   "desc": "Guided statistical analysis for research data - test selection, assumption checking, effect sizes, power analysis, Bayesian alternatives, and APA-formatted reporting. Use whenever a user wants to compare groups, test a hypothesis, analyze experimental or survey data, check statistical assumptions, compute required sample sizes, or write up results - even if they never name a specific test. Covers t-tests, ANOVA, chi-square, correlation, regression, non-parametric and Bayesian methods. For low-level model APIs, see the statsmodels and pymc skills.",
   "files": 9,
-  "size": 121882
+  "size": 121879
  },
  "steve-jobs-design-review": {
   "repo": "wondelai/skills",
   "path": "plugins/ux-design/skills/steve-jobs-design-review/SKILL.md",
   "lic": "MIT",
-  "head": "cb46751d664d186b3137c5401e196e177b1401f1",
-  "date": "2026-12-30",
+  "head": "b42b7c3fe20682c33d7153d81cfb7eb880394479",
+  "date": "2026-12-31",
   "updated": 0,
   "changes": [],
   "name": "steve-jobs-design-review",
   "desc": "'Load before you judge whether a product, design or roadmap is good enough, give a blunt design review or choose which features to cut, even when given all the facts. Use for \"is this good enough to ship?\" or \"what would Steve Jobs do?\". To list usability problems: ux-heuristics.'",
   "files": 8,
-  "size": 85018
+  "size": 84950
  },
  "stop-slop": {
   "repo": "hardikpandya/stop-slop",
@@ -1760,7 +1760,7 @@
   "name": "stop-slop",
   "desc": "Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells.",
   "files": 6,
-  "size": 13811
+  "size": 13812
  },
  "survey-design": {
   "repo": "phuryn/pm-skills",
@@ -1773,7 +1773,7 @@
   "name": "survey-design",
   "desc": "Writing or reviewing a survey or questionnaire: customer feedback, NPS, CSAT, CES, pricing, market research, an in-app survey. Starts from the decision, asks about facts, pilots it, and reports the sample honestly.",
   "files": 3,
-  "size": 9883
+  "size": 9889
  },
  "systematic-debugging": {
   "repo": "obra/superpowers",
@@ -1786,7 +1786,7 @@
   "name": "systematic-debugging",
   "desc": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
   "files": 8,
-  "size": 30598
+  "size": 30607
  },
  "talking-video-3d": {
   "repo": "Vellmarch/talking-video-3d",
@@ -1891,7 +1891,7 @@
   "name": "teach",
   "desc": "Teach the user a new skill or concept, within this workspace.",
   "files": 7,
-  "size": 17374
+  "size": 17375
  },
  "test-driven-development": {
   "repo": "obra/superpowers",
@@ -1904,7 +1904,7 @@
   "name": "test-driven-development",
   "desc": "Use when implementing any feature or bugfix, before writing implementation code",
   "files": 4,
-  "size": 19203
+  "size": 19212
  },
  "theme-factory": {
   "repo": "anthropics/skills",
@@ -1917,33 +1917,33 @@
   "name": "theme-factory",
   "desc": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
   "files": 14,
-  "size": 144375
+  "size": 144374
  },
  "ui-demo": {
   "repo": "affaan-m/ECC",
   "path": "skills/ui-demo/SKILL.md",
   "lic": "MIT",
-  "head": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e",
-  "date": "2026-12-30",
+  "head": "72d0fe2643fa32c3f985304b926201df52b23c6e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "ui-demo",
   "desc": "Record polished UI demo videos using Playwright. Use when the user asks to create a demo, walkthrough, screen recording, or tutorial video of a web application. Produces WebM videos with visible cursor, natural pacing, and professional feel.",
   "files": 3,
-  "size": 16582
+  "size": 16588
  },
  "ui-review": {
   "repo": "storybookjs/storybook",
   "path": "code/lib/claude-plugin/skills/ui-review/SKILL.md",
   "lic": "MIT",
-  "head": "dbfc7139b8528fa34049c09e66938917543318e7",
-  "date": "2026-12-29",
+  "head": "2b9821c7a536efa8af86dfa84a6903378942b15f",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "ui-review",
   "desc": "Run this skill yourself when the user asks for a review, or to see or be shown components, stories, or their states in Storybook. It creates a Storybook review, a page that shows them rendered, which a list in text does not, with the stories a UI change affects or the components and stories the user asks to see.",
   "files": 3,
-  "size": 2916
+  "size": 2914
  },
  "ui-styling": {
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -1956,7 +1956,7 @@
   "name": "ui-styling",
   "desc": "Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user interfaces, implementing design systems, creating responsive layouts, adding accessible components (dialogs, dropdowns, forms, tables), customizing themes and colors, implementing dark mode, generating visual designs and posters, or establishing consistent styling patterns across applications.",
   "files": 99,
-  "size": 5720390
+  "size": 5720392
  },
  "ui-ux-pro-max": {
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -1969,7 +1969,7 @@
   "name": "ui-ux-pro-max",
   "desc": "\"UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks.\"",
   "files": 95,
-  "size": 3890008
+  "size": 3890010
  },
  "unslop": {
   "repo": "heydamir/unslop",
@@ -1982,7 +1982,7 @@
   "name": "unslop",
   "desc": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, \"New ✨\" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.",
   "files": 20,
-  "size": 1479889
+  "size": 1479897
  },
  "verification-before-completion": {
   "repo": "obra/superpowers",
@@ -1995,7 +1995,7 @@
   "name": "verification-before-completion",
   "desc": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
   "files": 3,
-  "size": 5017
+  "size": 5026
  },
  "video-beat-board": {
   "repo": "alirezarezvani/claude-skills",
@@ -2010,20 +2010,20 @@
   "name": "video-beat-board",
   "desc": "Use whenever the user asks \"will this voice-over fit in 30 seconds?\", \"is my reel script too long?\", \"what should I cut?\", or wants a video script turned into a timed shot list. Do not eyeball it - beat_board.py times every beat at 150 wpm speech and 180 wpm reading, refuses a script that does not fit and says exactly how many words to cut.",
   "files": 5,
-  "size": 16524
+  "size": 16525
  },
  "video-editing": {
   "repo": "affaan-m/ECC",
   "path": "plugins/devin/skills/video-editing/SKILL.md",
   "lic": "MIT",
-  "head": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e",
-  "date": "2026-12-30",
+  "head": "72d0fe2643fa32c3f985304b926201df52b23c6e",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "video-editing",
   "desc": "AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. Covers the full pipeline from raw capture through FFmpeg, Remotion, ElevenLabs, fal.ai, and final polish in Descript or CapCut. Use when the user wants to edit video, cut footage, create vlogs, or build video content.",
   "files": 15,
-  "size": 31768
+  "size": 31774
  },
  "web-artifacts-builder": {
   "repo": "anthropics/skills",
@@ -2036,7 +2036,7 @@
   "name": "web-artifacts-builder",
   "desc": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",
   "files": 6,
-  "size": 46137
+  "size": 46136
  },
  "web-design-engineer": {
   "repo": "ConardLi/garden-skills",
@@ -2055,8 +2055,8 @@
   "repo": "bytedance/deer-flow",
   "path": "skills/public/web-design-guidelines/SKILL.md",
   "lic": "MIT",
-  "head": "0bed5c23514b10f200db36fd8fc5b15b9f51a842",
-  "date": "2026-12-31",
+  "head": "f25371045639d46b9399c4221a0489c5494b4671",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "web-design-guidelines",
@@ -2075,33 +2075,33 @@
   "name": "webapp-testing",
   "desc": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
   "files": 7,
-  "size": 22677
+  "size": 22676
  },
  "wireframe": {
   "repo": "paperclipai/paperclip",
   "path": "packages/skills-catalog/catalog/bundled/product/wireframe/SKILL.md",
   "lic": "MIT",
-  "head": "deeb14df1e256aa040bea3b2319125e76c2e6695",
-  "date": "2026-12-31",
+  "head": "1f72e51b5fdecde69697e86862a6dd61e32b33a2",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "wireframe",
   "desc": "Produce low-fidelity black-and-white UI wireframes as SVGs or viewer pages. Use when asked to wireframe, sketch a screen, draft a layout, make a low-fi mockup, or publish wireframes.",
   "files": 9,
-  "size": 65363
+  "size": 65361
  },
  "wireframe-portal-title": {
   "repo": "heygen-com/hyperframes",
   "path": "registry/blocks/wireframe-portal-title/SKILL.md",
   "lic": "Apache 2.0",
-  "head": "94bbc8d97f8870dcab361821a6e9a3b9d60bc3be",
-  "date": "2026-12-31",
+  "head": "b458ab34d1acc6dd497383ac9dd2ccfca9172247",
+  "date": "2027-01-01",
   "updated": 0,
   "changes": [],
   "name": "wireframe-portal-title",
   "desc": "A wireframe portal bursts open, the title comes through, then its letters swap into a second phrase. HyperFrames block, 1920×1080, 8s, 9 variables.",
   "files": 9,
-  "size": 286253
+  "size": 286249
  },
  "writing-skills": {
   "repo": "obra/superpowers",
@@ -2114,7 +2114,7 @@
   "name": "writing-skills",
   "desc": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
   "files": 12,
-  "size": 111741
+  "size": 111750
  },
  "xlsx": {
   "repo": "anthropics/skills",
@@ -2126,7 +2126,755 @@
   "changes": [],
   "name": "xlsx",
   "desc": "\"Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \\\"the xlsx in my downloads\\\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.\"",
-  "files": 54,
-  "size": 1164884
+  "files": 55,
+  "size": 1178113
+ },
+ "video-use": {
+  "repo": "browser-use/video-use",
+  "path": "SKILL.md",
+  "lic": "MIT",
+  "head": "43cfc566833548093455c9d4a46bd69913b7e552",
+  "date": "2026-10-08",
+  "updated": 0,
+  "changes": [
+   "a second skill kept inside it (manim-video) left out; it is on our shelf on its own"
+  ],
+  "name": "video-use",
+  "desc": "Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subtitles — for talking heads, montages, tutorials, travel, interviews. No presets, no menus. Ask questions, confirm the plan, execute, iterate, persist. Production-correctness rules are hard; everything else is artistic freedom.",
+  "files": 13,
+  "size": 136953
+ },
+ "hyperframes": {
+  "repo": "heygen-com/hyperframes",
+  "path": "skills/hyperframes/SKILL.md",
+  "lic": "Apache 2.0",
+  "head": "b458ab34d1acc6dd497383ac9dd2ccfca9172247",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "hyperframes",
+  "desc": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
+  "files": 89,
+  "size": 1263088
+ },
+ "bang-motion": {
+  "repo": "bangtutorial/bang-motion",
+  "path": "SKILL.md",
+  "lic": "MIT",
+  "head": "2383b228dca8497b6d046f7c215ceeb969b79c8a",
+  "date": "2026-12-24",
+  "updated": 0,
+  "changes": [
+   "project website files left out",
+   "description rewritten shorter and in English"
+  ],
+  "name": "bang-motion",
+  "desc": "Builds cinematic motion graphics in the browser with HTML, CSS and GSAP: promo videos, openers, intros, moving text, explainers, map animations and edited talking-head clips, in 16:9 or 9:16. Use when someone asks for a promo video, opener, motion graphic, bumper, kinetic typography or explainer video. The instructions are written in Indonesian; reply in the language the user writes in.",
+  "files": 79,
+  "size": 5286438
+ },
+ "paint-mv": {
+  "repo": "lintsinghua/paint-mv-skills",
+  "path": "skills/paint-mv/SKILL.md",
+  "lic": "MIT",
+  "head": "ca8f5f75f186d590e687542b106aa73ceff9133c",
+  "date": "2026-09-29",
+  "updated": 0,
+  "changes": [],
+  "name": "paint-mv",
+  "desc": "Turns a song (audio file + lyrics) into a hand-painted watercolour music video (MP4) in the style of PDoomVideo, following its pipeline end to end: measure the beat grid and time the lyrics, scaffold the p5.brush engine, design the story, characters and sets from the lyrics, paint one chapter per parallel subagent with contact-sheet checks, render every frame in headless Chrome and encode with the song via ffmpeg. The director skill that drives paint-mv-storyboard, paint-mv-animate and paint-mv-render. Use when the user wants to make an MV / music video / lyric video / 歌词视频 / 动画 MV from a song and its lyrics, or mentions PDoomVideo or p5.brush videos.",
+  "files": 19,
+  "size": 95886
+ },
+ "paint-mv-storyboard": {
+  "repo": "lintsinghua/paint-mv-skills",
+  "path": "skills/paint-mv-storyboard/SKILL.md",
+  "lic": "MIT",
+  "head": "ca8f5f75f186d590e687542b106aa73ceff9133c",
+  "date": "2026-09-29",
+  "updated": 0,
+  "changes": [],
+  "name": "paint-mv-storyboard",
+  "desc": "Writes STORYBOARD.md for a paint-mv music video the way the PDoomVideo storyboard was written, with everything specific taken from the song's own lyrics: a concept with a twist that bookends the video, a cast designed from who and what the lyrics sing about, one set per chapter drawn from the lyrics' imagery, a shot per lyric line and motivated transitions; then applies the plan to the project (song.js wipes and meter, chapter stubs, studio.html). Use when planning, writing or revising the concept, characters, chapters, shots or transitions of an MV made with paint-mv, or when asked for an MV storyboard / 分镜 / 镜头表 / 角色设计.",
+  "files": 3,
+  "size": 13500
+ },
+ "paint-mv-animate": {
+  "repo": "lintsinghua/paint-mv-skills",
+  "path": "skills/paint-mv-animate/SKILL.md",
+  "lic": "MIT",
+  "head": "ca8f5f75f186d590e687542b106aa73ceff9133c",
+  "date": "2026-09-29",
+  "updated": 0,
+  "changes": [],
+  "name": "paint-mv-animate",
+  "desc": "Paints one chapter (src/ch/cNN_name.js) of a paint-mv music video in the PDoomVideo style: watercolour-and-ink frames drawn with p5.brush, the song's own characters (designed from its lyrics) acting on the beat, camera moves and motivated transitions, each frame a pure function of song time. The PDoomVideo ANIMATION_GUIDE as a skill, with the engine API reference, a guide to designing characters in the house style, a techniques catalogue and the nine original chapters as examples. Use when painting, fixing or polishing an MV chapter, shot or character, when briefed as a chapter subagent by paint-mv, or when editing src/ch/*.js or src/characters.js in a project made with paint-mv.",
+  "files": 7,
+  "size": 63483
+ },
+ "paint-mv-render": {
+  "repo": "lintsinghua/paint-mv-skills",
+  "path": "skills/paint-mv-render/SKILL.md",
+  "lic": "MIT",
+  "head": "ca8f5f75f186d590e687542b106aa73ceff9133c",
+  "date": "2026-09-29",
+  "updated": 0,
+  "changes": [],
+  "name": "paint-mv-render",
+  "desc": "Checks and renders a paint-mv music video with its render.mjs (Puppeteer drives studio.html in headless Chrome, ffmpeg encodes): contact sheets and stills for visual checks, short clips with audio, the full parallel and resumable frame render, re-rendering a fixed time range, encoding frames plus the song into the final MP4, verifying the result and troubleshooting Chrome/WebGL/ffmpeg problems. Use when previewing, rendering, re-rendering or exporting an MV made with paint-mv, or when render.mjs fails.",
+  "files": 3,
+  "size": 8208
+ },
+ "remotion-motion-graphics": {
+  "repo": "haidrrrry/claude-remotion-skill",
+  "path": "remotion-motion-graphics/SKILL.md",
+  "lic": "MIT",
+  "head": "bab811d1201896180fc5bca154c359434ef54c5e",
+  "date": "2026-12-25",
+  "updated": 0,
+  "changes": [],
+  "name": "remotion-motion-graphics",
+  "desc": "Create and edit professional motion graphics videos with Remotion (React-based video). Use this skill EVERY time the user wants to create a video, edit a video, animate something, build an intro/outro/logo animation, make a Reel/Short/promo/launch video, add text animations or captions to footage, composite images and B-roll into a video, or mentions Remotion, motion graphics, video rendering, or \"make this video look better/less generic\". Also trigger when editing an existing Remotion project or when the user complains their video looks basic, generic, or amateur — this skill contains the exact fixes. Always read this skill BEFORE writing any Remotion code.",
+  "files": 6,
+  "size": 27102
+ },
+ "hand-drawn-explainer-video-nikola": {
+  "repo": "hi-nikola/hand-drawn-explainer-video-nikola",
+  "path": "SKILL.md",
+  "lic": "Apache 2.0",
+  "head": "3ee5d1c01fe8d34f5162c4aace418753f85bd0d9",
+  "date": "2026-09-02",
+  "updated": 0,
+  "changes": [
+   "example videos left out to keep the file small",
+   "description rewritten shorter and in English"
+  ],
+  "name": "hand-drawn-explainer-video-nikola",
+  "desc": "Makes hand-drawn explainer videos, drawn stroke by stroke like a whiteboard or built from moving hand-drawn parts, with voice, captions, timeline, editable project and a real MP4. Use when someone wants a whiteboard video, a drawn story, \"draw it while you talk\" or a script or SRT turned into a hand-drawn video (边讲边画, 白板手绘, 知识讲解动画). The instructions are written in Chinese; reply in the language the user writes in.",
+  "files": 57,
+  "size": 1645182
+ },
+ "html-reel": {
+  "repo": "MengTo/Skills",
+  "path": "agent-skills/media/html-reel/SKILL.md",
+  "lic": "MIT",
+  "head": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "date": "2026-12-21",
+  "updated": 0,
+  "changes": [
+   "description rewritten shorter and in English"
+  ],
+  "name": "html-reel",
+  "desc": "Turns a tweet, a video, a YouTube video or a landing page into a 9:16 reel for Instagram, TikTok or Shorts, with every cut on a spoken word. Reads the source (words, media, fonts, colours), picks a structure, writes the script from the source's own facts, makes the voice with timestamps, then builds and renders the picture from HTML scenes. Use when someone wants a reel, a short or a vertical promo made from a link, page or clip.",
+  "files": 34,
+  "size": 453462
+ },
+ "better-motion": {
+  "repo": "jakubkrehel/skills",
+  "path": "skills/better-motion/SKILL.md",
+  "lic": "MIT",
+  "head": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "better-motion",
+  "desc": "Decides what should animate and builds it, with exact values for duration, easing, scale and distance and recipes for enters, exits, icon swaps, shared layout animation and drag.",
+  "files": 12,
+  "size": 44446
+ },
+ "ig-reel": {
+  "repo": "Jakeschincariol/instagram-agent-skill",
+  "path": "skills/ig-reel/SKILL.md",
+  "lic": "MIT",
+  "head": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+  "date": "2026-09-13",
+  "updated": 0,
+  "changes": [],
+  "name": "ig-reel",
+  "desc": "Write an Instagram Reel from a raw idea - hook options off 26 formulas, the spoken script, the on-screen text, and a timed beat sheet - in the user's own voice and scored before they shoot it. Use whenever the user wants a Reel, a short-form video script, a hook, a voiceover, \"make a reel about X\", \"what should I say in this video\", or is about to record and does not have the first line yet.",
+  "files": 6,
+  "size": 46842
+ },
+ "ig-story": {
+  "repo": "Jakeschincariol/instagram-agent-skill",
+  "path": "skills/ig-story/SKILL.md",
+  "lic": "MIT",
+  "head": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+  "date": "2026-09-13",
+  "updated": 0,
+  "changes": [],
+  "name": "ig-story",
+  "desc": "Write the day's Instagram Stories - the frame-by-frame sequence, which stickers to use where, and the one that moves people into the DMs. Use when the user says \"stories\", \"what do I post on my story\", \"story sequence\", \"poll idea\", \"I have nothing to story about\", or wants to sell something without making a post about it.",
+  "files": 3,
+  "size": 5732
+ },
+ "podcast-content-suite": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "podcast-content-suite/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [],
+  "name": "podcast-content-suite",
+  "desc": "Transform podcast transcripts into comprehensive content marketing suites including blog posts, social media content, newsletters, SEO-optimized articles, and timestamps. Use when user provides podcast transcripts or wants to repurpose podcast content.",
+  "files": 5,
+  "size": 10723
+ },
+ "brand-voice-analyzer": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "brand-voice-analyzer/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "brand-voice-analyzer",
+  "desc": "Analyzes a company's content to extract and codify their brand voice into a comprehensive style guide. Reads website copy, blog posts, emails, and social media to identify tone, vocabulary patterns, sentence structure, personality traits, and word preferences. Generates a brand-voice-guide.md and reviews new content against it.",
+  "files": 8,
+  "size": 18290
+ },
+ "icp-deep-scanner": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "icp-deep-scanner/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "icp-deep-scanner",
+  "desc": "Deep-scan any tools you connect (CRM, email, support, reviews, analytics, billing, database) to produce a data-grounded Ideal Customer Profile and a reusable persona library. Read-only by default. Use when you need to define or refresh your ICP, build buyer personas from real data instead of guesses, or generate the persona inputs that the customer-panel-of-experts and prospect-panel-simulator skills consume.",
+  "files": 3,
+  "size": 8375
+ },
+ "customer-review-aggregator": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "customer-review-aggregator/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [],
+  "name": "customer-review-aggregator",
+  "desc": "Aggregate and analyze customer reviews from G2, Capterra, Trustpilot, App Store, and other platforms. Performs sentiment analysis, identifies pain points, extracts feature feedback, generates marketing claims, and compares competitor reviews. Use when users need review analysis, competitive intelligence, or customer feedback insights.",
+  "files": 6,
+  "size": 10916
+ },
+ "customer-research": {
+  "repo": "coreyhaines31/marketingskills",
+  "path": "skills/customer-research/SKILL.md",
+  "lic": "MIT",
+  "head": "47035bbd89c1b472dc54c011189d234d68e9c234",
+  "date": "2026-12-29",
+  "updated": 0,
+  "changes": [],
+  "name": "customer-research",
+  "desc": "When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback really mean, what is safe to conclude, and what to ask next: interviews, surveys, voice of customer, personas, JTBD, mining Reddit and reviews. For copy from research, see copywriting. For acting on it in pages, see cro.",
+  "files": 6,
+  "size": 54773
+ },
+ "newsletter-generation": {
+  "repo": "bytedance/deer-flow",
+  "path": "skills/public/newsletter-generation/SKILL.md",
+  "lic": "MIT",
+  "head": "f25371045639d46b9399c4221a0489c5494b4671",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "newsletter-generation",
+  "desc": "Use this skill when the user requests to generate, create, write, or draft a newsletter, email digest, weekly roundup, industry briefing, or curated content summary. Supports topic-based research, content curation from multiple sources, and professional formatting for email or web distribution. Trigger on requests like \"create a newsletter about X\", \"write a weekly digest\", \"generate a tech roundup\", or \"curate news about Y\".",
+  "files": 3,
+  "size": 14291
+ },
+ "cowork-invoice-chaser": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "cowork-invoice-chaser/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "cowork-invoice-chaser",
+  "desc": "Point Cowork at your invoices and payments records -- builds an AR aging report, drafts escalating follow-up emails matched to each invoice's age and the client relationship, and runs as a weekly scheduled task so nothing slips past 30 days unnoticed.",
+  "files": 3,
+  "size": 4850
+ },
+ "cowork-inbox-triage": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "cowork-inbox-triage/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "cowork-inbox-triage",
+  "desc": "Daily inbox triage using Cowork's email write tools (Microsoft 365 or Gmail) -- classifies unread mail, drafts replies in your voice, flags what needs a decision, and schedules follow-ups. Built to run as a recurring Cowork scheduled task.",
+  "files": 3,
+  "size": 4675
+ },
+ "cowork-calendar-defrag": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "cowork-calendar-defrag/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "cowork-calendar-defrag",
+  "desc": "Audit your calendar with Cowork's calendar tools -- measure meeting load and fragmentation, identify which recurring meetings earn their slot, propose consolidations and focus blocks, and draft the diplomatic messages that reclaim your week.",
+  "files": 3,
+  "size": 4876
+ },
+ "meeting-to-tasks": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "meeting-to-tasks/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "meeting-to-tasks",
+  "desc": "Takes meeting transcripts, extracts action items with owners and deadlines, detects implicit commitments, generates structured meeting summaries, and outputs task files compatible with Linear, GitHub Issues, and other project management tools.",
+  "files": 7,
+  "size": 17833
+ },
+ "crm-data-cleanup": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "crm-data-cleanup/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [],
+  "name": "crm-data-cleanup",
+  "desc": "Cleans up CRM data from HubSpot, Salesforce, Pipedrive, Zoho, Close, Attio, or any CRM CSV export. Finds duplicate contacts and companies with fuzzy matching (not just exact email), normalizes emails, phones to E.164, names, domains, states, and countries, flags stale, invalid, role, and test records, finds broken contact-company associations, and produces a reviewable merge plan plus import-ready files without touching the live CRM. Use this skill whenever the user wants to dedupe, find or merge duplicate contacts, merge companies or accounts, clean up a CRM, prep a CRM migration or re-import, or says the CRM export is a mess. Also use it when they mention only one symptom, like \"the same person is in here three times\", \"half our leads are junk\", or \"our company records don't match\".",
+  "files": 11,
+  "size": 94346
+ },
+ "client-proposal-generator": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "client-proposal-generator/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "client-proposal-generator",
+  "desc": "Generates full consulting proposals from a brief. Input client name, problem description, and rough scope. Outputs proposal.md with executive summary, problem statement, proposed approach, timeline, team, pricing tiers, and terms. Researches client company for personalization. Multiple pricing models. Professional formatting matching consulting standards.",
+  "files": 12,
+  "size": 25106
+ },
+ "job-post-writer": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "job-post-writer/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "job-post-writer",
+  "desc": "Write job posts that make the right person apply -- real role clarity, honest selling points, salary range handling, and requirements pruned to what actually predicts success. Small businesses lose great candidates to bad posts long before the interview. Feeds cowork-hiring-screener and hiring-scorecard downstream.",
+  "files": 3,
+  "size": 5185
+ },
+ "workflow-automator": {
+  "repo": "OneWave-AI/claude-skills",
+  "path": "workflow-automator/SKILL.md",
+  "lic": "MIT",
+  "head": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "date": "2026-12-04",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "workflow-automator",
+  "desc": "Takes a manual business workflow description and designs the automated version. Maps current steps, handoffs, decision points, and bottlenecks. Designs automated flow with triggers, conditions, actions, and error handling. Outputs workflow-automation.md with before/after Mermaid diagrams, tool recommendations, implementation steps, and time savings estimate.",
+  "files": 9,
+  "size": 24646
+ },
+ "expense-report": {
+  "repo": "genspark-ai/genoffice",
+  "path": "skills/recommended/expense-report/SKILL.md",
+  "lic": "Apache 2.0",
+  "head": "bee95dc63fa643bc4962975a9fde153b3fd2f2aa",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "expense-report",
+  "desc": "Turn a pile of receipts into an expense claim summary that flags missing receipts, over-limit items and duplicates, delivered as an Excel workbook",
+  "files": 4,
+  "size": 21294
+ },
+ "resume-polisher": {
+  "repo": "genspark-ai/genoffice",
+  "path": "skills/recommended/resume-polisher/SKILL.md",
+  "lic": "Apache 2.0",
+  "head": "bee95dc63fa643bc4962975a9fde153b3fd2f2aa",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "resume-polisher",
+  "desc": "Rewrite a resume for a target role with quantified results and keyword alignment, delivered as a Word document",
+  "files": 4,
+  "size": 18659
+ },
+ "interview-coach": {
+  "repo": "genspark-ai/genoffice",
+  "path": "skills/recommended/interview-coach/SKILL.md",
+  "lic": "Apache 2.0",
+  "head": "bee95dc63fa643bc4962975a9fde153b3fd2f2aa",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "interview-coach",
+  "desc": "Prepare likely interview questions, STAR answer scripts and mock follow-ups from a resume and target role, delivered as Markdown",
+  "files": 4,
+  "size": 21249
+ },
+ "personal-finance": {
+  "repo": "genspark-ai/genoffice",
+  "path": "skills/recommended/personal-finance/SKILL.md",
+  "lic": "Apache 2.0",
+  "head": "bee95dc63fa643bc4962975a9fde153b3fd2f2aa",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "personal-finance",
+  "desc": "Turn income, spending and goals into a monthly budget and savings plan with actionable adjustments, delivered as an Excel workbook",
+  "files": 4,
+  "size": 21547
+ },
+ "weekly-review": {
+  "repo": "alirezarezvani/claude-skills",
+  "path": "productivity/weekly-review/skills/weekly-review/SKILL.md",
+  "lic": "MIT",
+  "head": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "date": "2026-12-31",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed"
+  ],
+  "name": "weekly-review",
+  "desc": "Use when someone wants to run a weekly review, close open loops, audit stalled projects and commitments, get their system back to trusted, restart a lapsed review habit, or says \"/cs-weekly-review\". Walks David Allen's three-phase loop — GET CLEAR, GET CURRENT, GET CREATIVE — with deterministic scripts that inventory open loops, gate the checklist with named gaps, and score commitment health 0-100.",
+  "files": 11,
+  "size": 57576
+ },
+ "prd": {
+  "repo": "github/awesome-copilot",
+  "path": "skills/prd/SKILL.md",
+  "lic": "MIT",
+  "head": "a76e5d427864407dd014a49602153da65083da3e",
+  "date": "2026-12-31",
+  "updated": 0,
+  "changes": [],
+  "name": "prd",
+  "desc": "Generate high-quality Product Requirements Documents (PRDs) for software systems and AI-powered features. Includes executive summaries, user stories, technical specifications, and risk analysis.",
+  "files": 3,
+  "size": 5637
+ },
+ "project-md-improver": {
+  "repo": "anthropics/claude-plugins-official",
+  "path": "plugins/claude-md-management/skills/claude-md-improver/SKILL.md",
+  "lic": "Apache 2.0",
+  "head": "c9308d8f85c0dd11919e9c9620743e5246980241",
+  "date": "2026-12-18",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed",
+   "renamed, because Claude does not accept its own name in a skill name"
+  ],
+  "name": "project-md-improver",
+  "desc": "Audit and improve CLAUDE.md files in repositories. Use when user asks to check, audit, update, improve, or fix CLAUDE.md files. Scans for all CLAUDE.md files, evaluates quality against templates, outputs quality report, then makes targeted updates. Also use when the user mentions \"CLAUDE.md maintenance\" or \"project memory optimization\".",
+  "files": 6,
+  "size": 27305
+ },
+ "automation-recommender": {
+  "repo": "anthropics/claude-plugins-official",
+  "path": "plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+  "lic": "Apache 2.0",
+  "head": "c9308d8f85c0dd11919e9c9620743e5246980241",
+  "date": "2026-12-18",
+  "updated": 0,
+  "changes": [
+   "settings lines that Claude does not accept removed",
+   "renamed, because Claude does not accept its own name in a skill name"
+  ],
+  "name": "automation-recommender",
+  "desc": "Analyze a codebase and recommend Claude Code automations (hooks, subagents, skills, plugins, MCP servers). Use when user asks for automation recommendations, wants to optimize their Claude Code setup, mentions improving Claude Code workflows, asks how to first set up Claude Code for a project, or wants to know what Claude Code features they should use.",
+  "files": 8,
+  "size": 56168
+ },
+ "interview-me": {
+  "repo": "addyosmani/agent-skills",
+  "path": "skills/interview-me/SKILL.md",
+  "lic": "MIT",
+  "head": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "date": "2026-12-29",
+  "updated": 0,
+  "changes": [],
+  "name": "interview-me",
+  "desc": "Extracts what the user actually wants instead of what they think they should want. Achieves this through one-question-at-a-time interview until ~95% confidence about the underlying intent. Use when an ask is underspecified (\"build me X\" without \"for whom\" or \"why now\"), when the user explicitly invokes (\"interview me\", \"grill me\", \"are we sure?\", \"stress-test my thinking\"), or when you catch yourself silently filling in ambiguous requirements before any plan, spec, or code exists.",
+  "files": 3,
+  "size": 16427
+ },
+ "analytics-dashboard": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/analytics-dashboard/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "analytics-dashboard",
+  "desc": "Turn a LinkedIn Analytics export into an interactive dark-themed React dashboard plus a written strategic analysis with 5 data-backed content recommendations. Reads every sheet in the export, builds charts for engagement trend, follower growth, post performance scatter, day-of-week heatmap, and audience breakdown. Use this skill whenever the user says \"analyse my linkedin\", \"linkedin analytics\", \"build my dashboard\", \"review my performance\", or uploads a LinkedIn Analytics export file. Requires the user's LinkedIn Analytics export (xlsx) as input.",
+  "files": 3,
+  "size": 8755
+ },
+ "content-matrix": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/content-matrix/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "content-matrix",
+  "desc": "Generate 24 to 40 LinkedIn post ideas in a single table by pairing the user's content pillars with 8 proven content formats. Based on the Justin Welsh content matrix. Use this skill whenever the user says \"give me post ideas\", \"content matrix\", \"what should I post about\", \"generate post ideas\", \"content ideation\", or \"map out my content for the month\". Pulls from about-me.md and voice.md if they exist, otherwise asks for pillars and context.",
+  "files": 3,
+  "size": 7828
+ },
+ "gemini-carousel": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/gemini-carousel/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "gemini-carousel",
+  "desc": "Generate a branded slide-by-slide LinkedIn carousel using Gemini. Takes source content, builds a design brief, waits for approval, then outputs per-slide image generation prompts. 1080x1350 vertical format. Use this skill whenever the user says \"carousel\", \"build a carousel\", \"turn this into a carousel\", \"gemini carousel\", or wants multi-slide LinkedIn content. Always includes an approval gate between brief and image generation.",
+  "files": 3,
+  "size": 8097
+ },
+ "gemini-infographic": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/gemini-infographic/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "gemini-infographic",
+  "desc": "Generate a hand-drawn whiteboard infographic prompt. Takes source content (a post, newsletter, blog, research note) and returns a complete Gemini image generation prompt with a structured brief. Use this skill whenever the user says \"whiteboard infographic\", \"gemini infographic\", \"hand-drawn graphic\", \"turn this into a whiteboard\", or wants an AI-generated infographic for a post.",
+  "files": 3,
+  "size": 7528
+ },
+ "graphic-designer": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/graphic-designer/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "graphic-designer",
+  "desc": "Create LinkedIn post graphics. Decides between an HTML/CSS structured graphic or an AI-generated infographic based on the post content. Use this skill whenever the user says \"design a graphic\", \"create a visual\", \"make an image\", \"graphic for my post\", \"LinkedIn image\", or wants any visual content to pair with a LinkedIn post. Also trigger when the user finishes writing a post and wants a matching graphic.",
+  "files": 3,
+  "size": 11283
+ },
+ "hook-generator": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/hook-generator/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "hook-generator",
+  "desc": "Generate 6 clickbait-style LinkedIn hook variations for any topic. Two-line hooks built on the formula: a 40-char opening line, a 40-char bold contrast line. Uses supplied numbers and genuine first-person experience when available. Use this skill whenever the user says \"write me hooks\", \"hook ideas\", \"generate hooks\", \"I need a hook for a post about...\", or pastes a topic and asks for openers. Fast output, no preamble.",
+  "files": 3,
+  "size": 5629
+ },
+ "newsletter-voice": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/newsletter-voice/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "newsletter-voice",
+  "desc": "Build newsletter writing instructions inside a Codex or Claude project. Runs after voice-builder. Produces newsletter-voice.md, a single file the assistant references when drafting newsletters in the user's voice. Works with or without existing newsletter samples: if the user has past issues, the skill analyses them; if not, the skill offers 6 archetypes tuned to the user's voice. Trigger whenever the user says \"build my newsletter voice\", \"learn my newsletter style\", \"set up my newsletter system\", \"train on my newsletters\", \"newsletter onboarding\", or drops newsletter samples into chat asking for an analysis. Requires voice-builder to have run first: the skill needs voice.md and about-me.md in the project to work.",
+  "files": 4,
+  "size": 18871
+ },
+ "niche-research": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/niche-research/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "niche-research",
+  "desc": "Surface the 20 most relevant stories in a niche from the last 7 days using available live research tools. Verified dates, real links, shareable angles. Use available browser or web search tools to inspect dated source material. Use this skill whenever the user says \"research my niche\", \"what's trending\", \"find stories\", \"this week's news\", \"content research\", or drops a niche and asks what's happening in it. Requires live source access for current research.",
+  "files": 3,
+  "size": 8208
+ },
+ "pinned-comment": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/pinned-comment/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "pinned-comment",
+  "desc": "Write deadpan LinkedIn pinned comments AND matching image generation prompts in the user’s voice. Use when the user asks for a pinned comment, pin comment, or first comment for a LinkedIn post. ALWAYS produce the image prompt FIRST, then caption it with the 4-line comment. Output both together unless told otherwise.",
+  "files": 3,
+  "size": 10485
+ },
+ "post-formatter": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/post-formatter/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "post-formatter",
+  "desc": "Turn a topic into a ready-to-publish LinkedIn post using PAS, AIDA, BAB, STAR, or SLAY frameworks. Up to 20 nonblank lines, mobile-formatted with blank lines between sentences. Use this skill whenever the user says \"format this as a post\", \"turn this into a LinkedIn post\", \"write it as PAS\" or any named framework, or wants a properly structured post from a topic. Different from post-writer: post-formatter applies a strict framework. post-writer drafts in the user's voice without framework constraints.",
+  "files": 3,
+  "size": 7070
+ },
+ "post-scorer": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/post-scorer/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "post-scorer",
+  "desc": "Score a LinkedIn post using real performance data. Pulls the user's own post history via Apify (or uses cached data) to identify what actually performs, then scores the draft against those patterns. Use this skill whenever the user says \"score my post\", \"review my post\", \"rate this post\", \"give me feedback\", \"how good is this post\", or pastes a LinkedIn post and asks for critique. Separates historical comparisons from an explicitly labelled editorial-only fallback. Designed for live scoring at events and everyday post review.",
+  "files": 3,
+  "size": 11417
+ },
+ "post-writer": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/post-writer/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "post-writer",
+  "desc": "Write LinkedIn posts that match the user's voice system (about-me.md and voice.md). Use this skill whenever the user says \"write a post\", \"draft a post\", \"LinkedIn post\", \"post about [topic]\", \"content idea\", or wants help writing any LinkedIn content. Also trigger when the user pastes a context dump (notes, transcripts, bullet points) and wants it turned into a post. Always references the voice files in the project before writing. Always outputs the final post in a code block.",
+  "files": 3,
+  "size": 9856
+ },
+ "profile-optimizer": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/profile-optimizer/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "profile-optimizer",
+  "desc": "Rebuild a LinkedIn profile for maximum conversions. Produces new headline options, about section, experience section, featured section strategy, and 4 image generation prompts (banner, profile picture, 2 featured tiles). Use this skill whenever the user says \"optimize my profile\", \"fix my LinkedIn\", \"rewrite my headline\", \"profile review\", \"LinkedIn audit\", \"rebuild my profile\", or wants help with any part of their LinkedIn profile. Also trigger when the user uploads a LinkedIn profile PDF or screenshot for review.",
+  "files": 3,
+  "size": 12933
+ },
+ "quote-post": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/quote-post/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "quote-post",
+  "desc": "Two-step workflow for creating quote posts on LinkedIn. The assistant drafts original short quotes to accompany a caption, then produces a Gemini prompt that recreates a reference image with the chosen quote baked in. Use this skill whenever the user says \"quote post\", \"quote graphic\", \"motivational post\", \"build me a quote\", or wants a low-effort high-engagement LinkedIn graphic. Optimised for LinkedIn's employee and early-career audience, which skews toward motivational content.",
+  "files": 3,
+  "size": 7677
+ },
+ "reels-scripting": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/reels-scripting/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "reels-scripting",
+  "desc": "Turn a reference Instagram Reel into a script for your own Reel, tuned to your voice and repurposed from your newsletter content. Takes a Reel URL or Notion reference link, uses Apify to scrape the video, sends it to Gemini 2.5 Flash for full transcript + hook + structure analysis, then writes a new script applying the same patterns to your newsletter topic. Use this skill whenever the user says \"script a reel\", \"reels scripting\", \"turn this into a reel\", pastes an Instagram Reel URL, or references their Notion outlier reels database. The URL-to-video-analysis route needs APIFY_API_TOKEN and GOOGLE_AI_API_KEY; supplied input can skip the corresponding stages.",
+  "files": 3,
+  "size": 11708
+ },
+ "voice-builder": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/voice-builder/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "voice-builder",
+  "desc": "Build a personalised voice profile inside a Codex or Claude project from a short interview plus 3 to 5 sample pieces of writing. Works for any content format: LinkedIn posts, newsletters, essays, emails, blog posts, tweets, or any other published writing. Use this skill at the start of any project where the user wants the assistant to learn who they are and how they write before drafting new content. Trigger whenever the user says \"build my voice\", \"learn my voice\", \"set up my content system\", \"onboard me\", \"train on my writing\", \"train on my posts\", \"I want Claude to sound like me\", or drops a batch of writing samples into chat at the start of a project. Also trigger for first-time users who need a voice foundation before writing anything. Always produces two files (about-me.md and voice.md) saved into the project root.",
+  "files": 4,
+  "size": 19452
+ },
+ "youtube-thumbnail": {
+  "repo": "charlie947/social-media-skills",
+  "path": "skills/youtube-thumbnail/SKILL.md",
+  "lic": "MIT",
+  "head": "678a387a77548a02e9a59883ad8ec12232fc131c",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "youtube-thumbnail",
+  "desc": "Generate a branded YouTube thumbnail from a video title. Uses a reference photo of the creator, high-CTR thumbnail principles, and brand colours to produce a ready-to-generate image prompt for Gemini. Use this skill whenever the user says \"thumbnail\", \"youtube thumbnail\", \"build me a thumbnail\", or wants a video cover image before writing the script. The thumbnail-first workflow mirrors the graphic-first approach for LinkedIn: sells the video before anyone hears a word of the script.",
+  "files": 3,
+  "size": 9095
+ },
+ "animate-video": {
+  "repo": "charlie947/animate-skill",
+  "path": "skills/animate/SKILL.md",
+  "lic": "MIT",
+  "head": "0ec47a66debfbe899fa88793be6c07c23412036c",
+  "date": "2026-12-08",
+  "updated": 0,
+  "changes": [
+   "renamed, because another skill has the same name"
+  ],
+  "name": "animate-video",
+  "desc": "Make a short animated vertical video from a reference the user drags in (an image or a video) and whatever they ask for. Claude brings the reference to life with code, or builds a new scene from its real textures, then renders an mp4. Use when the user types /animate, drops in a reference and asks for a video \"in this style\", or wants any idea animated with a look to match.",
+  "files": 8,
+  "size": 49255
  }
 }

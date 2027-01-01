@@ -2,7 +2,7 @@
 import json,sys,os,re,zipfile,html,shutil
 SH=sys.argv[1]; SITE=os.path.abspath(os.path.dirname(__file__)+'/../..'); F=SITE+'/claude-skills/files'
 M=json.load(open(SH+'/meta.json')); shutil.rmtree(F,ignore_errors=True); os.makedirs(F)
-MK={'Vellmarch':'Vellmarch','cathrynlavery':'Cathryn Lavery','ayghri':'ayghri','luongnv89':'luongnv89','virgiliojr94':'virgiliojr94','AgriciDaniel':'AgriciDaniel','zarazhangrui':'Zara Zhang','iOfficeAI':'iOfficeAI','phuryn':'Paweł Huryn','JimLiu':'Jim Liu','latent-spaces':'latent-spaces','janestreet':'Jane Street','teng-lin':'Teng Lin','greensock':'GreenSock','hardikpandya':'Hardik Pandya','kajisho5':'kajisho5','nidhinjs':'nidhinjs','anthropics':'Anthropic','charlie947':'Charlie Hills','coreyhaines31':'Corey Haines','emilkowalski':'Emil Kowalski','nextlevelbuilder':'Next Level Builder','obra':'Jesse Vincent','genspark-ai':'Genspark','JuliusBrussee':'Julius Brussee','affaan-m':'Affaan Mustafa','addyosmani':'Addy Osmani','wshobson':'Seth Hobson','jakubkrehel':'Jakub Krehel','twbs':'Bootstrap','TryGhost':'Ghost','chakra-ui':'Chakra UI','heygen-com':'HeyGen','saadeghi':'daisyUI','nexu-io':'nexu','paperclipai':'Paperclip','thedotmack':'thedotmack','google-labs-code':'Google Labs','alirezarezvani':'Alireza Rezvani','openclaw':'OpenClaw','bytedance':'ByteDance','doorlessai':'Doorless AI','elayadesign':'Elaya','Shubhamsaboo':'Shubham Saboo','mattpocock':'Matt Pocock','Nutlope':'Hallmark contributors','heroui-inc':'HeroUI','OneWave-AI':'OneWave AI','alchaincyf':'Huashu','blader':'Siqi Chen','Jakeschincariol':'Jake Schincariol','pbakaus':'Paul Bakaus','vercel-labs':'Vercel Labs','tw93':'Tw93','K-Dense-AI':'K-Dense','elvisun':'Elvis Sun','github':'GitHub Awesome Copilot','DietrichGebert':'Dietrich Gebert','MengTo':'Meng To','cloudflare':'Cloudflare','shadcn-ui':'shadcn','NVIDIA':'NVIDIA','HKUDS':'HKU Data Intelligence Lab','wondelai':'Wondel.ai','Leonxlnx':'Leonxlnx','ConardLi':'ConardLi','mui':'MUI','storybookjs':'Storybook','heydamir':'Damir Sokolovsky'}
+MK={'Vellmarch': 'Vellmarch', 'cathrynlavery': 'Cathryn Lavery', 'ayghri': 'ayghri', 'luongnv89': 'luongnv89', 'virgiliojr94': 'virgiliojr94', 'AgriciDaniel': 'AgriciDaniel', 'zarazhangrui': 'Zara Zhang', 'iOfficeAI': 'iOfficeAI', 'phuryn': 'Paweł Huryn', 'JimLiu': 'Jim Liu', 'latent-spaces': 'latent-spaces', 'janestreet': 'Jane Street', 'teng-lin': 'Teng Lin', 'greensock': 'GreenSock', 'hardikpandya': 'Hardik Pandya', 'kajisho5': 'kajisho5', 'nidhinjs': 'nidhinjs', 'anthropics': 'Anthropic', 'charlie947': 'Charlie Hills', 'coreyhaines31': 'Corey Haines', 'emilkowalski': 'Emil Kowalski', 'nextlevelbuilder': 'Next Level Builder', 'obra': 'Jesse Vincent', 'genspark-ai': 'Genspark', 'JuliusBrussee': 'Julius Brussee', 'affaan-m': 'Affaan Mustafa', 'addyosmani': 'Addy Osmani', 'wshobson': 'Seth Hobson', 'jakubkrehel': 'Jakub Krehel', 'twbs': 'Bootstrap', 'TryGhost': 'Ghost', 'chakra-ui': 'Chakra UI', 'heygen-com': 'HeyGen', 'saadeghi': 'daisyUI', 'nexu-io': 'nexu', 'paperclipai': 'Paperclip', 'thedotmack': 'thedotmack', 'google-labs-code': 'Google Labs', 'alirezarezvani': 'Alireza Rezvani', 'openclaw': 'OpenClaw', 'bytedance': 'ByteDance', 'doorlessai': 'Doorless AI', 'elayadesign': 'Elaya', 'Shubhamsaboo': 'Shubham Saboo', 'mattpocock': 'Matt Pocock', 'Nutlope': 'Hallmark contributors', 'heroui-inc': 'HeroUI', 'OneWave-AI': 'OneWave AI', 'alchaincyf': 'Huashu', 'blader': 'Siqi Chen', 'Jakeschincariol': 'Jake Schincariol', 'pbakaus': 'Paul Bakaus', 'vercel-labs': 'Vercel Labs', 'tw93': 'Tw93', 'K-Dense-AI': 'K-Dense', 'elvisun': 'Elvis Sun', 'github': 'GitHub Awesome Copilot', 'DietrichGebert': 'Dietrich Gebert', 'MengTo': 'Meng To', 'cloudflare': 'Cloudflare', 'shadcn-ui': 'shadcn', 'NVIDIA': 'NVIDIA', 'HKUDS': 'HKU Data Intelligence Lab', 'wondelai': 'Wondel.ai', 'Leonxlnx': 'Leonxlnx', 'ConardLi': 'ConardLi', 'mui': 'MUI', 'storybookjs': 'Storybook', 'heydamir': 'Damir Sokolovsky', 'browser-use': 'Browser Use', 'bangtutorial': 'Bang Tutorial', 'lintsinghua': 'lintsinghua', 'haidrrrry': 'haidrrrry', 'hi-nikola': 'Nikola'}
 cats=[];seen=set()
 for l in open(os.path.dirname(os.path.abspath(__file__))+'/catalog.txt',encoding='utf8'):
     l=l.strip()
@@ -21,53 +21,63 @@ for s in M:
     zp(f'{F}/{s}.zip',sorted(it))
 N=len(M)
 lk=lambda m:'https://vellmarch.com'+m['url'] if 'url' in m else 'https://github.com/'+m['repo']
-cred='THE VELLMARCH SKILL SHELF\nhttps://vellmarch.com/claude-skills\n\n%d free Claude skills, collected, checked and packed by Vellmarch.\nVellmarch made three of them: photo-lighting, scroll-website and talking-video-3d. Every other skill belongs to its maker and keeps its own licence file.\n\nHOW TO USE\n1. Unzip this big file once. Inside is one ZIP for each skill.\n2. In Claude, open Customize, then Skills. Press +, then "Create skill", then "Upload a skill".\n3. Choose one skill ZIP. Do not unzip that one.\n\nMAKERS AND LICENCES\n'%N+''.join(f"{s}: {lk(M[s])} ({M[s]['lic']})\n" for s in sorted(M))
-zp(f'{F}/vellmarch-skill-shelf.zip',[('START-HERE.txt',cred.encode(),False)]+[(f"{c[0].replace(' ','-').replace(',','')}/{s}.zip",open(f'{F}/{s}.zip','rb').read(),True) for c in cats for s,_,_ in c[2]])
+def cred(c):
+    return f"THE VELLMARCH SKILL SHELF: {c[0].upper()}\nhttps://vellmarch.com/claude-skills\n\n{len(c[2])} free Claude skills, collected, checked and packed by Vellmarch.\nEvery skill belongs to its maker and keeps its own licence file.\n\nHOW TO USE\n1. Unzip this file once. Inside is one ZIP for each skill.\n2. In Claude, open Customize, then Skills. Press +, then \"Create skill\", then \"Upload a skill\".\n3. Choose one skill ZIP. Do not unzip that one.\n\nMAKERS AND LICENCES\n"+''.join(f"{s}: {lk(M[s])} ({M[s]['lic']})\n" for s,_,_ in c[2])
+slug=lambda c:re.sub('[^a-z]+','-',c.lower()).strip('-')
+for c in cats:
+    zp(f'{F}/shelf-{slug(c[0])}.zip',[('START-HERE.txt',cred(c).encode(),False)]+[(f'{s}.zip',open(f'{F}/{s}.zip','rb').read(),True) for s,_,_ in c[2]])
 def sz(p):
     k=os.path.getsize(p)/1024; return f'{k/1024:.1f} MB' if k>=1000 else f'{max(1,round(k))} KB'
-e=html.escape; slug=lambda c:re.sub('[^a-z]+','-',c.lower()).strip('-')
-allsz=sz(f'{F}/vellmarch-skill-shelf.zip')
+e=html.escape
 rows=''
 for c,d,it in cats:
-    rows+=f'\n      <section class="shelf" id="{slug(c)}" data-cat><div class="shelf-h"><h2>{e(c)}</h2><p>{e(d)}</p></div>\n      <ul class="shelf-l">'
+    rows+=f'\n      <section class="shelf" id="{slug(c)}" data-cat><div class="shelf-h"><div><h2>{e(c)}</h2><p>{e(d)}</p></div><a class="sk-pack" href="/claude-skills/files/shelf-{slug(c)}.zip" download>Get all {len(it)}<span class="vh"> {e(c)} skills</span> <small>{sz(f"{F}/shelf-{slug(c)}.zip")}</small></a></div>\n      <ul class="shelf-l">'
     for s,t,n in it:
         m=M[s]; mk=MK[m['repo'].split('/')[0]]
-        rows+=f'\n        <li><div class="sk-t"><h3>{s}</h3><p>{e(t)}</p>'+(f'<p class="sk-n">{e(n)}</p>' if n else '')+f'</div><p class="sk-m">By <a href="{m["url"] if "url" in m else lk(m)+chr(34)+" target="+chr(34)+"_blank"+chr(34)+" rel="+chr(34)+"noopener"}">{e(mk)}</a><br>{m["lic"]} licence</p><a class="sk-d" href="/claude-skills/files/{s}.zip" download><span>Download<span class="vh"> {s}</span></span><small>ZIP, {sz(f"{F}/{s}.zip")}</small></a></li>'
+        rows+=f'\n        <li id="{s}"><div class="sk-t"><h3>{s}</h3><p>{e(t)}</p>'+(f'<p class="sk-n">{e(n)}</p>' if n else '')+f'</div><p class="sk-m">By <a href="{m["url"] if "url" in m else lk(m)+chr(34)+" target="+chr(34)+"_blank"+chr(34)+" rel="+chr(34)+"noopener"}">{e(mk)}</a><br>{m["lic"]} licence</p><a class="sk-d" href="/claude-skills/files/{s}.zip" download><span>Download<span class="vh"> {s}</span></span><small>ZIP, {sz(f"{F}/{s}.zip")}</small></a></li>'
     rows+='\n      </ul></section>'
 qa=[('What is a Claude skill?','A small folder of instructions. When your request matches a skill, Claude reads it and follows a better way of doing that job.'),
 ('Did Vellmarch make these skills?','Three of them: photo-lighting, scroll-website and talking-video-3d. Every other skill belongs to the maker named beside it. We picked them, got the newest version, checked them and wrote the plain descriptions. The licence is inside every file.'),
 ('Are they free?','Yes, every download is free and you don’t need to give your email. Claude is a separate product with its own free and paid plans. A few skills use outside services, and those are marked.'),
-('Are they safe?','We ran a security scanner on 154 skills and read its serious warnings. We checked the code of three more by hand. The last three are ours: photo-lighting holds only text, scroll-website has a page template and a small script that checks pictures, and talking-video-3d has a script that draws your video. All of them run on your own computer. We found nothing harmful, but no check is perfect. Some skills use an outside service or install a program. Those have a note. Look at what a skill does before you use it with private information.'),
-('Which one should I start with?','Try humanizer for writing, xlsx for spreadsheets or grilling for testing a plan. Add two or three that fit your work. Too many at once can make Claude pick the wrong one.'),
+('Are they safe?','We ran a security scanner on 207 skills and read its serious warnings. We checked the code of four more by hand. The last three are ours: photo-lighting holds only text, scroll-website has a page template and a small script that checks pictures, and talking-video-3d has a script that draws your video. All of them run on your own computer. We found nothing harmful, but no check is perfect. Some skills use an outside service or install a program. Those have a note. Look at what a skill does before you use it with private information.'),
+('Which one should I start with?','Look at the six picks at the top of this page. Add two or three that fit your work. Too many at once can make Claude pick the wrong one.'),
 ('I made one of these. Can you change or remove it?','Yes. Write to info@vellmarch.com and we will fix or remove it.')]
 T=f'{N} Free Claude Skills to Download | Vellmarch'; D=f'Download {N} free Claude skills for writing, marketing, business, video, websites and code. Each one is checked, explained in plain English and ready as a ZIP file.'
 U='https://vellmarch.com/claude-skills'
 g=open(SITE+'/guides.html',encoding='utf8').read()
 h,rest=g.split('<main id="content">'); _,foot=rest.split('</main>')
-h=h.replace('Website Chatbot Guides in Plain English | Vellmarch',T).replace('Plain guides to AI chatbots for business websites: what they cost, how setup works, and which questions yours should answer.',D).replace('https://vellmarch.com/guides"',U+'"')
+h=h.replace('class="nav-sk" href="/claude-skills"','class="nav-sk" href="/claude-skills" aria-current="page"').replace('Website Chatbot Guides in Plain English | Vellmarch',T).replace('Plain guides to AI chatbots for business websites: what they cost, how setup works, and which questions yours should answer.',D).replace('https://vellmarch.com/guides"',U+'"')
 j=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',h,re.S)[1])
 j['@graph'][0]['mainEntity']=[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]
 h=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps(j,ensure_ascii=False)+'</script>',h,flags=re.S)
-h=h.replace('</head>','  <link rel="stylesheet" href="/css/skills.css?v=2">\n</head>')
+h=h.replace('</head>','  <link rel="stylesheet" href="/css/skills.css?v=3">\n</head>')
 ld={'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','@id':U+'#page','url':U,'name':f'{N} free Claude skills','description':D,'isPartOf':{'@id':'https://vellmarch.com/#site'},'publisher':{'@id':'https://vellmarch.com/#org'},'inLanguage':'en'},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://vellmarch.com/'},{'@type':'ListItem','position':2,'name':'Claude skills','item':U}]}]}
-foot=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script src="/js/skills.js?v=1" defer></script>\n  <script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',foot,flags=re.S)
+foot=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script src="/js/skills.js?v=2" defer></script>\n  <script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',foot,flags=re.S)
+PK=[('You write a lot','humanizer','Makes AI text sound like a person wrote it.'),('You post on LinkedIn','voice-builder','Teaches Claude how you write.'),('You live in spreadsheets','xlsx','Builds, reads and fixes Excel files.'),('Your inbox is full','cowork-inbox-triage','Sorts your email and drafts the replies.'),('You make videos','animate-video','Turns a picture into a short video.'),('You have a big plan','grilling','Asks hard questions until the weak points show.')]
+picks=''.join(f'\n        <li><p class="sk-who">{e(w)}</p><h3>{s}</h3><p>{e(t)}</p><a class="sk-get" href="/claude-skills/files/{s}.zip" download>Download<span class="vh"> {s}</span></a></li>' for w,s,t in PK)
 chips='<button type="button" aria-pressed="true" data-f="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-f="{slug(c)}">{e(c)}</button>' for c,_,_ in cats)
 main=f'''<main id="content">
-    <section class="page-hero"><div class="wrap">
-        <h1>The Vellmarch Skill Shelf.</h1>
-        <p class="lead">{N} free skills for Claude, each explained in plain English and ready to download. We got the newest version of every one and checked it first.</p>
-        <p class="sk-all"><a class="btn btn-primary" href="/claude-skills/files/vellmarch-skill-shelf.zip" download>Download all {N} skills</a><span class="small">One ZIP file, {allsz}. No email needed.</span></p>
+    <section class="sk-hero"><div class="wrap">
+        <h1>Teach Claude<br>a new job.</h1>
+        <p class="lead">{N} free skills for Claude. Each one is checked, explained in plain English and ready to download.</p>
+        <p class="sk-all"><a class="btn sk-go" href="#shelves">Find a skill</a><a class="sk-how" href="#how">How to add one</a></p>
+        <dl class="sk-facts"><div><dt>Skills</dt><dd>{N}</dd></div><div><dt>Shelves</dt><dd>{len(cats)}</dd></div><div><dt>Price</dt><dd>$0</dd></div><div><dt>Email needed</dt><dd>No</dd></div></dl>
     </div></section>
     <section class="section-tight"><div class="wrap">
+      <h2 class="qs-h">Start with one of these</h2>
+      <ul class="sk-picks">{picks}
+      </ul>
+    </div></section>
+    <section class="section-tight" id="how"><div class="wrap">
       <h2 class="qs-h">How to add a skill to Claude</h2>
       <ol class="sk-steps">
         <li><b>Download a skill.</b> Keep it as a ZIP file.</li>
         <li><b>Open Claude.</b> Go to Customize, then Skills. Press +, then “Create skill”.</li>
         <li><b>Choose “Upload a skill”.</b> Pick the ZIP file and switch the skill on.</li>
       </ol>
-      <p class="small sk-note">Code execution must be on in Claude’s settings. If your menus look different, see <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Claude’s own help page</a>. If you downloaded all {N}, unzip the big file once, then upload the small ZIP files one at a time.</p>
+      <p class="small sk-note">Code execution must be on in Claude’s settings. If your menus look different, see <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Claude’s own help page</a>. If you took a whole shelf, unzip that file once, then upload the small ZIP files one at a time.</p>
     </div></section>
-    <section class="section-tight"><div class="wrap">
+    <section class="section-tight" id="shelves"><div class="wrap">
       <div class="sk-find" id="sk-find" hidden>
         <label for="sk-q">Search the shelf</label>
         <input id="sk-q" type="search" placeholder="Try “email”, “Excel” or “logo”" autocomplete="off">
@@ -88,4 +98,4 @@ main=f'''<main id="content">
     </div></section>
   </main>'''
 open(SITE+'/claude-skills.html','w',encoding='utf8').write(h+main+foot)
-print(N,allsz,sum(os.path.getsize(F+'/'+x) for x in os.listdir(F))//1048576,'MB',max((os.path.getsize(F+'/'+x),x) for x in os.listdir(F)))
+print(N,sum(os.path.getsize(F+'/'+x) for x in os.listdir(F))//1048576,'MB',max((os.path.getsize(F+'/'+x),x) for x in os.listdir(F)))

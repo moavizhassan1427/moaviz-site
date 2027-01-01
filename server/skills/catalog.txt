@@ -11,14 +11,36 @@ taste-copywriting|Writes website text, buttons and error messages in ordinary wo
 simplified-english|Writes in short, clear sentences that everyone can follow.
 stop-slop|Removes phrases that make text sound like AI.
 i-have-adhd|Puts the next step first and keeps answers short and numbered.|A writing style, not medical help. It runs when you ask for it.
+# Social media | Posts, reels, stories and newsletters in your own voice
+voice-builder|Asks you a few questions, reads your old posts and saves how you write, so Claude sounds like you.|Start with this one. Several skills below use the file it makes.
+post-writer|Writes LinkedIn posts in your own voice from a topic or rough notes.|Run voice-builder first.
+post-formatter|Turns a topic into a LinkedIn post using one of five classic writing plans.
+linkedin-content|Writes, edits and reviews LinkedIn posts.
+hook-generator|Writes six opening lines for a LinkedIn post so you can pick the best.
+content-matrix|Gives you 24 to 40 post ideas in one table, built from the topics you care about.
+niche-research|Finds the 20 stories people in your field talked about this week, with dates and links.|Needs web search or a browser tool.
+post-scorer|Scores your draft against your own older posts and says what to change.|Can use Apify, an outside paid service, to read your posts.
+quote-post|Writes short original quotes and the words for an AI picture to go with them.|Made for Gemini.
+pinned-comment|Writes a dry, funny first comment for your post, and the words for a picture.|Run voice-builder first.
+profile-optimizer|Rewrites your LinkedIn headline, About text and work history, and plans your banner.
+analytics-dashboard|Turns your LinkedIn numbers file into charts and five tips for your next posts.
+graphic-designer|Makes a picture for your LinkedIn post, as a web design or as words for an AI image tool.
+gemini-carousel|Plans a LinkedIn carousel and writes the image words for every slide.|Made for Gemini.
+gemini-infographic|Turns a post or article into the words for a hand-drawn whiteboard picture.|Made for Gemini.
+youtube-thumbnail|Turns your video title and photo into the words for a YouTube thumbnail.|Made for Gemini.
+newsletter-voice|Saves how your newsletter should sound, so every issue feels the same.|Run voice-builder first.
+newsletter-generation|Researches a subject and writes a newsletter you can send.|Needs web search.
+reels-scripting|Studies a reel you like and writes a script for your own.|Uses Apify and Google Gemini with your own keys, unless you paste the words yourself.
+ig-reel|Turns one idea into an Instagram reel: hook, script, screen text and timing.
+ig-carousel|Makes an Instagram carousel: cover, slide text and the finished images.
+ig-story|Plans the day’s Instagram stories, frame by frame, and which sticker to use.
+podcast-content-suite|Turns a podcast transcript into a blog post, social posts and a newsletter.
 # Marketing and sales | Get noticed and win customers
 marketing-plan|Builds a full marketing plan with priorities for your team and budget.
 marketing-campaign|Plans a whole campaign: audience, message, landing page, emails, posts and ads.
 launch|Plans a product launch, from the waiting list to launch day.
 ad-creative|Writes and judges ads for Google, Meta, LinkedIn and TikTok.
 cold-email|Writes cold emails and follow-ups, and helps them reach the inbox.
-linkedin-content|Writes, edits and reviews LinkedIn posts.
-ig-carousel|Makes an Instagram carousel: cover, slide text and the finished images.
 banner-design|Designs banners for social media, ads, websites and print.
 pricing-page|Plans a pricing page: plans, wording, questions and layout.
 seo-audit|Finds out why a page doesn’t show up on Google and what to fix.
@@ -27,6 +49,24 @@ copywriting|Writes homepage, landing page and pricing page text, and only makes 
 seo-geo|Checks if AI search tools such as ChatGPT can find and quote your page.
 seo-local|Checks how a local business shows up on Google, including its business profile and reviews.
 survey-design|Writes customer survey questions that get honest answers.
+customer-research|Plans customer interviews and surveys, and explains what the answers really mean.
+customer-review-aggregator|Reads reviews of you or a rival and lists what people love and hate.|Needs web search or reviews you paste in.
+icp-deep-scanner|Looks through your business tools and describes the customers who suit you best.|Works best with your own tools connected to Claude. It only reads them.
+brand-voice-analyzer|Reads your website, emails and posts and writes a style guide for your business.
+client-proposal-generator|Writes a full proposal for a client, with steps, timeline and price options.
+# Daily work | Email, calendar, money and jobs
+cowork-inbox-triage|Sorts your unread email, writes draft replies and tells you what needs a decision.|Connect Gmail or Outlook to Claude. It writes drafts and never sends.
+cowork-calendar-defrag|Shows where your week goes and finds free blocks for real work.|Connect your calendar to Claude. It asks before any change.
+cowork-invoice-chaser|Lists who owes you money and for how long, and writes a polite reminder for each.|It writes drafts and never sends.
+meeting-to-tasks|Pulls every task out of a meeting transcript, with a name and a date.
+weekly-review|Walks you through a weekly check of open tasks, lists and plans.
+workflow-automator|Takes a job you do by hand and plans how to make it run by itself.
+crm-data-cleanup|Finds duplicates and bad data in your customer list and plans the fixes.|Works on a CSV file. It changes nothing in your CRM.
+job-post-writer|Writes a job advert that is clear about the work and the pay.
+resume-polisher|Rewrites your CV for the job you want, using only what you have really done.
+interview-coach|Gives you likely interview questions and helps you practise your answers.
+personal-finance|Builds a monthly budget and savings plan in Excel from your own numbers.|It is a planning tool and gives no investment advice.
+expense-report|Turns receipts into an Excel expense claim and marks anything missing or doubled.
 # Business paperwork | Documents, sheets and plans
 docx|Creates and edits Word documents.
 xlsx|Creates, reads and fixes Excel spreadsheets.
@@ -65,17 +105,34 @@ socratic-tutor-jane-street|Tests what you know, then teaches you step by step un
 statistical-analysis|Picks the right statistics test for research data and writes up the result.
 notebooklm|Runs Google’s NotebookLM from Claude: notebooks, sources and audio.|Works in Claude Code. Unofficial tool. Needs your Google login.
 prompt-master|Writes a better prompt for the AI tool you name.
-# Video, pictures and art | Things people look at
+interview-me|Asks you one question at a time until it knows what you really want.
+# Video and animation | Make, cut and caption videos
 talking-video-3d|Cuts your talking video and drops a 3D object above you on each key word.|Works in Claude Code. Needs ffmpeg and a browser tool called Playwright, both free. See our guide.
-scroll-website|Builds a page where your product comes apart as people scroll. Has the picture prompts and a ready page.|You need an AI picture tool for the parts. See our guide with a live demo.
-photo-lighting|Picks the best of 30 lights for your photo and writes the words to paste into an AI photo editor.|Works with any AI photo editor, such as Gemini. See our picture guide for every light.
+animate-video|Turns a picture or clip you drop in into a short animated vertical video.
 explainer-video|Makes explainer videos in many well-known YouTube styles.|Voice extras need outside accounts. Contains the maker’s own referral links.
 animation-styles|Turns any subject into a short handmade-looking loop in wool, clay, chalk, toy bricks and 8 more materials.|Works in Claude Code. 7 of the 12 styles need Blender, a free 3D program.
 huashu-motion|Makes moving graphics, launch videos and explainers you can edit.
+hyperframes|Makes videos from web code: launch films, explainers, charts, maps and captions.|Uses the free HyperFrames program.
+video-use|Edits your real footage through chat: cuts, colour, moving graphics and captions.|Uses ElevenLabs with your own key to turn speech into text.
 video-editing|Guides you through cutting and improving real footage.|Some steps need outside accounts.
+html-reel|Turns a link, post or clip into a vertical reel with every cut on a spoken word.|Uses ElevenLabs for the voice and the Fil video editor.
+remotion-motion-graphics|Makes moving graphics, intros and captions with Remotion.|Remotion is free for people and small teams. Bigger companies need its paid licence.
+bang-motion|Makes promo videos, openers and moving text that feel like cinema.|The instructions are in Indonesian. Claude still answers in your language.
+paint-mv|Turns a song and its words into a hand-painted watercolour music video.|Needs the three paint-mv skills below.
+paint-mv-storyboard|Plans the story, characters and scenes for a paint-mv video.
+paint-mv-animate|Paints each part of a paint-mv video.
+paint-mv-render|Checks a paint-mv video and saves it as an MP4.
+hand-drawn-explainer-video-nikola|Makes a whiteboard video that draws itself while a voice explains.|The instructions are in Chinese. The voice uses an outside service with your own key.
 ui-demo|Records a clean demo video of a website or app.
 cuboid-carousel|A ready-made 3D moving carousel for a video.|Made for HyperFrames.
 wireframe-portal-title|A ready-made animated title for a video.|Made for HyperFrames.
+video-beat-board|Tells you if a script fits the video length, and what to cut.
+ffmpeg-skill|Cuts, joins, crops and captions video and sound.|Works in Claude Code. Installs a free tool.
+brag-slim|Turns a project or website into a short launch video with music.|Works in Claude Code.
+manim-video|Makes animated explainer videos for maths and technical ideas.|Needs Manim, a free program.
+# Pictures and art | Photos, posters, diagrams and logos
+scroll-website|Builds a page where your product comes apart as people scroll. Has the picture prompts and a ready page.|You need an AI picture tool for the parts. See our guide with a live demo.
+photo-lighting|Picks the best of 30 lights for your photo and writes the words to paste into an AI photo editor.|Works with any AI photo editor, such as Gemini. See our picture guide for every light.
 canvas-design|Makes posters and art as picture or PDF files.
 algorithmic-art|Makes art with code, with controls you can play with.
 slack-gif-creator|Makes small animated GIFs that fit Slack’s limits.
@@ -83,10 +140,6 @@ theme-factory|Gives slides, documents and pages one of 10 ready colour and font 
 taste-brand-mark|Draws a simple one-colour logo and website icon.
 diagram-design|Draws clean, branded diagrams of almost any type.
 excalidraw-diagram-generator|Turns a description into a diagram you can edit in Excalidraw.
-video-beat-board|Tells you if a script fits the video length, and what to cut.
-ffmpeg-skill|Cuts, joins, crops and captions video and sound.|Works in Claude Code. Installs a free tool.
-brag-slim|Turns a project or website into a short launch video with music.|Works in Claude Code.
-manim-video|Makes animated explainer videos for maths and technical ideas.|Needs Manim, a free program.
 # Website design | Make pages that don’t look like AI made them
 frontend-design|Helps Claude design websites that don’t look like a template.
 unslop|Finds and fixes the signs that make a website look AI-made.
@@ -116,6 +169,7 @@ taste-style-character|Adds a small original character to a page.|Works with the 
 taste-style-index|Layouts for portfolios, catalogues and schedules.|Works with the maker’s main Taste Skill.
 taste-style-objects|Layouts built around one product or object.|Works with the maker’s main Taste Skill.
 taste-style-operations|Layouts for work screens such as scheduling and tracking.|Works with the maker’s main Taste Skill.
+better-motion|Decides what on a page should move, how fast and how far.
 animate|Adds small, smooth movements to buttons, menus and pages.
 gsap-core|The official guide to GSAP, a popular tool for website animation.
 # Design systems and tools | For people who use these programs
@@ -160,6 +214,7 @@ browser-qa|Opens a website and checks pages, forms and errors after an update.|N
 scope-creep-detector|Shows if a code change grew bigger than planned.
 git-guardrails|Blocks dangerous Git commands before they run.|For Claude Code.
 project-graveyard|Finds your unfinished projects and picks the one most worth finishing.|For Claude Code. Reads project folders on your computer.
+prd|Writes a clear plan for an app or feature before anyone builds it.
 # Make your own skills | Build, test and check skills
 skill-creator|Helps you make your own skill and test it.
 skill-inspector|Checks a skill for danger before you install it.|Uses NVIDIA’s free SkillSpector program.
@@ -167,3 +222,5 @@ writing-skills|Shows how to write a new skill and test it.
 book-to-skill|Turns a book or document into a skill.|For Claude Code. Only use books you have the right to use.
 project-md-writer|Writes the CLAUDE.md file that explains your project to Claude.
 self-assessment|A quiz that shows how well you know Claude Code.
+project-md-improver|Checks the CLAUDE.md file in your project and improves it.|For Claude Code.
+automation-recommender|Looks at your project and suggests which Claude Code tools would save you time.|For Claude Code. It only reads and suggests.
