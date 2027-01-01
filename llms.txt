@@ -16,6 +16,7 @@
 - [FAQ](https://vellmarch.com/faq): cost, setup, accuracy and data
 - [Guides](https://vellmarch.com/guides): plain guides for business owners
 - [30 ways to light a photo with AI](https://vellmarch.com/guides/ai-photo-lighting): each light on the same 3D robot, with a prompt to copy
+- [Make a video from a written brief](https://vellmarch.com/guides/motion-graphics-tools): a brief to copy and six free motion graphics tools for Claude Code
 - [Edit your videos in 3D with Claude](https://vellmarch.com/guides/3d-video-editing): a 3D object on every key word, with prompts and a free Claude skill
 - [Make your AI videos look real](https://vellmarch.com/guides/realistic-ai-video): three fixes with prompts and six free video tools for Claude
 - [Make a free 3D story video with Claude](https://vellmarch.com/guides/free-3d-story-video): seven steps with Claude Code and a free set of animation skills, with prompts
