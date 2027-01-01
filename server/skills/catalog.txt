@@ -66,6 +66,7 @@ statistical-analysis|Picks the right statistics test for research data and write
 notebooklm|Runs Google’s NotebookLM from Claude: notebooks, sources and audio.|Works in Claude Code. Unofficial tool. Needs your Google login.
 prompt-master|Writes a better prompt for the AI tool you name.
 # Video, pictures and art | Things people look at
+talking-video-3d|Cuts your talking video and drops a 3D object above you on each key word.|Works in Claude Code. Needs ffmpeg and a browser tool called Playwright, both free. See our guide.
 scroll-website|Builds a page where your product comes apart as people scroll. Has the picture prompts and a ready page.|You need an AI picture tool for the parts. See our guide with a live demo.
 photo-lighting|Picks the best of 30 lights for your photo and writes the words to paste into an AI photo editor.|Works with any AI photo editor, such as Gemini. See our picture guide for every light.
 explainer-video|Makes explainer videos in many well-known YouTube styles.|Voice extras need outside accounts. Contains the maker’s own referral links.

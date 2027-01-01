@@ -16,11 +16,12 @@
 - [FAQ](https://vellmarch.com/faq): cost, setup, accuracy and data
 - [Guides](https://vellmarch.com/guides): plain guides for business owners
 - [30 ways to light a photo with AI](https://vellmarch.com/guides/ai-photo-lighting): each light on the same 3D robot, with a prompt to copy
+- [Edit your videos in 3D with Claude](https://vellmarch.com/guides/3d-video-editing): a 3D object on every key word, with prompts and a free Claude skill
 - [Make your AI videos look real](https://vellmarch.com/guides/realistic-ai-video): three fixes with prompts and six free video tools for Claude
 - [Make a free 3D story video with Claude](https://vellmarch.com/guides/free-3d-story-video): seven steps with Claude Code and a free set of animation skills, with prompts
 - [Copy a video’s motion, not its brand](https://vellmarch.com/guides/copy-video-motion): seven steps with Claude and the free OpenMotion tool, with prompts
 - [Make a website that moves as you scroll](https://vellmarch.com/guides/scroll-website): five steps, prompts, live demo and a free skill
-- [Free Claude skills](https://vellmarch.com/claude-skills): 159 free skills for Claude, with credits and licences
+- [Free Claude skills](https://vellmarch.com/claude-skills): 160 free skills for Claude, with credits and licences
 - [YouTube channel](https://www.youtube.com/@vellmarch): short videos about AI chatbots, free AI tools and Claude skills
 - [Chatbot for dentists](https://vellmarch.com/chatbot-for-dentists)
 - [Chatbot for law firms](https://vellmarch.com/chatbot-for-law-firms)

@@ -1788,6 +1788,20 @@
   "files": 8,
   "size": 30598
  },
+ "talking-video-3d": {
+  "repo": "Vellmarch/talking-video-3d",
+  "path": "SKILL.md",
+  "lic": "MIT",
+  "head": "",
+  "date": "2027-01-01",
+  "updated": 0,
+  "changes": [],
+  "name": "talking-video-3d",
+  "desc": "Edits a talking video by cutting it to the best take and dropping a real-looking 3D object above the speaker on each key word, timed to the exact word. Shows a storyboard first, then builds a vertical 1080x1920 MP4 with three.js. Use when someone has a recording or a voice track and wants 3D objects, 3D animation or pop-up objects on the words they say, or asks to edit a reel in 3D.",
+  "files": 9,
+  "size": 691476,
+  "url": "/guides/3d-video-editing"
+ },
  "taste-brand-mark": {
   "repo": "Leonxlnx/taste-skill",
   "path": "skills/taste-skill/subskills/brand-mark/SKILL.md",
