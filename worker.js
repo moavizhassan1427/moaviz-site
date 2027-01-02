@@ -8,6 +8,7 @@ import { ensureDb } from './server/db.js';
 import { logVisit, isPage, handleBeacon } from './server/track.js';
 import { handleLead } from './server/leads.js';
 import { handleAdmin } from './server/admin.js';
+import { skillPage, SKILL_PATH } from './server/skillpage.js';
 
 const DOMAIN = 'https://vellmarch.com';
 const AUDIO_PATH = '/demo-hvac-call.mp3';
@@ -30,6 +31,9 @@ export default {
     }
     if (url.pathname === '/services' || url.pathname === '/services.html') {
       return Response.redirect(DOMAIN + '/pricing' + url.search, 301);
+    }
+    if (/^\/(library|skill|claude-skills\/all)(\.html|\/)?$/.test(url.pathname)) {
+      return Response.redirect(DOMAIN + '/claude-skills' + url.search, 301);
     }
     if (BLOCKED.test(url.pathname)) return new Response('Not found', { status: 404 });
 
@@ -60,7 +64,8 @@ export default {
       return handleAdmin(request, env, url);
     }
 
-    let page = await env.ASSETS.fetch(request);
+    let page = request.method === 'GET' && SKILL_PATH.test(url.pathname) && !url.pathname.startsWith('/claude-skills/files/') ? await skillPage(url, env) : null;
+    if (!page) page = await env.ASSETS.fetch(request);
     const type = page.headers.get('content-type') || '';
     const isHtml = page.ok && type.includes('text/html');
 

@@ -23,7 +23,7 @@
 - [Make a free 3D story video with Claude](https://vellmarch.com/guides/free-3d-story-video): seven steps with Claude Code and a free set of animation skills, with prompts
 - [Copy a video’s motion, not its brand](https://vellmarch.com/guides/copy-video-motion): seven steps with Claude and the free OpenMotion tool, with prompts
 - [Make a website that moves as you scroll](https://vellmarch.com/guides/scroll-website): five steps, prompts, live demo and a free skill
-- [Free Claude skills](https://vellmarch.com/claude-skills): 2,853 free skills for Claude on 22 shelves, with credits and licences. Plain list: https://vellmarch.com/claude-skills/all
+- [Free Claude skills](https://vellmarch.com/claude-skills): search 104,921 free Claude skills by job; each has its own page with steps, maker and licence
 - [YouTube channel](https://www.youtube.com/@vellmarch): short videos about AI chatbots, free AI tools and Claude skills
 - [Chatbot for dentists](https://vellmarch.com/chatbot-for-dentists)
 - [Chatbot for law firms](https://vellmarch.com/chatbot-for-law-firms)
@@ -35,4 +35,3 @@
 info@vellmarch.com. Replies by email or WhatsApp within one business day.
 
 - [Pin your goal](https://vellmarch.com/pin): free tool that turns a goal into one sentence with a day, a time and a place
-- [Skill library](https://vellmarch.com/library): search 104,822 free Claude skills by job, with the maker and licence of each
