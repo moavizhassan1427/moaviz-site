@@ -35,3 +35,4 @@
 info@vellmarch.com. Replies by email or WhatsApp within one business day.
 
 - [Pin your goal](https://vellmarch.com/pin): free tool that turns a goal into one sentence with a day, a time and a place
+- [Skill library](https://vellmarch.com/library): search 104,822 free Claude skills by job, with the maker and licence of each
